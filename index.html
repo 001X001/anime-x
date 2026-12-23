@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.7</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.8</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -514,6 +514,41 @@ const FREE17={
  "k7795":[{n:"Tubi",u:"https://tubitv.com/es-mx/tv-shows/545073/s01-e64-break-to-the-future",note:"Parcial: primera temporada completa en Tubi México · 64 capítulos"}]
 };
 for(const [id,arr] of Object.entries(FREE17)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
+/* Gratis v1.8: Roku Channel MX en web sin dispositivo + Pluto/Tubi/Canela/YouTube verificados MX (dic-2026).
+   Roku/Canela/Pluto no exponen URL por título: entra con nota de búsqueda, como Mercado Play. */
+{const g={id:"ggo-football",t:"GGo Football",alt:"",ep:52,dur:24,y:2018,r:null,g:["Deportes","Infantil","Comedia"],s:"Serie infantil china de fútbol: un equipo de niños entrena, compite y aprende a jugar en equipo. Completa gratis en Tubi México con audio en español.",p:"",c:"",st:"Terminada",type:"Serie",free:[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300005701/ggo-football-espa-ol",note:"Completa en Tubi México · 52 capítulos, audio en español"}]};
+ if(!BY_ID.has(g.id)){ ALL.push(g); BY_ID.set(g.id,g); g._n=norm(g.t); }}
+const FREE18={
+ "pokemon":[{n:"Roku Channel",u:"https://therokuchannel.roku.com/",note:"Parcial: Diamante y Perla completa (temporadas 10-13, 189 capítulos) y Sol y Luna completa (temporadas 20-22, 146 capítulos), doblaje latino · se ve en el navegador sin dispositivo Roku · busca «Pokémon» ahí"}],
+ "yu-gi-oh":[{n:"Roku Channel",u:"https://therokuchannel.roku.com/",note:"Parcial: SEVENS completa (89 capítulos) y VRAINS completa, doblaje latino · se ve en el navegador sin dispositivo Roku · busca «Yu-Gi-Oh!» ahí"},
+   {n:"ViX",u:"https://vix.com/es-es/detail/series-4864?_rsc=AwCZJiMfYEpzVCU7",note:"Parcial en ViX gratis con anuncios · solo parte de las series, doblaje latino"}],
+ "k14182":[{n:"Pluto TV",u:"https://pluto.tv/es/",note:"Completa en Pluto TV México · serie 2018 (52) + Junior Youth (39) = 91 capítulos, doblaje latino · busca «Captain Tsubasa» ahí"}],
+ "megalobox":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300022217/megalobox",note:"Temporada 1 completa en Tubi México · 13 capítulos"}],
+ "k1265":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300022244/lupin-iii-parte-5-doblado",note:"Parcial: Lupin III Parte 5 completa (24 capítulos) con doblaje en español en Tubi México"}],
+ "k49358":[{n:"YouTube oficial",u:"https://www.youtube.com/@ItsAnimeJP",note:"Completa en YouTube · It's Anime (REMOW), subtítulos en español latino, 12 capítulos + continuación 13-17 · busca «Watanare» en el canal"}],
+ "k1952":[{n:"Canela TV",u:"https://www.canela.tv/tvseries/bakugan",note:"Parcial/sin confirmar: Bakugan con doblaje latino gratis en Canela TV · revisa ahí cuántos capítulos están"}],
+ "k843":[{n:"YouTube oficial",u:"https://www.youtube.com/@chibimarukochannelofficial",note:"Parcial: episodios de Chibi Maruko-chan con doblaje en español en su canal oficial · la serie sigue en emisión"}],
+ "k2773":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLGjulqHh8uk1UyH7ac766VckD_o6qIuig",note:"Parcial: La Casa Voladora, 48 de 52 capítulos en español latino en CBN Latino oficial"}],
+ "k851":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/4743/el-defendor-virtuoso-doblado",note:"Parcial en Tubi México · 24 de 35 capítulos, doblado al español"}],
+ "k1633":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/2100/sonic-x",note:"Parcial en Tubi México · 50 de 78 capítulos, en inglés"}],
+ "historias-de-fantasmas-ghost-stories":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300016333/ghost-stories-dubbed",note:"Completa en Tubi México · 20 capítulos, doblaje en inglés"}],
+ "k1298":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300010843/speed-racer-dubbed",note:"Completa en Tubi México · 52 capítulos, doblaje en inglés"}],
+ "k11113":[{n:"YouTube oficial",u:"https://www.youtube.com/@spanishbeybladeofficial/search?query=Beyblade%20Burst",note:"Parcial: Beyblade Burst, todas las temporadas (257 capítulos) en español latino y Beyblade X en curso, en el canal oficial"}]
+};
+for(const [id,arr] of Object.entries(FREE18)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
+/* correcciones de nota v1.8 sobre enlaces ya presentes */
+for(const [id,svc,note] of [
+ ["jojo-s-bizarre-adventure","Pluto TV","Parcial: Partes 1 a 5 completas en Pluto TV México · 152 capítulos, doblaje latino, bajo demanda y canal en vivo · faltan Stone Ocean y Steel Ball Run"],
+ ["yu-gi-oh","Pluto TV","Parcial: Duel Monsters completa (224), SEVENS completa y VRAINS en Pluto TV México, doblaje latino · busca «Yu-Gi-Oh!» ahí"],
+ ["pokemon","Pluto TV","Parcial: canal Pokémon en vivo en Pluto TV México, doblaje latino"],
+ ["megalobox","YouTube oficial","Completa en YouTube · Megalobox + Megalobox 2: Nomad, 26 capítulos en TMS Anime Latino"],
+ ["k1265","YouTube oficial","Parcial: Lupin III Parte 1 completa (23 capítulos) en español latino en TMS Anime Latino"],
+ ["dr-stone","YouTube oficial","Parcial: temporada 1 completa (24 capítulos) en español en TMS Anime Latino"],
+ ["kenichi-el-discipulo-mas-fuerte","Mercado Play","Serie completa con doblaje latino, 50 capítulos · busca «Kenichi» en Mercado Play"],
+ ["tougen-anki","Mercado Play","Temporadas 1 y 2 (36 capítulos) en Mercado Play · la serie sigue en 2027 · busca «Tougen Anki» en Mercado Play"]
+]){ const a=BY_ID.get(id); if(a) for(const f of (a.free||[])) if(f.n===svc) f.note=note; }
+for(const id of ["ggo-football","k14182","k47229","megalobox","k42720"]) FREE_COMPLETE.add(id);
+
 for(const id of ["k1543", "k2342", "k1139", "k2313", "k92", "k1409", "k272", "k3237", "k826", "k561", "k43038", "k1768", "k263", "k1499", "k1498", "k1136", "k1505", "k825", "k6705", "k1204", "k50128", "k50169", "k50614", "k50648"]) FREE_COMPLETE.add(id);
 const GSEASONS={"k7129":[
  {t:"Magi: The Labyrinth of Magic",ep:25},{t:"Magi: The Kingdom of Magic",ep:25},{t:"Magi: Adventure of Sinbad",ep:13}],
@@ -551,7 +586,7 @@ for(const a of ALL){
   if(GROUPS[a.id]){
     const members=GROUPS[a.id].map(id=>BY_ID.get(id)).filter(Boolean);
     const free=[]; const seenF=new Set();
-    for(const m of [a,...members]) for(const f of (m.free||[])){ const k=f.n; if(!seenF.has(k)){seenF.add(k);free.push(f);} }
+    for(const m of [a,...members]) for(const f of (m.free||[])){ const k=f.n+"|"+f.u; if(!seenF.has(k)){seenF.add(k);free.push(f);} }
     const u=Object.assign({},a,{
       ep: GTOTALS[a.id] || members.reduce((n,m)=>n+(m.ep||0),0),
       seasons: GSEASONS[a.id] || members.map(m=>({id:m.id,t:m.t,ep:(m.id===a.id&&GEP1[m.id])?GEP1[m.id]:(m.ep||0),y:m.y})),

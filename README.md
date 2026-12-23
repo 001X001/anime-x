@@ -5,9 +5,9 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v1.7)
+## Qué trae (v1.8)
 
-- **6,293 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
+- **6,294 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
   2026-50) restando lo ya presente y hidratando faltantes vía Tenrai (reemplazo de Jikan,
   que ya no responde): **623 series TV/ONA nuevas** con portada, capítulos, nota y géneros
@@ -50,11 +50,28 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   menor popularidad** (ranking de Kitsu), por tandas de 60 con «Ver más» y posición # en cada
   tarjeta. Botón **«Quitar lo que ya vi»** que oculta vistos, **viendo**, no quiero y no me gustó,
   rellena con los siguientes y recuerda su estado.
-- **Gratis:** **174 entradas gratis legales en México: 109 completas + 65 parciales** (el número bajó
-  de 187 porque al unificar franquicias varias entradas gratis se juntaron en 1: Yu-Gi-Oh!, Beyblade,
-  Saint Seiya, Naruto/Boruto, Digimon, Precure…; no se perdió ningún enlace) (Pluto TV,
-  Tubi, Mercado Play, Plex y YouTube oficial), con filtro por servicio, orden por nota/capítulos/
-  A–Z y enlaces directos a los capítulos; las parciales van en sección separada y etiquetada.
+- **Gratis:** **178 entradas gratis legales en México: 112 completas + 66 parciales** (Pluto TV,
+  Tubi, Mercado Play, Plex, YouTube oficial y desde v1.8 también **Roku Channel** —se ve en el
+  navegador del teléfono sin dispositivo Roku—, **Canela TV** y **ViX**), con filtro por servicio,
+  orden por nota/capítulos/A–Z y enlaces directos a los capítulos (243 enlaces en la pestaña:
+  desde v1.8 una franquicia muestra varios enlaces del mismo servicio, uno por temporada/saga);
+  las parciales van en sección separada y etiquetada con idioma y conteo.
+  Novedades v1.8 (pasada profunda dic-2026): **Captain Tsubasa (2018) completa** en Pluto TV
+  (52 + Junior Youth 39 = 91, doblaje latino) y **Megalobox completa** en TMS Anime Latino
+  (26 con Nomad) pasan de parciales a completas; **GGo Football** (donghua, 52, audio en español)
+  completa en Tubi México entra al catálogo; parciales nuevas etiquetadas: **Bakugan** en Canela TV,
+  **Chibi Maruko-chan** y **La Casa Voladora** (48/52) en YouTube oficial; enlaces nuevos de
+  franquicia: Pokémon Diamante y Perla (189) + Sol y Luna (146) y Yu-Gi-Oh! SEVENS (89) + VRAINS
+  completas con doblaje latino en **Roku Channel** web, JoJo Partes 1-5 (152) y Yu-Gi-Oh! Duel
+  Monsters (224) en Pluto TV, Lupin III Parte 5 (24) en Tubi, Beyblade Burst todas las temporadas
+  (257) en español latino en YouTube oficial, Watanare en It's Anime/REMOW y Virtua Fighter en Tubi.
+  Rutas revisadas y agotadas sin serie completa VOD verificable en México: Claro Video (Dragon Ball
+  Super y Mazinger Z completos, pero en suscripción, no gratis), Freevee/Prime con anuncios,
+  Bilibili, LG Channels y Samsung TV Plus (lineal/de tele), Runtime, MovieArk/TCL (tele), Facebook
+  oficial, Toei Animation Latinoamérica (muestras, no temporadas completas confirmadas), GundamInfo
+  (rotativo, Wing privatizado el 22-dic-2026) y Sato Company/Anime Sato (completitud por título
+  sin confirmar todavía). Roku, Canela y Pluto no exponen URL por título: el botón lleva al
+  servicio con nota de búsqueda, como Mercado Play.
   Novedades v1.6: Beyblade completo (las 3 temporadas en Tubi), Nagasarete Airantou, Tom Sawyer,
   Ronin Warriors, Mujercitas, Stellvia, Grenadier, D'Artacán, Transformers Cybertron/Armada/
   Energon, Los gatos samurai, AD Police, Tsukikage Ran, Genie Family 2020, Kill Blue completa y
@@ -67,8 +84,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   (SEED/X/Witch/Unicorn, inglés y temporal), Nozomi (EE.UU./Canadá), Yu-Gi-Oh! GX/5D's/ZEXAL/ARC-V
   (solo clips y stream 24/7), TMS Official en inglés (Sherlock Hound, Monster Rancher…),
   It's Anime/REMOW salvo lo ya presente por Plex, Bilibili, LG Channels y Samsung TV Plus
-  (lineal/tele), Canela.TV (sin anime TV) y Roku Channel MX (ya se puede ver en web/teléfono,
-  pero sin conteo ni enlaces directos verificables por título todavía).
+  (lineal/tele).
   Pistas de Gemini verificadas: Runtime TV, Rakuten Viki, ViX y TV pública no tienen anime
   completo VOD en México; D.Gray-man no está en TMS Anime Latino; Gundam en YouTube es rotativo
   sin vigencia confirmada en México.
