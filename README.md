@@ -5,9 +5,9 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v1.8)
+## Qué trae (v1.9)
 
-- **6,294 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
+- **6,297 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
   2026-50) restando lo ya presente y hidratando faltantes vía Tenrai (reemplazo de Jikan,
   que ya no responde): **623 series TV/ONA nuevas** con portada, capítulos, nota y géneros
@@ -50,12 +50,29 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   menor popularidad** (ranking de Kitsu), por tandas de 60 con «Ver más» y posición # en cada
   tarjeta. Botón **«Quitar lo que ya vi»** que oculta vistos, **viendo**, no quiero y no me gustó,
   rellena con los siguientes y recuerda su estado.
-- **Gratis:** **178 entradas gratis legales en México: 112 completas + 66 parciales** (Pluto TV,
-  Tubi, Mercado Play, Plex, YouTube oficial y desde v1.8 también **Roku Channel** —se ve en el
-  navegador del teléfono sin dispositivo Roku—, **Canela TV** y **ViX**), con filtro por servicio,
-  orden por nota/capítulos/A–Z y enlaces directos a los capítulos (243 enlaces en la pestaña:
-  desde v1.8 una franquicia muestra varios enlaces del mismo servicio, uno por temporada/saga);
-  las parciales van en sección separada y etiquetada con idioma y conteo.
+- **Gratis:** **215 entradas gratis legales en México: 127 completas + 88 parciales** (Pluto TV,
+  Tubi, Mercado Play, Plex, YouTube oficial, **Roku Channel** —se ve en el navegador del
+  teléfono sin dispositivo Roku—, **Canela TV**, **ViX** y desde v1.9 también **Runtime**), con
+  filtro por servicio, orden por nota/capítulos/A–Z y enlaces directos a los capítulos (284
+  enlaces en la pestaña: una franquicia muestra varios enlaces del mismo servicio, uno por
+  temporada/saga); las parciales van en sección separada y etiquetada con idioma y conteo.
+  Novedades v1.9 (otra pasada por ángulos nuevos: agregadores JustWatch MX, donghua oficial,
+  clásicos infantiles y catálogos por género): **15 completas nuevas** — Saint Tail (43, doblaje
+  latino, TMS), Heidi clásica (52, castellano), April Showers Bring May Flowers y Night Head
+  Genesis (Anime Sato, subtítulos en español), donghua completo con subtítulos en español en
+  Made By Bilibili Spanish (The Girl Downstairs 22, THRUD 15, La Ballena Devoradora 12, Monster
+  But Wild 28, Corte: Tiempos de Guerra IA 12, Xyrin Empire 16, El primer beso 16), Dragon
+  Prince Yuan (26, subs en inglés, Tencent oficial), Haigakura (13, Tubi), Ultraman Kids (26,
+  Tubi) y Go Astro Boy Go! (52 en español, Runtime)— y **22 parciales nuevas** etiquetadas:
+  Hajime no Ippo en Mercado Play, Marco (48/52) y La abeja Maya clásica (100) en castellano,
+  Vicky el Vikingo, Doraemon y Shin-chan semanales, Hello Kitty Supercute, Street Fighter II V
+  y Devil May Cry 2007 en Anime Sato, donghua parcial (Psychic Princess T2, Ling Cage, Bestias
+  Fabulosas, Immortal King T1-T4, Battle Through the Heavens 1-100), Gundam AGE completa dentro
+  de la franquicia Gundam, Chaotic en español, Dino Rey T2 en inglés y el bloque infantil coreano
+  oficial (Super Wings, Pororo, Tayo). Enlaces extra: Rayearth completa y Kaleido Star en Tubi.
+  Honesto: agregadores y FAST ya casi no dan títulos nuevos para teléfono en MX (Fawesome,
+  FilmRise, Xumo y Sling bloqueados; TCL/Xiaomi/Hisense/Samsung/LG solo en tele de la marca);
+  el crecimiento vino de YouTube oficial (Bilibili en español, Anime Sato, Planeta Junior).
   Novedades v1.8 (pasada profunda dic-2026): **Captain Tsubasa (2018) completa** en Pluto TV
   (52 + Junior Youth 39 = 91, doblaje latino) y **Megalobox completa** en TMS Anime Latino
   (26 con Nomad) pasan de parciales a completas; **GGo Football** (donghua, 52, audio en español)

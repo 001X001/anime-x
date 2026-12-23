@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.8</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.9</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -548,6 +548,67 @@ for(const [id,svc,note] of [
  ["tougen-anki","Mercado Play","Temporadas 1 y 2 (36 capítulos) en Mercado Play · la serie sigue en 2027 · busca «Tougen Anki» en Mercado Play"]
 ]){ const a=BY_ID.get(id); if(a) for(const f of (a.free||[])) if(f.n===svc) f.note=note; }
 for(const id of ["ggo-football","k14182","k47229","megalobox","k42720"]) FREE_COMPLETE.add(id);
+
+
+/* Gratis v1.9: agregadores (JustWatch MX) + donghua oficial en español (Made By Bilibili Spanish)
+   + clásicos Planeta Junior + Anime Sato/TMS Latino + género/FAST. Verificado dic-2026. */
+for(const g of [
+ {id:"haigakura",t:"Haigakura",alt:"",ep:13,dur:24,y:2024,r:null,g:["Acción","Fantasía","Aventura"],s:"Ichiyo, un joven cantor, viaja buscando a los dioses que huyeron del mundo de los humanos para capturarlos y devolver el equilibrio.",p:"",c:"",st:"Terminada",type:"Serie",free:[]},
+ {id:"corte-tiempos-de-guerra-ia",t:"Corte: Tiempos de Guerra IA",alt:"A War Between Humans and AI",ep:12,dur:20,y:2024,r:null,g:["Ciencia ficción","Acción","Drama"],s:"Donghua de ciencia ficción: en un futuro dominado por inteligencias artificiales, los humanos se enfrentan a las máquinas que crearon.",p:"",c:"",st:"Terminada",type:"Serie",free:[]},
+ {id:"broken-saintess",t:"With Vengeance, Sincerely, Your Broken Saintess",alt:"",ep:12,dur:24,y:2025,r:null,g:["Fantasía","Romance","Drama"],s:"Una santa traicionada y dada por muerta regresa buscando venganza contra quienes la destruyeron. Temporada 1 completa gratis en Anime Sato.",p:"",c:"",st:"Terminada",type:"Serie",free:[]}
+]){ if(!BY_ID.has(g.id)){ ALL.push(g); BY_ID.set(g.id,g); g._n=norm(g.t+" "+(g.alt||"")); } }
+const YTS="https://www.youtube.com/@AnimeSatoOficial";
+const YTB="https://www.youtube.com/@madebybilibili-spanish/search?query=";
+const FREE19={
+ /* completas nuevas */
+ "k1407":[{n:"YouTube oficial",u:"https://www.youtube.com/@TMSAnimeLatino/search?query=Saint%20Tail",note:"Completa en YouTube · Las aventuras de Saint Tail, 43 capítulos con doblaje latino en TMS Anime Latino · busca «Saint Tail» en el canal"}],
+ "k46703":[{n:"YouTube oficial",u:YTS,note:"Completa en YouTube · 13 capítulos con subtítulos en español en Anime Sato · busca «April Showers Bring May Flowers» en el canal"}],
+ "k1118":[{n:"YouTube oficial",u:YTS,note:"Completa en YouTube · Night Head Genesis, 24 capítulos con subtítulos en español en Anime Sato · busca «Night Head Genesis» en el canal"}],
+ "k2016":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLUuRJYptYFXBmaLE1oNJYPxyl-3mSLKL3",note:"Completa en YouTube · Heidi clásica, 52 capítulos en español (doblaje de España) en el canal oficial"}],
+ "k47333":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLVX2lDIJ498ZfJmiPrpKUxGyLVBj3rZFO",note:"Completa en YouTube · The Girl Downstairs, 22 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k47923":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=RNQU8ahxBSg",note:"Completa en YouTube · THRUD, 15 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k49892":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=pJXceKAP9WE",note:"Completa en YouTube · La Ballena Devoradora: Maestro Regresa, 12 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k47372":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=lt8YXBBzAws",note:"Completa en YouTube · Monster But Wild, temporadas 1 y 2 (28 capítulos) con subtítulos en español en Made By Bilibili Spanish"}],
+ "corte-tiempos-de-guerra-ia":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLVX2lDIJ498ZUbVV0yeY-Bv5GW_7B6Ecw",note:"Completa en YouTube · 12 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k47433":[{n:"YouTube oficial",u:YTB+"Xyrin%20Empire",note:"Completa en YouTube · Xyrin Empire, 16 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k48263":[{n:"YouTube oficial",u:YTB+"El%20primer%20beso",note:"Completa en YouTube · El primer beso (1st Kiss), 16 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k48950":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=ObZYS1vzDUY",note:"Completa en YouTube · Dragon Prince Yuan, 26 capítulos con subtítulos en inglés en Tencent Video-ANIMATION oficial"}],
+ "haigakura":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300013862/haigakura",note:"Completa en Tubi México · 13 capítulos, subtítulos en inglés"}],
+ "k5475":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300015218/ultraman-kids-3000",note:"Completa en Tubi México · Ultraman Kids, 26 capítulos, en inglés"}],
+ "k42538":[{n:"Runtime",u:"https://www.runtime.tv/es/shows/go-astro-boy-go",note:"Completa en Runtime · Go Astro Boy Go!, 52 capítulos en español, gratis con anuncios en el navegador"}],
+ /* parciales nuevas */
+ "broken-saintess":[{n:"YouTube oficial",u:YTS,note:"Parcial: temporada 1 completa (12 capítulos) con subtítulos en español en Anime Sato · la temporada 2 aún no está ahí · busca el título en el canal"}],
+ "k1494":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLBy6KvkIQY3_P9Jp8NV5XprpDjjM7L1IM",note:"Parcial: Marco, de los Apeninos a los Andes, 48 de 52 capítulos en español (doblaje de España) en el canal oficial Marco Oficial"}],
+ "k2336":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLYpTR-80tSP2dA3FsuEklQm_u4mtLoQdA",note:"Parcial: La abeja Maya clásica, 100 capítulos en español (doblaje de España) en el canal oficial · la serie suma 104 con la segunda parte"}],
+ "k2590":[{n:"YouTube oficial",u:"https://www.youtube.com/results?search_query=Vicky+el+Vikingo+canal+oficial+episodios+completos",note:"Parcial: Vicky el Vikingo, 52 capítulos en español (doblaje de España) en su canal oficial"}],
+ "k460":[{n:"YouTube oficial",u:"https://www.youtube.com/@doraemon",note:"Parcial: episodios semanales de Doraemon en español (doblaje de España) en el canal oficial · la serie sigue en emisión"}],
+ "k856":[{n:"YouTube oficial",u:"https://www.youtube.com/results?search_query=Shin-chan+canal+oficial+espa%C3%B1ol+episodios",note:"Parcial: Shin-chan en español (doblaje de España) en el canal oficial, episodios semanales · la serie sigue en emisión"}],
+ "k43729":[{n:"YouTube oficial",u:"https://www.youtube.com/@HelloKittyYAmigosLatinoamerica",note:"Parcial: Hello Kitty and Friends Supercute Adventures en español latino, capítulos cortos · sigue subiendo temporadas"}],
+ "k776":[{n:"YouTube oficial",u:YTS,note:"Parcial en curso: Street Fighter II V con subtítulos en español en Anime Sato, subiendo semanal · busca «Street Fighter» en el canal"}],
+ "k1547":[{n:"YouTube oficial",u:YTS,note:"Parcial: Devil May Cry (2007) completa, 12 capítulos con subtítulos en español en Anime Sato · falta la serie de 2025 · busca «Devil May Cry» en el canal"}],
+ "k49521":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLVX2lDIJ498bqXgFlmCYmMdsoY-rjZ38s",note:"Parcial: La Princesa Consorte Espiritual temporada 2 completa (24 capítulos) con subtítulos en español en Made By Bilibili Spanish · falta la temporada 1"}],
+ "k42431":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=mbAAyQiFDMs",note:"Parcial: La Jaula de las Almas (Ling Cage), primera etapa de 12 capítulos con subtítulos en español en Made By Bilibili Spanish"}],
+ "k45795":[{n:"YouTube oficial",u:YTB+"Bestias%20Fabulosas",note:"Parcial: Bestias Fabulosas, capítulos 1 a 72 con subtítulos en español en Made By Bilibili Spanish · sigue en emisión"}],
+ "k47383":[{n:"YouTube oficial",u:YTB+"Los%20estragos%20del%20tiempo",note:"Parcial: Los estragos del tiempo temporada 1 completa (16 capítulos) con subtítulos en español en Made By Bilibili Spanish"}],
+ "k43014":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=0XbiaoEieWg",note:"Parcial: The Daily Life of the Immortal King temporadas 1 a 4 completas (51 capítulos) con subtítulos en inglés en Made By Bilibili"}],
+ "k48062":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLwJAwkKCGfFNY-9gOwREI6-ZEisdx8KP9",note:"Parcial: Battle Through the Heavens, capítulos 1 a 100 con subtítulos en inglés en Yuewen Animation oficial · la serie es más larga"}],
+ "k46916":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=yPnhIhCcmVc",note:"Parcial: Apotheosis, capítulos 1 a 100 en Youku Animation oficial · faltan los últimos de la temporada 2"}],
+ "k50398":[{n:"YouTube oficial",u:"https://www.youtube.com/watch?v=Hz8Yj9bAzEE",note:"Parcial: Martial Universe temporadas 1 a 5 (capítulos 1 a 60) con subtítulos en inglés en Yuewen Animation oficial"}],
+ "hajime-no-ippo":[{n:"Mercado Play",u:"https://www.mercadolibre.com.mx/mercado-play",note:"Parcial: temporada 1 con doblaje latino y New Challenger subtitulada en español · falta Rising · busca «Hajime no Ippo» en Mercado Play"}],
+ "k3117":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300005594/dinosaur-king-espa-ol",note:"Parcial en Tubi México · solo la temporada 2 (30 capítulos), doblaje en inglés"}],
+ "k6361":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300013974/mobile-suit-gundam-age",note:"Parcial: Mobile Suit Gundam AGE completa (49 capítulos) con subtítulos en inglés en Tubi México · el resto de Gundam no está gratis"}],
+ "k14234":[{n:"Tubi",u:"https://tubitv.com/es-mx/tv-shows/539398/s01-e40-peleas-amistosas",note:"Parcial en Tubi México · Chaotic en español, 66 de 79 capítulos"}],
+ "m38526":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PL-sfUGBqdG7fKxRG5nh9qMayRKn2XwjA8",note:"Parcial: Super Wings temporada 2 completa (52 capítulos) y temporada 3 (40) en español latino en el canal oficial"}],
+ "k4595":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLdNk6FKMo-YUS-HNf_BAfp4xTGFX0k_iA",note:"Parcial: Pororo temporadas 5 y 6 en español latino en el canal oficial"}],
+ "k14150":[{n:"YouTube oficial",u:"https://www.youtube.com/playlist?list=PLJBalyWeYN82b4nqOodKls5LRZiFmQrvT",note:"Parcial: Tayo el pequeño autobús en español latino en el canal oficial, varias temporadas"}],
+ /* enlaces extra en entradas que ya estaban en Gratis */
+ "las-guerreras-magicas":[{n:"Tubi",u:"https://tubitv.com/es-mx/series/300009547/magic-knight-rayearth",note:"Completa en Tubi México · Las Guerreras Mágicas, 49 capítulos con doblaje latino"}],
+ "k391":[{n:"Tubi",u:"https://tubitv.com/series/300005880/kaleido-star-espa-ol",note:"Parcial en Tubi México · Kaleido Star, 50 de 51 capítulos con doblaje latino"}]
+};
+for(const [id,arr] of Object.entries(FREE19)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
+for(const id of ["k1407","k46703","k1118","k2016","k47333","k48550","k47923","k49892","k47372","corte-tiempos-de-guerra-ia","k47433","k48263","k48950","haigakura","k5475","k42538"]) FREE_COMPLETE.add(id);
+/* nota ViX precisa v1.9 */
+for(const f of ((BY_ID.get("yu-gi-oh")||{}).free||[])) if(f.n==="ViX") f.note="Parcial en ViX gratis con anuncios · Yu-Gi-Oh! ARC-V temporada 1 (49 capítulos) con doblaje latino";
 
 for(const id of ["k1543", "k2342", "k1139", "k2313", "k92", "k1409", "k272", "k3237", "k826", "k561", "k43038", "k1768", "k263", "k1499", "k1498", "k1136", "k1505", "k825", "k6705", "k1204", "k50128", "k50169", "k50614", "k50648"]) FREE_COMPLETE.add(id);
 const GSEASONS={"k7129":[
