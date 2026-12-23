@@ -5,9 +5,9 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v2.1)
+## Qué trae (v2.2)
 
-- **6,297 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
+- **6,296 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
   2026-50) restando lo ya presente y hidratando faltantes vía Tenrai (reemplazo de Jikan,
   que ya no responde): **623 series TV/ONA nuevas** con portada, capítulos, nota y géneros
@@ -22,7 +22,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   partes/cour, series cortas y spin-offs de serie. Ejemplos: **High School DxD** (New +
   BorN + Hero, 48 capítulos), **Digimon** (Adventure, 02, Tamers, Frontier, Data Squad,
   Fusion, tri., Appmon, Adventure 2020, Ghost Game y Beatbreak, 578), **To Love Ru**
-  (Motto + Darkness + Darkness 2nd, 64), Pretty Cure/Precure (1,192), Yu-Gi-Oh! (1,064),
+  (Motto + Darkness + Darkness 2nd, 64), Pretty Cure/Precure (1,192), Yu-Gi-Oh! (1,242, ver v2.2 abajo),
   Naruto con Boruto y Rock Lee (1,064), Gundam (1,021), Duel Masters (920 con VS/LOST), Transformers
   (748), Dragon Ball con GT y Super Dragon Ball Heroes (715), Beyblade (655), Cardfight!!
   Vanguard (621 con Divinez/will+Dress), Bakugan (437), Aikatsu! (409), Inazuma Eleven (349), Time Bokan (347),
@@ -41,11 +41,34 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   sueltas migran solas a la entrada unificada, y el buscador en línea ya no deja entrar
   sueltos de franquicias unificadas.
 - Pestañas: **Para ti** (recomendaciones con % y motivo, botón 🔀 Cambiar y Sorpréndeme;
-  algoritmo nuevo: las estrellas mandan, los géneros raros pesan más que los genéricos,
-  se parece a tus favoritos 4-5★, nota y popularidad solo empujan, sin repetir franquicia
-  en pantalla y recalcula al instante al marcar),
+  algoritmo v2.2 con las mejoras de Gemini: afinidad por género suavizada
+  (P-0.85N)/(P+N+1.5) para que «no me gustó» baje el género sin vetarlo, más
+  penalización de clon odiado que solo castiga series casi idénticas a una odiada o de
+  1-2★; pesos por estrellas con ajuste suave según tu promedio (5=+1, 4=+0.65, 3=+0.10,
+  2=-0.55, 1=-1; viendo +0.55, visto sin nota +0.30, quiero +0.25); pares de géneros
+  (df>=8) + IDF amortiguado con vectores normalizados L2 (0.65 simples + 0.35 pares);
+  similitud entre series = géneros × cercanía de duración/año, con motivo «Porque te
+  gustó X» solo si la similitud es >=0.42 y máximo 3 tarjetas con el mismo ancla en el
+  top 25; época auto-apagable y penalización de duración asimétrica en log2; nota
+  bayesiana con popularidad logarítmica y confianza según tus marcas (con pocas manda
+  calidad/popularidad, con muchas tu gusto); diversidad MMR en el top 25 con 3 espacios
+  de exploración 🌱 fuera de tu burbuja, botón Cambiar con ruido controlado y
+  enfriamiento de las últimas tandas, y % calibrado con z-score y techo según confianza
+  (pocas marcas ~81-85%, muchas 93-96%). Recalcula al instante al marcar),
   **Popular**, **Mi lista**, **Gratis**, **Buscar** y **Mis gustos**. Lupa para buscar por nombre
   en el catálogo y en línea (Kitsu).
+- **Novedades v2.2:** **Yu-Gi-Oh! en 1 sola entrada** (Equis lo seguía viendo separado):
+  la unificada ya traía Duel Monsters, GX, 5D's, Zexal, Zexal Second, Arc-V, VRAINS,
+  SEVENS y Go Rush!!; la que quedaba suelta era la serie de **1998** (27 capítulos), que
+  entró a la franquicia. Queda 1 sola Yu-Gi-Oh! con desglose por serie y **1,242
+  capítulos en total** (1998: 27, Duel Monsters: 224, GX: 180, 5D's: 154, Zexal: 73,
+  Zexal Second: 73, Arc-V: 148, VRAINS: 120, SEVENS: 92, Go Rush!!: 151; Go Rush!!
+  traía 0 capítulos en la fuente y se corrigió a 151, terminó el 30-mar-2025). Las
+  marcas guardadas de la de 1998 migran solas a la entrada única, se conservan los 9
+  enlaces Gratis por temporada y el buscador ya encuentra la única entrada escribas
+  «Yu-Gi-Oh», «yugioh», «Yu-Gi-Oh GX» o «5D's»; el buscador en línea no deja entrar
+  sueltos de la franquicia. Películas y el ONA de 1 capítulo siguen fuera de las listas.
+  Y el algoritmo de **Para ti** mejorado como se describe arriba.
 - **Popular:** «En tendencia ahora» en vivo desde Kitsu y debajo **todo el catálogo de mayor a
   menor popularidad** (ranking de Kitsu), por tandas de 60 con «Ver más» y posición # en cada
   tarjeta. Botón **«Quitar lo que ya vi»** que oculta vistos, **viendo**, no quiero y no me gustó,

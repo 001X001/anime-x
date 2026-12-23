@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.1</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.2</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -422,6 +422,16 @@ Object.assign(GEP1,{"86-eighty-six":11,"dandadan":12,"los-diarios-de-la-boticari
 for(const [id,t] of [["digimon-adventure","Digimon"],["k558","Pretty Cure (Precure)"],["k44215","Youkai Watch"],["k582","Major"],["k45077","Tunshi Xingkong"],["k13688","Tales of Demons and Gods"],["k7927","The Legend of Korra"],["k46145","Star Wars: Visions"],["k45195","Great Journey of Teenagers"],["k1952","Bakugan"],["k2056","Transformers"]])
   if(BY_ID.get(id)) BY_ID.get(id).t=t;
 for(const [r,ms] of Object.entries(GROUPS)) for(const id of ms) if(id!==r&&GROUPS[id]) delete GROUPS[id];
+/* v2.2: Yu-Gi-Oh! en 1 sola entrada (Equis: seguía separado).
+   La unificada ya traía Duel Monsters, GX, 5D's, Zexal, Zexal Second, Arc-V,
+   VRAINS, SEVENS y Go Rush!!; la que quedaba suelta era la serie de 1998
+   (k507, 27 capítulos). Entra a la franquicia: marcas guardadas migran solas
+   vía MEMBER2REP y los enlaces Gratis por temporada se conservan al agregar
+   los miembros en ALL_U. Go Rush!! traía 0 capítulos en la fuente: son 151
+   (terminó el 30-mar-2025). Películas y el ONA de 1 capítulo siguen fuera de
+   las listas por isSeries, como pidió Equis. */
+merge17("yu-gi-oh",["k507"]);
+if(BY_ID.get("k45605")) BY_ID.get("k45605").ep=151;
 const MEMBER2REP={};
 for(const [rep,members] of Object.entries(GROUPS)) for(const id of members) MEMBER2REP[id]=rep;
 const FREE_EXTRA={"k8342":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 11 capítulos"}],"k10036":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 12 capítulos"}],"k13096":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 11 capítulos"}],"k48618":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 12 capítulos"},{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k429":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 2 temporadas"}],"k1316":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 4 temporadas"}],"great-teacher-onizuka":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 1 temporada"},{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k1464":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 1 temporada"}],"k7754":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 1 temporada"}],"k1429":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 1 temporada"}],"k49143":[{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Todos los capítulos subtitulados"}],"k160":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k7769":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k8258":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k49058":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"},{"n":"Plex","u":"https://watch.plex.tv/es/on-demand/category/anime","note":"Completa: 1 temporada"}],"k7370":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k47753":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k4710":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Serie completa subtitulada"}],"k7157":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Todas las temporadas, doblaje latino"},{"n":"YouTube oficial","u":"https://www.youtube.com/@TMSAnimeLatino","note":"Completa en TMS Anime Latino"}],"k47427":[{"n":"Mercado Play","u":"https://www.mercadolibre.com.mx/mercado-play","note":"Bajo demanda subtitulada"}],"k2582":[{"n":"YouTube oficial","u":"https://www.youtube.com/@TMSAnimeLatino","note":"Completa en TMS Anime Latino"}]};
@@ -678,6 +688,10 @@ GSEASONS["digimon-adventure"]=[
 GSEASONS["k7205"]=[{t:"Aikatsu!",ep:178},{t:"Aikatsu Stars!",ep:100},{t:"Aikatsu Friends!",ep:76},{t:"Aikatsu on Parade!",ep:31},{t:"Aikatsu! Planet",ep:24}];
 if(GSEASONS["saint-seiya-los-caballeros-del-zodiaco"]) GSEASONS["saint-seiya-los-caballeros-del-zodiaco"].push(
  {t:"The Lost Canvas",ep:39},{t:"Omega",ep:97},{t:"Soul of Gold",ep:13},{t:"Saintia Shou",ep:10});
+GSEASONS["yu-gi-oh"]=[
+ {t:"Yu-Gi-Oh! (1998)",ep:27},{t:"Duel Monsters",ep:224},{t:"GX",ep:180},
+ {t:"5D's",ep:154},{t:"Zexal",ep:73},{t:"Zexal Second",ep:73},
+ {t:"Arc-V",ep:148},{t:"VRAINS",ep:120},{t:"SEVENS",ep:92},{t:"Go Rush!!",ep:151}];
 const ALL_U=[];
 for(const a of ALL){
   const rep=MEMBER2REP[a.id];
@@ -704,7 +718,7 @@ const BY_ID_U=new Map(ALL_U.map(a=>[a.id,a]));
 /* v1.7: tapón buscador en línea: un título de franquicia ya unificada no entra suelto */
 const MEMBER_TITLES=new Set();
 for(const a of ALL){ MEMBER_TITLES.add(norm(a.t)); if(a.alt) MEMBER_TITLES.add(norm(a.alt)); }
-const FRANCHISE_RE=/^(high school dxd|digimon|yu gi oh|yu☆gi☆oh|pretty cure|precure|mobile suit gundam|gundam|duel masters|cardfight|beyblade|bakugan|transformers|aikatsu|love live|the idolmaster|the idolm@ster|bang dream|saint seiya|naruto|boruto|pokemon|pokémon|fate|one piece|dragon ball|bleach|jojo|douluo dalu)\b/;
+const FRANCHISE_RE=/^(high school dxd|digimon|yu gi oh|yu☆gi☆oh|yugioh|pretty cure|precure|mobile suit gundam|gundam|duel masters|cardfight|beyblade|bakugan|transformers|aikatsu|love live|the idolmaster|the idolm@ster|bang dream|saint seiya|naruto|boruto|pokemon|pokémon|fate|one piece|dragon ball|bleach|jojo|douluo dalu)\b/;
 function isUnifiedExtra(a){
   const t=norm(a.t||""), alt=norm(a.alt||"");
   return MEMBER_TITLES.has(t)||(alt&&MEMBER_TITLES.has(alt))||FRANCHISE_RE.test(t)||FRANCHISE_RE.test(alt);
@@ -782,19 +796,97 @@ function setProgress(id,delta){
 }
 function removeEntry(id){ delete state.list[id]; save(); renderAll(); if(currentId===id) openSheet(id,true); toast("Quitado de tu lista"); }
 
-/* ---------- recomendaciones v1.5 ----------
-   Perfil ponderado por estrellas/estado, géneros raros pesan más (IDF),
-   similitud con favoritos 4-5★, nota/popularidad solo empujan,
-   penalización suave por duración distinta a tu historial y diversidad
-   en pantalla (sin repetir franquicia en héroe + 24). */
-let REC_IDF=null;
-function recIdf(){
-  if(REC_IDF) return REC_IDF;
-  const df={}; let n=0;
-  for(const a of ALL_U){ if(!isSeries(a)) continue; n++; for(const g of new Set(a.g)) df[g]=(df[g]||0)+1; }
-  REC_IDF={};
-  for(const [g,c] of Object.entries(df)) REC_IDF[g]=Math.log(1+n/(1+c));
-  return REC_IDF;
+/* ---------- recomendaciones v2.2 (mejoras de Gemini, pensamiento alto) ----------
+   Afinidad por género en dos capas: (P-0.85N)/(P+N+1.5) suavizada, para que
+   «no me gustó» baje el género sin vetarlo; y penalización de clon odiado,
+   que solo castiga series casi idénticas a una odiada o de 1-2★.
+   Pesos por estrellas con ajuste suave según tu promedio, pares de géneros
+   (df>=8) + IDF amortiguado con vectores normalizados L2 (0.65 simples +
+   0.35 pares), similitud entre series = géneros × cercanía de duración/año,
+   época auto-apagable, duración asimétrica en log2, nota bayesiana con
+   popularidad logarítmica y confianza según tus marcas, diversidad MMR en
+   el top 25 con 3 espacios de exploración y % calibrado con z-score y
+   techo según confianza. Todo en el teléfono, sin servidor. */
+let REC_IDX=null;
+const REC_VEC=new WeakMap();
+const REC_PAIRS=new WeakMap();
+const REC_STATIC=new WeakMap();
+function recClamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+function recPairsOf(genres){
+  const g=[...new Set(genres||[])].sort(), out=[];
+  for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++) out.push(g[i]+"|"+g[j]);
+  return out;
+}
+function recPairsCached(a){
+  let p=REC_PAIRS.get(a);
+  if(!p){ p=recPairsOf(a.g); REC_PAIRS.set(a,p); }
+  return p;
+}
+function recIndex(){
+  if(REC_IDX) return REC_IDX;
+  const df={}, pairDf={}; let n=0, ratingSum=0, ratingN=0;
+  for(const a of ALL_U){
+    if(!isSeries(a)) continue;
+    n++;
+    for(const g of new Set(a.g)) df[g]=(df[g]||0)+1;
+    for(const p of recPairsOf(a.g)) pairDf[p]=(pairDf[p]||0)+1;
+    if(a.r>0){ ratingSum+=a.r; ratingN++; }
+  }
+  const idf={}, pairIdf={};
+  for(const [g,c] of Object.entries(df)) idf[g]=Math.pow(Math.log(1+n/(1+c)),0.6);
+  for(const [p,c] of Object.entries(pairDf)) if(c>=8) pairIdf[p]=Math.pow(Math.log(1+n/(1+c)),0.6);
+  REC_IDX={n,df,pairDf,idf,pairIdf,meanRating:ratingN?ratingSum/ratingN:7.2};
+  return REC_IDX;
+}
+function recVector(a){
+  let v=REC_VEC.get(a);
+  if(v) return v;
+  const idx=recIndex(), genres=[...new Set(a.g||[])];
+  const simple=genres.map(g=>[g,idx.idf[g]||1]);
+  const sNorm=Math.sqrt(simple.reduce((s,x)=>s+x[1]*x[1],0))||1;
+  const pairs=recPairsOf(genres).filter(p=>idx.pairIdf[p]).map(p=>[p,idx.pairIdf[p]]);
+  const pNorm=Math.sqrt(pairs.reduce((s,x)=>s+x[1]*x[1],0));
+  v=new Map();
+  const wS=pairs.length?0.65:1, wP=pairs.length?0.35:0;
+  const tot=Math.sqrt(wS*wS+wP*wP)||1;
+  for(const [g,val] of simple) v.set("g:"+g,wS*val/sNorm/tot);
+  if(pNorm) for(const [p,val] of pairs) v.set("p:"+p,wP*val/pNorm/tot);
+  REC_VEC.set(a,v);
+  return v;
+}
+function recDot(va,vb){
+  let dot=0,small=va,big=vb;
+  if(va.size>vb.size){ small=vb; big=va; }
+  for(const [k,val] of small){ const o=big.get(k); if(o) dot+=val*o; }
+  return dot;
+}
+function seriesSim(a,va,b,vb){
+  const g=recDot(va,vb);
+  if(g<=0) return 0;
+  const era=(a.y&&b.y)?Math.exp(-Math.abs(a.y-b.y)/22):0.6;
+  const len=(a.ep>0&&b.ep>0)?Math.exp(-Math.abs(Math.log2((a.ep+1)/(b.ep+1)))/2.2):0.6;
+  return recClamp(g*(0.78+0.11*era+0.11*len),0,1);
+}
+function recStatic(a){
+  let st=REC_STATIC.get(a);
+  if(st) return st;
+  const idx=recIndex(), genres=a.g||[];
+  const pairs=recPairsCached(a).filter(p=>idx.pairIdf[p]);
+  let idfSum=0,pairIdfSum=0;
+  for(const g of genres) idfSum+=idx.idf[g]||1;
+  for(const p of pairs) pairIdfSum+=idx.pairIdf[p];
+  st={genres,pairs,idfSum,pairIdfSum,vec:recVector(a),
+      log2ep:a.ep>0?Math.log2(a.ep+1):null,y:a.y||0};
+  REC_STATIC.set(a,st);
+  return st;
+}
+function seriesSimS(sa,sb){
+  const g=recDot(sa.vec,sb.vec);
+  if(g<=0) return 0;
+  if(g<0.3) return g*0.9; /* lejos: sin gastar exp/log, no llega a motivo ni a clon */
+  const era=(sa.y&&sb.y)?Math.exp(-Math.abs(sa.y-sb.y)/22):0.6;
+  const len=(sa.log2ep!==null&&sb.log2ep!==null)?Math.exp(-Math.abs(sa.log2ep-sb.log2ep)/2.2):0.6;
+  return recClamp(g*(0.78+0.11*era+0.11*len),0,1);
 }
 function franchiseKey(a){
   let t=norm(a.t).replace(/\(.*?\)/g," ").split(/[:\-–—]/)[0];
@@ -803,128 +895,255 @@ function franchiseKey(a){
      .replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
   return t||norm(a.t);
 }
-function entryWeight(e){
-  if(e.status==="disliked") return -2.6;
-  if(e.status==="want") return 0.65;
-  const byRating={5:3.2,4:2.2,3:0.7,2:-0.8,1:-1.8};
-  const base=e.rating?byRating[e.rating]:(e.status==="watching"?0.9:1.0);
-  return e.status==="watching"?base*0.85:base;
+function entryWeight(e,mean,ratedCount){
+  if(e.status==="disliked") return -1;
+  if(e.status==="want") return 0.25;
+  if(e.rating){
+    const base={5:1,4:0.65,3:0.10,2:-0.55,1:-1}[e.rating];
+    const caps={5:[0.85,1.15],4:[0.45,0.85],3:[-0.05,0.30],2:[-0.75,-0.35],1:[-1.15,-0.80]}[e.rating];
+    const adj=ratedCount>=4?recClamp(0.25*(e.rating-mean),-0.2,0.2):0;
+    return recClamp(base+adj,caps[0],caps[1]);
+  }
+  if(e.status==="watching") return 0.55;
+  if(e.status==="seen") return 0.30;
+  return 0;
 }
 function genreProfile(){
-  const idf=recIdf(), w={};
-  let has=false, posWeight=0, logEpSum=0, logEpWeight=0;
-  const favorites=[];
+  const idx=recIndex();
+  const entries=[];
+  let ratedSum=0, ratedCount=0;
   for(const [id,e] of Object.entries(state.list)){
     const a=byId(id); if(!a||e.status==="nowant") continue;
-    const weight=entryWeight(e);
-    has=true;
-    const scale=weight/Math.sqrt(Math.max(1,a.g.length));
-    for(const g of a.g) w[g]=(w[g]||0)+scale*(idf[g]||1);
+    entries.push({id,a,e});
+    if(e.rating){ ratedSum+=e.rating; ratedCount++; }
+  }
+  const mean=ratedCount?ratedSum/ratedCount:3.5;
+  const P={},N={},pairP={},pairN={};
+  const favorites=[],hated=[],positives=[];
+  let marks=0, posYearW=0,posYearSum=0,posYearSq=0,posYearN=0;
+  let logEpW=0,logEpSum=0,longCount=0,posEpN=0;
+  for(const {a,e} of entries){
+    const weight=entryWeight(e,mean,ratedCount);
+    if(!weight) continue;
+    marks++;
+    const scale=Math.abs(weight)/Math.sqrt(Math.max(1,(a.g||[]).length));
+    const pairs=recPairsCached(a).filter(p=>idx.pairIdf[p]);
+    const pairScale=Math.abs(weight)/Math.sqrt(Math.max(1,pairs.length));
     if(weight>0){
-      posWeight+=weight;
-      if(a.ep>0){ logEpSum+=Math.log(a.ep)*weight; logEpWeight+=weight; }
-      if(e.rating>=4&&(e.status==="seen"||e.status==="watching")) favorites.push({a,rating:e.rating});
+      for(const g of new Set(a.g)) P[g]=(P[g]||0)+scale;
+      for(const p of pairs) pairP[p]=(pairP[p]||0)+pairScale;
+      positives.push({a,e,weight});
+      if(a.y){ posYearN++; posYearW+=weight; posYearSum+=a.y*weight; posYearSq+=a.y*a.y*weight; }
+      if(a.ep>0){ posEpN++; logEpW+=weight; logEpSum+=Math.log2(a.ep)*weight; if(a.ep>=100) longCount++; }
+      if(e.rating>=4) favorites.push({a,e,weight,st:recStatic(a)});
+    } else {
+      for(const g of new Set(a.g)) N[g]=(N[g]||0)+scale;
+      for(const p of pairs) pairN[p]=(pairN[p]||0)+pairScale;
+      if(e.status==="disliked"||e.rating<=2)
+        hated.push({a,e,strength:Math.abs(weight),st:recStatic(a)});
     }
   }
-  const normW=Math.sqrt(Object.values(w).reduce((s,v)=>s+v*v,0))||1;
-  return {w,has,posWeight,normW,favorites,
-    prefLogEp:logEpWeight?logEpSum/logEpWeight:null};
+  favorites.sort((x,y)=>y.weight-x.weight);
+  hated.sort((x,y)=>y.strength-x.strength);
+  const aff={},pairAff={};
+  for(const g of new Set([...Object.keys(P),...Object.keys(N)]))
+    aff[g]=((P[g]||0)-0.85*(N[g]||0))/((P[g]||0)+(N[g]||0)+1.5);
+  for(const p of new Set([...Object.keys(pairP),...Object.keys(pairN)]))
+    pairAff[p]=((pairP[p]||0)-0.85*(pairN[p]||0))/((pairP[p]||0)+(pairN[p]||0)+1.5);
+  const w={};
+  for(const [g,v] of Object.entries(aff)) if(v>0) w[g]=v*(idx.idf[g]||1);
+  let era=null;
+  if(posYearN>=5&&posYearW>0){
+    const m=posYearSum/posYearW;
+    const sd=Math.sqrt(Math.max(0,posYearSq/posYearW-m*m));
+    if(sd<10) era={mean:m,sd:Math.max(3,sd)};
+  }
+  const conf=1-Math.exp(-marks/18);
+  return {w,aff,pairAff,has:marks>0,marks,conf,favorites:favorites.slice(0,32),
+    hated:hated.slice(0,32),positives,era,longCount,
+    prefLog2Ep:(posEpN>=3&&logEpW)?logEpSum/logEpW:null,mean,ratedCount};
 }
-function diversifyRecs(list,limit){
+function diversifyRecs(list,limit,scoreFn){
   limit=limit||25;
-  const head=[], rest=[], usedFranchise=new Set(), genreCount={}, decadeCount={};
+  const score=scoreFn||(r=>r.raw);
+  const hasProfile=list.some(r=>r.hasProfile);
+  const exploreN=hasProfile?Math.min(3,Math.max(0,limit-10)):0;
+  const pool=list.slice(0,Math.min(list.length,320));
+  const selected=[],used=new Set(),usedFranchise=new Set(),anchorCount={},primaryCount={};
   let longCount=0;
-  for(const r of list){
-    if(head.length>=limit){ rest.push(r); continue; }
-    const fk=franchiseKey(r.a), g=r.a.g[0]||"", decade=Math.floor((r.a.y||2000)/10)*10;
-    const long=(r.a.ep||0)>100;
-    if(usedFranchise.has(fk)||(genreCount[g]||0)>=3||(decadeCount[decade]||0)>=12||(long&&longCount>=6)){
-      rest.push(r); continue;
+  const poolSt=pool.map(r=>recStatic(r.a));
+  const poolFk=pool.map(r=>franchiseKey(r.a));
+  const maxSimArr=new Array(pool.length).fill(0);
+  while(selected.length<limit-exploreN){
+    let best=null,bestVal=-Infinity,bestIdx=-1;
+    for(let i=0;i<pool.length;i++){
+      const r=pool[i];
+      if(used.has(r.a.id)) continue;
+      if(usedFranchise.has(poolFk[i])) continue;
+      let val=score(r)-0.38*maxSimArr[i];
+      const primary=(r.a.g||[])[0]||"";
+      if((primaryCount[primary]||0)>=5) val-=0.04*((primaryCount[primary]||0)-4);
+      if((r.a.ep||0)>100&&longCount>=6) val-=0.15;
+      if(val>bestVal){ bestVal=val; best=r; bestIdx=i; }
     }
-    head.push(r); usedFranchise.add(fk);
-    genreCount[g]=(genreCount[g]||0)+1;
-    decadeCount[decade]=(decadeCount[decade]||0)+1;
-    if(long) longCount++;
+    if(!best) break;
+    for(let i=0;i<pool.length;i++){
+      if(used.has(pool[i].a.id)||i===bestIdx) continue;
+      const sim=seriesSimS(poolSt[i],poolSt[bestIdx]);
+      if(sim>maxSimArr[i]) maxSimArr[i]=sim;
+    }
+    let chosen=best;
+    if(best.favId&&(anchorCount[best.favId]||0)>=3)
+      chosen=Object.assign({},best,{why:best.whyGenre||best.why,favId:null});
+    selected.push(chosen); used.add(best.a.id);
+    usedFranchise.add(franchiseKey(best.a));
+    if(chosen.favId) anchorCount[chosen.favId]=(anchorCount[chosen.favId]||0)+1;
+    const primary=(best.a.g||[])[0]||"";
+    primaryCount[primary]=(primaryCount[primary]||0)+1;
+    if((best.a.ep||0)>100) longCount++;
   }
-  return head.concat(rest);
+  /* 3 espacios de exploración fuera de la burbuja, etiquetados */
+  if(exploreN){
+    const explorePool=list.filter(r=>!used.has(r.a.id)&&!usedFranchise.has(franchiseKey(r.a))
+      &&r.taste<=0.03&&r.favSim<0.22&&r.qp>=0.22)
+      .sort((x,y)=>y.qp-x.qp);
+    const spots=[11,17,23];
+    let inserted=0;
+    for(const cand of explorePool){
+      if(inserted>=exploreN) break;
+      const ex=Object.assign({},cand,{explore:true,
+        why:"🌱 Para explorar fuera de tu burbuja · "+(cand.r>=8?"muy bien calificado":"bien calificado y popular")});
+      const pos=Math.min(spots[inserted],selected.length);
+      selected.splice(pos,0,ex);
+      used.add(cand.a.id); usedFranchise.add(franchiseKey(cand.a)); inserted++;
+    }
+  }
+  const rest=list.filter(r=>!used.has(r.a.id));
+  return selected.concat(rest);
 }
+let REC_CACHE={sig:null,result:null};
 function recommendations(){
-  const idf=recIdf();
-  const {w,has,normW,favorites,prefLogEp}=genreProfile();
+  const sig=Object.entries(state.list).map(([id,e])=>id+":"+(e.status||"")+":"+(e.rating||0)).join("|")
+    +"#"+Object.keys(state.extra||{}).join("|");
+  if(REC_CACHE.sig===sig&&REC_CACHE.result) return REC_CACHE.result;
+  const idx=recIndex();
+  const prof=genreProfile();
+  const {aff,pairAff,has,conf,favorites,hated,era,prefLog2Ep,longCount}=prof;
   const excluded=new Set(Object.entries(state.list)
     .filter(([,e])=>["seen","want","disliked","nowant"].includes(e.status)).map(([id])=>id));
   const scored=[];
   for(const a of catalog()){
     if(!isSeries(a)||excluded.has(a.id)) continue;
-    /* encaje de géneros (coseno con IDF) */
-    let dot=0, candNorm=0; const hits=[];
-    const scale=1/Math.sqrt(Math.max(1,a.g.length));
-    for(const g of a.g){
-      const v=(idf[g]||1)*scale; candNorm+=v*v;
-      if(w[g]){ dot+=w[g]*v; hits.push([g,w[g]*(idf[g]||1)]); }
+    const st=recStatic(a), genres=st.genres;
+    /* afinidad de géneros y pares, suavizada */
+    let affSum=0; const hits=[];
+    for(const g of genres){
+      if(aff[g]){ const v=idx.idf[g]||1; affSum+=v*aff[g]; hits.push([g,aff[g]*v]); }
     }
-    const cos=has?dot/(normW*(Math.sqrt(candNorm)||1)):0;
+    const simpleAff=st.idfSum?affSum/st.idfSum:0;
+    let pairAffSum=0,pairEvidence=false;
+    for(const p of st.pairs){
+      if(pairAff[p]){ pairAffSum+=idx.pairIdf[p]*pairAff[p]; pairEvidence=true; }
+    }
+    const pairIdfSum=st.pairIdfSum;
+    const pairTaste=pairEvidence&&pairIdfSum?pairAffSum/pairIdfSum:simpleAff;
+    const taste=has?0.65*simpleAff+0.35*pairTaste:0;
     hits.sort((x,y)=>y[1]-x[1]);
-    /* similitud con favoritos 4-5★ */
-    let favSim=0, bestFav=null, bestJac=0;
-    for(const f of favorites){
-      const setA=new Set(a.g), setF=new Set(f.a.g);
-      let inter=0, union=0;
-      for(const g of new Set([...setA,...setF])){
-        union+=idf[g]||1; if(setA.has(g)&&setF.has(g)) inter+=idf[g]||1;
+    /* similitud con favoritos 4-5★ y penalización de clon odiado */
+    let favSim=0,bestFav=null,bestSimRaw=0,clonePenalty=0;
+    if(has&&(favorites.length||hated.length)){
+      for(const f of favorites){
+        const sim=seriesSimS(st,f.st);
+        const weighted=sim*(0.75+0.25*Math.min(1,f.weight));
+        if(weighted>favSim){ favSim=weighted; bestFav=f.a; bestSimRaw=sim; }
       }
-      const jac=union?inter/union:0;
-      const era=Math.exp(-Math.abs((a.y||2000)-(f.a.y||2000))/18);
-      const len=(a.ep>0&&f.a.ep>0)?Math.exp(-Math.abs(Math.log((a.ep+1)/(f.a.ep+1)))/1.2):0.5;
-      const sim=jac*(0.72+0.14*era+0.14*len)*(f.rating>=5?1:0.8);
-      if(sim>favSim){ favSim=sim; bestFav=f.a; bestJac=jac; }
+      for(const h of hated){
+        const sim=seriesSimS(st,h.st);
+        if(sim>0.55){
+          const pen=1.15*h.strength*Math.pow((sim-0.55)/0.45,1.5);
+          if(pen>clonePenalty) clonePenalty=pen;
+        }
+      }
     }
-    /* calidad y popularidad: empujón, no rey */
-    const quality=a.r?Math.max(-0.6,Math.min(0.8,((a.r-7.4)/2))):-0.25;
+    /* nota bayesiana (popularidad como votos) + popularidad logarítmica */
     const rank=(typeof POPRANK!=="undefined")?POPRANK[a.id]:null;
-    const pop=rank?Math.max(0,Math.min(1,(Math.log10(3000)-Math.log10(rank))/3.5)):0.05;
-    let lengthPenalty=0;
-    if(has&&prefLogEp!==null&&a.ep>0)
-      lengthPenalty=-0.35*Math.min(1,Math.abs(Math.log(a.ep)-prefLogEp)/2.2);
-    const raw=has
-      ? 2.6*cos + 1.15*favSim + 0.34*quality + 0.30*pop + lengthPenalty + ((!rank&&(a.r||0)<7.8)?-0.18:0)
-      : 0.55*quality + 0.65*pop + ((a.ep>0&&a.ep<=26)?0.05:0);
-    const posHits=hits.filter(h=>h[1]>0), negHits=hits.filter(h=>h[1]<0);
-    let why;
-    if(has&&bestFav&&bestJac>=0.22){
-      const shared=a.g.filter(g=>bestFav.g.includes(g)).slice(0,2);
-      why="Porque te gustó "+bestFav.t+(shared.length?" · comparten "+shared.map(g=>g.toLowerCase()).join(" y "):"");
-    } else if(has&&posHits.length){
-      why="Va con tu gusto por "+posHits.slice(0,2).map(h=>h[0].toLowerCase()).join(" y ");
-    } else if(has&&negHits.length){
-      why="Lejos de lo que marcaste que no te gustó";
-    } else if(has){
-      why="Para salir de tu zona, pero con buena nota";
-    } else {
-      why=rank&&rank<=100?"De lo más popular y mejor calificado":"Popular y bien calificado";
+    const votes=rank?recClamp(4000/(rank+20),3,200):2;
+    const bayes=a.r>0?(votes*a.r+25*idx.meanRating)/(votes+25):idx.meanRating-0.35;
+    const quality=recClamp((bayes-7.3)/1.4,-1,1);
+    const pop=rank?recClamp((Math.log10(3000)-Math.log10(rank))/3.48,0,1):0.03;
+    const qp=0.65*quality+0.35*(pop-0.25);
+    /* época auto-apagable y duración asimétrica en log2 */
+    let eraTerm=0;
+    if(has&&era&&a.y){
+      const sd=era.sd+4;
+      eraTerm=0.18*(Math.exp(-Math.pow(a.y-era.mean,2)/(2*sd*sd))-0.5);
     }
-    const pct=has
-      ? Math.max(55,Math.min(97,Math.round(48+48/(1+Math.exp(-1.25*(raw-0.75))))))
-      : Math.max(65,Math.min(94,Math.round(76+raw*22)));
-    scored.push({a,raw,why,pct});
+    let durationPenalty=0;
+    if(has&&prefLog2Ep!==null&&longCount<2){
+      if(a.ep>0){
+        const d=Math.log2(a.ep)-prefLog2Ep;
+        durationPenalty=d>0?-0.24*Math.min(1,d/3):-0.06*Math.min(1,-d/3);
+      } else durationPenalty=-0.03;
+    }
+    const raw=has
+      ? (0.85+1.35*conf)*taste+(0.45+0.65*conf)*favSim+(0.80-0.45*conf)*qp
+        +eraTerm+durationPenalty-clonePenalty
+      : 1.2*qp+((a.ep>0&&a.ep<=26)?0.04:0);
+    const posHits=hits.filter(h=>h[1]>0.02),negHits=hits.filter(h=>h[1]<-0.02);
+    const whyGenre=!has
+      ? (rank&&rank<=100?"De lo más popular y mejor calificado":"Popular y bien calificado")
+      : posHits.length
+        ? "Va con tu gusto por "+posHits.slice(0,2).map(h=>h[0].toLowerCase()).join(" y ")
+        : negHits.length
+          ? "Lejos de lo que marcaste que no te gustó"
+          : "Para salir de tu zona, pero con buena nota";
+    let why=whyGenre,favId=null;
+    if(has&&bestFav&&bestSimRaw>=0.42){
+      const shared=genres.filter(g=>(bestFav.g||[]).includes(g)).slice(0,2);
+      why="Porque te gustó "+bestFav.t+(shared.length?" · comparten "+shared.map(g=>g.toLowerCase()).join(" y "):"");
+      favId=bestFav.id;
+    }
+    scored.push({a,raw,why,whyGenre,favId,taste,favSim,qp,hasProfile:has,pct:0});
+  }
+  /* % calibrado: z-score sobre todo el catálogo, techo según confianza */
+  if(scored.length){
+    const mean=scored.reduce((s,r)=>s+r.raw,0)/scored.length;
+    const sd=Math.sqrt(scored.reduce((s,r)=>s+Math.pow(r.raw-mean,2),0)/scored.length)||1;
+    const ceiling=81+15*conf;
+    for(const r of scored){
+      const z=(r.raw-mean)/sd;
+      r.pct=Math.round(50+(ceiling-50)/(1+Math.exp(-(1.25*z-0.45))));
+    }
   }
   scored.sort((x,y)=>y.raw-x.raw);
-  return diversifyRecs(scored,25);
+  const result=diversifyRecs(scored,25);
+  REC_CACHE={sig,result};
+  return result;
 }
+let homeCooldown={};   /* id -> tandas desde que salió en Cambiar */
+let homeExploreIds=new Set();
 function shuffleHome(){
   const recs=recommendations();
   if(recs.length<2) return;
-  const shown=new Set(homeShownIds);
-  const pool=recs.slice(0,Math.min(recs.length,400));
-  /* mezcla ponderada: los de mayor % salen antes más seguido,
-     pero cada toque da un conjunto distinto y sin repetir el anterior */
-  const keyed=pool.map((r,i)=>{
-    const w=Math.max(0.25,Math.pow((r.pct-48)/10,2))*(1+2/(1+i/30));
-    return {r,k:Math.pow(Math.random(),1/w)};
-  }).sort((a,b)=>b.k-a.k).map(x=>x.r);
-  const fresh=keyed.filter(r=>!shown.has(r.a.id));
-  const repeat=keyed.filter(r=>shown.has(r.a.id));
-  const ordered=diversifyRecs(fresh.concat(repeat),25);
+  const pool=recs.slice(0,Math.min(recs.length,240));
+  /* ruido controlado (Gumbel, temperatura baja) + enfriamiento de las
+     últimas tandas: lo recién mostrado baja, no es shuffle plano */
+  for(const r of pool){
+    const age=homeCooldown[r.a.id];
+    const cool=age===0?0.55:age===1?0.32:age===2?0.16:0;
+    const u=Math.min(0.999999,Math.max(0.000001,Math.random()));
+    r._adj=r.raw-cool+0.20*(-Math.log(-Math.log(u)));
+  }
+  const orderedPool=pool.slice().sort((x,y)=>y._adj-x._adj);
+  const inPool=new Set(pool.map(r=>r.a.id));
+  const ordered=diversifyRecs(orderedPool.concat(recs.filter(r=>!inPool.has(r.a.id))),25,r=>(r._adj!==undefined?r._adj:r.raw));
+  const head=ordered.slice(0,25);
+  homeExploreIds=new Set(head.filter(r=>r.explore).map(r=>r.a.id));
+  for(const id of Object.keys(homeCooldown)){
+    homeCooldown[id]++;
+    if(homeCooldown[id]>2) delete homeCooldown[id];
+  }
+  for(const r of head) homeCooldown[r.a.id]=0;
   const inOrder=new Set(ordered.map(r=>r.a.id));
   homeOrderIds=ordered.map(r=>r.a.id)
     .concat(recs.filter(r=>!inOrder.has(r.a.id)).map(r=>r.a.id));
@@ -988,6 +1207,9 @@ function renderHome(){
     display=homeOrderIds.map(id=>byRec.get(id)).filter(Boolean)
       .concat(recs.filter(r=>!inOrder.has(r.a.id)));
   }
+  if(homeOrderIds&&homeExploreIds.size)
+    display=display.map((r,i)=>homeExploreIds.has(r.a.id)&&i<25&&!r.explore
+      ?Object.assign({},r,{explore:true,why:"🌱 Para explorar fuera de tu burbuja · bien calificado y popular"}):r);
   homeDisplay=display;
   homeShownIds=display.slice(0,homeLimit+1).map(r=>r.a.id);
   let html=`<div class="hello">Qué onda, <b>Equis</b><br>${hasList?"Esto te puede gustar hoy, según tu lista":"Marquemos tus favoritos y te recomiendo a tu medida"}</div>`;
@@ -1115,8 +1337,8 @@ function allGenres(){
 }
 function filteredCatalog(){
   let items=catalog().filter(isSeries);
-  const q=norm(filters.q.trim());
-  if(q) items=items.filter(a=>(a._n||norm(a.t+" "+(a.alt||""))).includes(q));
+  const q=norm(filters.q.trim()).replace(/[^a-z0-9]/g,"");
+  if(q) items=items.filter(a=>searchKeyOf(a).includes(q));
   if(filters.genre!=="Todos") items=items.filter(a=>a.g.includes(filters.genre));
   if(filters.short) items=items.filter(a=>a.ep>0&&a.ep<=13);
   if(filters.free) items=items.filter(a=>a.free&&a.free.length);
@@ -1326,7 +1548,7 @@ function openSheet(id,keepScroll){
       <div><b>${a.r?"★ "+a.r:"—"}</b><span>nota</span></div>
       <div><b>${a.y}</b><span>año</span></div>
     </div>
-    ${a.seasons?`<p class="hint" style="margin:0 0 10px">📺 ${a.seasons.length} temporadas · ${a.ep} capítulos en total<br>${a.seasons.map((m,i)=>(m.t&&m.t.startsWith("Saga")?m.t:"T"+(i+1))+": "+(m.ep||"?")+" caps").join(" · ")}</p>`:""}
+    ${a.seasons?`<p class="hint" style="margin:0 0 10px">📺 ${a.seasons.length} temporadas · ${a.ep} capítulos en total<br>${a.seasons.map((m,i)=>(m.t&&!/^Temporada \d+$/.test(m.t)?m.t:"T"+(i+1))+": "+(m.ep||"?")+" caps").join(" · ")}</p>`:""}
     <p class="syn">${esc(a.s)}</p>
     <div class="listbtns">
       <button class="lbtn ${e&&e.status==="seen"?"on":""}" data-status="${a.id}:seen">✓ Ya lo vi</button>
@@ -1407,9 +1629,18 @@ function closeSearch(){
   document.getElementById("searchOverlay").classList.remove("on");
   document.body.style.overflow="";
 }
+const SEARCH_KEY=new WeakMap();
+function searchKeyOf(a){
+  let k=SEARCH_KEY.get(a);
+  if(k===undefined){
+    k=norm((a._n||(a.t+" "+(a.alt||"")))+(a.seasons?" "+a.seasons.map(m=>m.t).join(" "):"")).replace(/[^a-z0-9]/g,"");
+    SEARCH_KEY.set(a,k);
+  }
+  return k;
+}
 function localSearch(q){
-  const nq=norm(q.trim()); if(!nq) return [];
-  return catalog().filter(a=>isSeries(a)&&(a._n||norm(a.t+" "+(a.alt||""))).includes(nq)).slice(0,20);
+  const nq=norm(q.trim()).replace(/[^a-z0-9]/g,""); if(!nq) return [];
+  return catalog().filter(a=>isSeries(a)&&searchKeyOf(a).includes(nq)).slice(0,20);
 }
 function renderOvResults(q,online,note){
   const box=document.getElementById("ovResults");
