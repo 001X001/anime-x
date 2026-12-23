@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.9</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.0</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -607,6 +607,24 @@ const FREE19={
 };
 for(const [id,arr] of Object.entries(FREE19)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
 for(const id of ["k1407","k46703","k1118","k2016","k47333","k48550","k47923","k49892","k47372","corte-tiempos-de-guerra-ia","k47433","k48263","k48950","haigakura","k5475","k42538"]) FREE_COMPLETE.add(id);
+/* Gratis v2.0: pasada exhaustiva SOLO a Mercado Play México (dic-2026).
+   Mercado Play es la única sección gratis de video de Mercado Libre (Clips y Live son
+   comercio; Meli+ es suscripción; la renta de películas no es gratis). No expone URL
+   verificable por título para estos animes: nota de búsqueda honesta.
+   Retiros dic-2026 ya aplicados antes: paquete Viz (Naruto, Hunter x Hunter, Death Note,
+   Inuyasha, Boruto, Capitán Tsubasa, Yashahime) y Lupin III Partes 4-6 (17-dic-2026). */
+const MP20="https://www.mercadolibre.com.mx/mercado-play";
+const FREE20={
+ "k1429":[{n:"Mercado Play",u:MP20,note:"Completa en Mercado Play · Bartender (2006), 11 capítulos con subtítulos en español · busca «Bartender» en Mercado Play"}],
+ "k49143":[{n:"Mercado Play",u:MP20,note:"Parcial en Mercado Play · Umamusume: Cinderella Gray con subtítulos en español, sin confirmar todos los capítulos · busca «Umamusume: Cinderella Gray» en Mercado Play"}],
+ "k263":[{n:"Mercado Play",u:MP20,note:"Parcial en Mercado Play · Beyblade clásico (2001), 51 capítulos con el doblaje latino original · busca «Beyblade» en Mercado Play"}],
+ "k3387":[{n:"Mercado Play",u:MP20,note:"Parcial en Mercado Play · Yu-Gi-Oh! 5D's gratis en México, sin confirmar temporadas ni idioma · busca «Yu-Gi-Oh! 5D's» en Mercado Play"}],
+ "yowamushi-pedal":[{n:"Mercado Play",u:MP20,note:"Parcial en Mercado Play · Yowamushi Pedal con doblaje latino, temporada 1 (38 capítulos), sin confirmar las demás · busca «Yowamushi Pedal» en Mercado Play"}],
+ "k857":[{n:"Mercado Play",u:MP20,note:"Parcial en Mercado Play · El Puño de la Estrella del Norte, la serie clásica en México, sin confirmar todos los capítulos · busca «El Puño de la Estrella del Norte» en Mercado Play"}]
+};
+for(const [id,arr] of Object.entries(FREE20)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
+/* Fate/kaleid: en MX también constan T2 y T3 en Mercado Play (dic-2026) */
+for(const f of ((BY_ID.get("k7173")||{}).free||[])) if(f.n==="Mercado Play") f.note="Parcial en Mercado Play · Fate/kaleid liner Prisma Illya, temporadas 1 a 3 con doblaje latino · busca «Fate/kaleid» en Mercado Play";
 /* nota ViX precisa v1.9 */
 for(const f of ((BY_ID.get("yu-gi-oh")||{}).free||[])) if(f.n==="ViX") f.note="Parcial en ViX gratis con anuncios · Yu-Gi-Oh! ARC-V temporada 1 (49 capítulos) con doblaje latino";
 
