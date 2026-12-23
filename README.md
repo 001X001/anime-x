@@ -8,6 +8,6 @@ App de Equis para anotar animes vistos y recibir recomendaciones según sus gust
 - **Mis gustos**: mapa de géneros y estadísticas.
 - Cada ficha muestra portada, capítulos, duración, año, nota, sinopsis y **dónde verlo gratis legal en México** cuando está confirmado (Pluto TV, Tubi, Mercado Play, YouTube oficial). Sin enlaces piratas.
 
-PWA en HTML/CSS/JS sin dependencias. La lista se guarda en `localStorage` del teléfono, con respaldo exportar/importar JSON. Catálogo semilla de 166 animes con portadas de Kitsu/MyAnimeList.
+PWA en HTML/CSS/JS sin dependencias. La lista se guarda en `localStorage` del teléfono, con respaldo exportar/importar JSON. Catálogo de 4,778 animes (v1.1): 166 curados con sinopsis en español y disponibilidad gratis legal verificada en México, más 4,612 de los más populares/mejor calificados de Kitsu con portada, capítulos, año, nota, géneros en español y sinopsis breve de Kitsu.
 
 Publicada con GitHub Pages. Para actualizar: subir los archivos y cambiar la versión de caché en `sw.js` si cambia la app.
