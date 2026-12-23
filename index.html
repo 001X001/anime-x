@@ -43,7 +43,11 @@ h1{font-size:23px;margin:0;letter-spacing:.4px}h1 span{color:var(--gold)}
 .primary{background:#fff;color:#4c1d95}.goldb{background:var(--gold);color:#422006}
 .ghost{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .violet{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 2px 11px}
+.shufflebtn{border:1px solid rgba(245,197,66,.6);background:linear-gradient(145deg,rgba(245,197,66,.25),rgba(168,85,247,.3));color:var(--goldtx);border-radius:999px;padding:9px 15px;font-weight:900;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.shufflebtn:active{transform:scale(.95)}
+.heroshuffle{position:absolute;top:12px;right:12px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.65);background:rgba(10,5,25,.55);color:#fff;font-size:20px;backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.heroshuffle:active{transform:scale(.93)}
 .sec b{font-size:17px}.sec span{color:#a78bfa;font-size:12px;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 @media(min-width:520px){.grid{grid-template-columns:1fr 1fr 1fr}}
@@ -149,7 +153,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.2</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.3</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -200,6 +204,9 @@ let state = loadState();
 let tab = "home";
 let filters = {genre:"Todos", short:false, free:false, sort:"reco", q:"", limit:60};
 let homeLimit = 24;
+let homeOrderIds = null; /* orden mezclado del inicio (botón Cambiar) */
+let homeShownIds = [];   /* ids del conjunto en pantalla */
+let homeDisplay = [];    /* recomendaciones en el orden actual del inicio */
 let picks = new Set();
 let currentId = null;
 
@@ -313,6 +320,28 @@ function recommendations(){
     return {...x,pct};
   });
 }
+function shuffleHome(){
+  const recs=recommendations();
+  if(recs.length<2) return;
+  const shown=new Set(homeShownIds);
+  const pool=recs.slice(0,Math.min(recs.length,240));
+  /* mezcla ponderada: los de mayor % y mejor posición salen antes más seguido,
+     pero cada toque da un conjunto distinto */
+  const keyed=pool.map((r,i)=>{
+    const w=Math.max(0.25,Math.pow((r.pct-52)/9,3))*(1+3/(1+i/20));
+    return {id:r.a.id,k:Math.pow(Math.random(),1/w)};
+  }).sort((a,b)=>b.k-a.k);
+  const order=keyed.map(x=>x.id);
+  const fresh=order.filter(id=>!shown.has(id));
+  const repeat=order.filter(id=>shown.has(id));
+  /* los que ya están en pantalla van al final: no se repite el conjunto si el pool alcanza */
+  homeOrderIds=fresh.concat(repeat);
+  homeLimit=24;
+  renderHome();
+  const hero=document.querySelector("#screen-home .hero");
+  if(hero) window.scrollTo({top:Math.max(0,hero.getBoundingClientRect().top+window.scrollY-84),behavior:"smooth"});
+  toast("🔀 Otro conjunto para ti");
+}
 function popular(){
   const ids=["frieren-beyond-journey-s-end","fullmetal-alchemist-brotherhood","attack-on-titan","death-note","one-piece","demon-slayer","jujutsu-kaisen","spy-family","vinland-saga","hunter-hunter-2011","cowboy-bebop","steins-gate"];
   return ids.map(byId).filter(Boolean);
@@ -360,6 +389,15 @@ function renderHome(){
   const el=document.getElementById("screen-home");
   const hasList=Object.keys(state.list).length>0;
   const recs=recommendations();
+  let display=recs;
+  if(homeOrderIds&&homeOrderIds.length){
+    const byRec=new Map(recs.map(r=>[r.a.id,r]));
+    const inOrder=new Set(homeOrderIds);
+    display=homeOrderIds.map(id=>byRec.get(id)).filter(Boolean)
+      .concat(recs.filter(r=>!inOrder.has(r.a.id)));
+  }
+  homeDisplay=display;
+  homeShownIds=display.slice(0,homeLimit+1).map(r=>r.a.id);
   let html=`<div class="hello">Qué onda, <b>Equis</b><br>${hasList?"Esto te puede gustar hoy, según tu lista":"Marquemos tus favoritos y te recomiendo a tu medida"}</div>`;
   if(!hasList){
     html+=`<div class="onboard"><h2>Escoge los que ya viste y te gustaron</h2>
@@ -368,10 +406,11 @@ function renderHome(){
       <div class="btns"><button class="btn goldb" id="picksDone">Listo, recomiéndame</button>
       <button class="btn ghost" id="picksSkip">Mejor exploro el catálogo</button></div></div>`;
   }
-  if(recs.length){
-    const top=recs[0];
+  if(display.length){
+    const top=display[0];
     html+=`<div class="hero" data-open="${top.a.id}">
       ${top.a.c||top.a.p?`<img src="${esc(top.a.c||top.a.p)}" alt="Portada de ${esc(top.a.t)}" onerror="this.remove()">`:""}
+      <button class="heroshuffle shuffleBtn" aria-label="Cambiar los animes recomendados" title="Cambiar">🔀</button>
       <div class="shade"></div><div class="hcontent">
       <span class="match">${top.pct}% para ti</span>
       <h2>${esc(top.a.t)}</h2>
@@ -381,9 +420,9 @@ function renderHome(){
         <button class="btn primary" data-want="${top.a.id}">＋ Quiero verlo</button>
         <button class="btn ghost" id="surprise">🎲 Sorpréndeme</button>
       </div></div></div>
-      <div class="sec"><b>Recomendados para ti</b><span>${recs.length} en el catálogo</span></div>
-      <div class="grid">${recs.slice(1,homeLimit+1).map(r=>cardHTML(r.a,r.pct,r.why)).join("")}</div>
-      ${recs.length>homeLimit+1?`<div class="btns" style="justify-content:center"><button class="btn violet" id="moreRecs">Ver más recomendaciones</button></div>`:""}`;
+      <div class="sec"><b>Recomendados para ti</b><span>${recs.length} en el catálogo</span><button class="shufflebtn shuffleBtn">🔀 Cambiar</button></div>
+      <div class="grid">${display.slice(1,homeLimit+1).map(r=>cardHTML(r.a,r.pct,r.why)).join("")}</div>
+      ${display.length>homeLimit+1?`<div class="btns" style="justify-content:center"><button class="btn violet" id="moreRecs">Ver más recomendaciones</button></div>`:""}`;
   } else {
     html+=`<div class="empty" style="margin-top:16px">Ya marcaste todo el catálogo, Equis. Busca con la lupa y trae más animes de la base en línea.</div>`;
   }
@@ -392,17 +431,18 @@ function renderHome(){
   if(done) done.onclick=()=>{
     if(!picks.size){ toast("Toca al menos uno que te haya gustado"); return; }
     for(const id of picks){ const a=byId(id); state.list[id]={status:"seen",rating:5,progress:a?a.ep:0}; }
-    picks.clear(); save(); renderAll(); toast("Listo: ya sé por dónde van tus gustos ✓");
+    picks.clear(); homeOrderIds=null; homeLimit=24; save(); renderAll(); toast("Listo: ya sé por dónde van tus gustos ✓");
     window.scrollTo({top:0,behavior:"smooth"});
   };
   const skip=document.getElementById("picksSkip");
   if(skip) skip.onclick=()=>switchTab("search");
   const more=document.getElementById("moreRecs");
   if(more) more.onclick=()=>{ const y=window.scrollY; homeLimit+=24; renderHome(); window.scrollTo(0,y); };
+  el.querySelectorAll(".shuffleBtn").forEach(b=>b.onclick=(ev)=>{ ev.stopPropagation(); shuffleHome(); });
   const sur=document.getElementById("surprise");
   if(sur) sur.onclick=(ev)=>{
     ev.stopPropagation();
-    const pool=recommendations().slice(0,40);
+    const pool=(homeDisplay.length?homeDisplay:recommendations()).slice(0,40);
     if(pool.length) openSheet(pool[Math.floor(Math.random()*pool.length)].a.id);
   };
 }
