@@ -64,7 +64,9 @@ h1{font-size:23px;margin:0;letter-spacing:.4px}h1 span{color:var(--gold)}
 .meta{color:var(--mut);font-size:11.5px;margin:0 2px;line-height:1.45}
 .card .why{font-size:11.5px!important;margin:5px 2px 0!important;line-height:1.4}
 .mini{width:100%;margin-top:9px;border:0;border-radius:11px;padding:9px;background:rgba(167,139,250,.18);color:#ddd6fe;font-weight:800;font-size:12.5px}
-.mini.done{background:#16a34a;color:#fff}.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.cardbtns .seenbtn{grid-column:1/-1}.cardbtns .mini{margin-top:0;padding:9px 2px;font-size:11.5px;line-height:1.15;min-height:38px}.mini.seenbtn{background:rgba(59,130,246,.25);color:#bfdbfe;border:1px solid rgba(96,165,250,.65)}.mini.seenbtn.done{background:#2563eb;color:#fff;border-color:#60a5fa}.mini.wantbtn{background:rgba(34,197,94,.22);color:#bbf7d0;border:1px solid rgba(74,222,128,.5)}.mini.wantbtn.done{background:#16a34a;color:#fff}.mini.nowantbtn{background:rgba(239,68,68,.20);color:#fecaca;border:1px solid rgba(248,113,113,.5)}.mini.nowantbtn.done{background:#b91c1c;color:#fff}
+.mini.done{background:#16a34a;color:#fff}.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.cardbtns .mini{margin-top:0;padding:9px 2px;font-size:11.5px;line-height:1.15;min-height:38px}.mini.seenbtn{background:rgba(59,130,246,.25);color:#bfdbfe;border:1px solid rgba(96,165,250,.65)}.mini.seenbtn.done{background:#2563eb;color:#fff;border-color:#60a5fa}.mini.wantbtn{background:rgba(34,197,94,.22);color:#bbf7d0;border:1px solid rgba(74,222,128,.5)}.mini.wantbtn.done{background:#16a34a;color:#fff}.mini.nowantbtn{background:rgba(239,68,68,.20);color:#fecaca;border:1px solid rgba(248,113,113,.5)}.mini.nowantbtn.done{background:#b91c1c;color:#fff}
+.mini.watchingbtn{background:rgba(245,197,66,.22);color:#fde68a;border:1px solid rgba(245,197,66,.6)}
+.mini.watchingbtn.done{background:#b45309;color:#fff;border-color:#f5c542}
 .onboard{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.3);border-radius:20px;padding:15px;margin-top:14px}
 .onboard h2{margin:0 0 6px;font-size:19px}.onboard p{margin:0;color:var(--mut);font-size:13px;line-height:1.55}
 .pickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
@@ -118,7 +120,11 @@ select.sort option{color:#111}
 .sheet.on{display:flex}
 .sheetcard{background:linear-gradient(180deg,#211647,#150e2e);width:100%;max-width:560px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;border-top:1px solid rgba(245,197,66,.35);animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
-.sheetcover{position:relative;height:300px;background:#221744}
+.sheetcover{position:relative;height:300px;background:linear-gradient(150deg,#2a1d52,#4c1d95)}
+.thumbfb{display:grid;place-items:center;font-weight:900;font-size:24px;color:#e9d5ff;background:linear-gradient(150deg,#2a1d52,#4c1d95)}
+.sheetfb{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;font-weight:900;font-size:26px;line-height:1.2}
+.sheetcover.noimg .sheetfb{display:grid}
+.sheetcover:not(:has(img)) .sheetfb{display:grid}
 .sheetcover img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .sheetcover .shade{background:linear-gradient(180deg,rgba(10,5,25,.05) 35%,#1a1138 98%)}
 .sheetclose{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
@@ -153,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.5</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.6</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -224,6 +230,11 @@ function loadState(){
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 const ALL=SEED.concat(SEED2);
+
+/* v1.6: sinopsis que quedaron en inglés, traducidas; género genérico «Anime» fuera */
+const SYN_ES16={"k7129": "Repartidos por el mundo hay varios laberintos extraños que esconden tesoros increíbles. Esos lugares misteriosos, conocidos como «mazmorras», se dice que son obra de los Magi, una clase de magos poderosísimos.", "k1657": "Venerados como héroes por defender Tristain, Louise y su familiar Saito enfrentan una gran presión para seguir protegiendo el reino.", "k7359": "La magia Onmyoudou fue una técnica poderosa usada por los japoneses durante la Segunda Guerra Mundial para tomar ventaja y convertir a su nación en una fuerza temible.", "k6583": "La magia y la ciencia chocan cuando el desafortunado Kamijo, la monja en entrenamiento Index y algunos de sus aliados únicos —y antiguos enemigos— intentan proteger a una cantante hermosa y talentosa ligada a un misterio.", "k42638": "En medio de una guerra de cien años, el joven Iska es enviado a asesinar a Aliceliese, la Bruja de la Calamidad de Hielo. Debían matarse el uno al otro, pero su primer encuentro en el campo de batalla siembra dudas en ambos.", "k8192": "Corto animado con una historia original que se proyectó junto a la película de Sekaiichi Hatsukoi: Yokozawa Takafumi no Baai.", "k8579": "Especiales cortos que se emitieron en el sitio web oficial.", "k10802": "Tráiler de un anime crossover falso creado por Shaft como broma del Día de los Inocentes, celebrando su 40.º aniversario.", "k12531": "Pokémon Generations revisita cada generación de los videojuegos de Pokémon para dar nueva luz a momentos inolvidables.", "k41325": "Episodios 13 y 14 de Drifters lanzados solo en Blu-ray. No venían con los volúmenes 1-7 de la serie principal ni se etiquetaron como «volumen 8» en el sitio oficial.", "k6030": "La película Ghost in the Shell: Stand Alone Complex: Solid State Society, de Kenji Kamiyama y Production I.G, convertida a 3D estereoscópico.", "k5997": "Remake de Dragon Ball Z: Plan para destruir a los saiyajin. Extra del juego Dragon Ball Raging Blast 2 en Xbox 360/PS3.", "k42380": "Resumen de la serie Free!: Dive to the Future con escenas nuevas.", "k6588": "Nueve humanos comunes de distintas partes del mundo son secuestrados y transformados en ciborgs con poderes asombrosos para usarlos como armas.", "k49203": "Anunciado en el especial de grabación pública de Konosuba Radio: episodios OVA de la tercera temporada de KonoSuba.", "k47470": "Recopilación en cines de Bocchi the Rock!: repasa desde que Bocchi se une a Kessoku Band hasta su primer concierto exitoso.", "k47198": "Anunciado en el evento «Gintama Ato no Matsuri 2023»: adaptación al anime de la novela ligera spin-off de Gintama.", "k46049": "Anunciado en el concierto final del 10.º aniversario de THE iDOLM@STER Cinderella Girls: adaptación al anime del manga spin-off U149.", "k50120": "Resumen de Chainsaw Man, con adaptación extra de varios capítulos omake (extras) del final del manga.", "k13943": "Comerciales de Dunlop Tyres Japón para su línea de neumáticos Winter Maxx.", "k7777": "Otokojuku: una escuela privada para delincuentes juveniles que fueron expulsados de escuelas normales.", "k1204": "Ambientada unos años antes de Bubblegum Crisis Tokyo 2040, A.D. Police sigue a la división especial de policía de Mega-Tokyo creada para enfrentar a los boomers rebeldes.", "k10138": "El alocado y lindo pero tosco Wooser regresa para otra temporada de su vida al día.", "k6692": "Kaede Wakamiya, del Club de Investigación del Amor Koi-Ken, comenta que ser idol debe ser facilísimo, un comentario que irrita a la idol Nagisa.", "k8759": "Especiales emitidos en Nico Nico Douga y YouTube, lanzados después en Blu-ray y DVD.", "k12040": "Studio Ghibli animó el Choujuu-Jinbutsu-Giga Emaki, los famosos pergaminos japoneses de «dibujos de pájaros, animales y personas».", "k43358": "Especiales cortos publicados en la cuenta oficial de Twitter, centrados en el elenco principal de Otome Game no Hametsu Flag.", "k40641": "Historias cortas de la serie Yume Oukoku to Nemureru 100-nin no Ouji-sama.", "k6743": "La segunda serie, The Second Guest, también tiene 25 historias; esta vez la víctima principal es una mujer que acaba de tomar un taxi.", "k5520": "Historias de sexo y sadomasoquismo, basadas en el manga de Young Sunday de Masahiko Kikuni.", "k42928": "Nueva serie ambientada en la misma academia de la película Yo-kai Watch Jam: Yo-kai Gakuen Y.", "k44879": "Mini animaciones con personajes de The Aquatope on White Sand publicadas en la cuenta oficial de Twitter de la serie.", "k46282": "La marca china de fideos He Wei Dao publicó en Weibo a Kirito y Alice de Sword Art Online.", "k40952": "Comerciales animados de la cuarta entrega del juego de cartas coleccionables de Square Enix, Lord of Vermilion.", "k47807": "Comercial animado que promociona la actualización del Festival de los Faroles 2023 de Genshin Impact.", "k48920": "Cortos chibi publicados en la cuenta oficial de Twitter de Nagatoro y en el canal de YouTube de KING AMUSEMENT CREATIVE.", "k48886": "Antes del estreno en TV de Shin Shinka no Mi, una serie de mini animaciones cortas publicadas en línea.", "k13111": "Cortos sobre pandas con mejillas elásticas y gomosas como el mochi.", "k47362": "Comercial animado dirigido por Naoki Miyahara que promociona las novelas Tokimori-tachi no Last Dance y Tanabata no Yoru ni Okaeri.", "k41383": "Película piloto de Aerial Warship Atlantis hecha por un grupo de estudiantes de Kioto.", "k47321": "Video promocional de la Facultad de Ciencias Ambientales y Diseño de la Universidad Femenina Showa.", "k50791": "Corto especial de Mr. Karate, de Masami Obari: Mr. Big y sus secuaces asedian el dojo Kyokugen Karate en South Town, dejando a Marco en aprietos.", "k47792": "Serie de teasers cortos para el debut de la tercera generación de Hololive EN.", "k45153": "Corto animado creado por Masanobu Hiraoka para el sitio Sincho.tv.", "k49354": "La Hyper Blue Police frustra el crimen en Tomica City con sus vehículos especiales.", "k802": "Mr. Money organiza otro Tenka'ichi Budokai y Mr. Satán entra al torneo.", "k8193": "Adaptación en película de la novela ligera BL Sekaiichi Hatsukoi: Yokozawa Takafumi no Baai.", "k11215": "Cortos de la segunda temporada de Steven Universe.", "k1830": "Desapariciones misteriosas ocurren una tras otra en la ciudad de Tatsumi. Kiriya tiene una visión de una misteriosa chica hermosa con orejas de gato.", "k14269": "Cortos parodia súper deformados de Overlord II transmitidos en el canal oficial de YouTube de Kadokawa.", "k43857": "Serie de parodias e historias basadas en Fate/Grand Order.", "k49720": "Versión en cines de Uma Musume: Pretty Derby - ROAD TO THE TOP que incluye escenas nuevas adicionales.", "k13953": "Cortos parodia súper deformados de Shoujo Shuumatsu Ryokou transmitidos en el canal oficial de YouTube de Kadokawa.", "k12891": "Videos promocionales animados de la franquicia del RPG móvil Princess Connect!", "k4780": "Adaptación en anime chino-japonés de la novela clásica «Romance de los Tres Reinos».", "k13645": "Evento del Día de los Inocentes 2017 donde Super Sonico, mascota de Nitro+, se convierte en una superheroína estilo Ultraman: «Ultrasonico».", "k44953": "Cortos chibi de Record of Ragnarok publicados en Twitter y YouTube.", "k8809": "Nueva serie de Tanken Driland con un elenco completamente nuevo.", "k47432": "Secuela corta de BOFURI publicada en el canal de anime de KADOKAWA en YouTube.", "k44280": "Crossover del Día de los Inocentes de Fate/Grand Order y Thunderbolt Fantasy 3.", "k7101": "Corto animado producido para SSK Foods con sus mascotas de marca, publicado directamente en su sitio web.", "k46982": "Especiales cortos de Kami-tachi ni Hirowareta Otoko publicados en la cuenta oficial de Twitter.", "k6307": "Representación de la economía de Japón, basada en el manga homónimo de Shoutarou Ishinomori.", "k9511": "Aventuras del Equipo de Rescate Scrappers.", "k8908": "Cortos animados originales en 3D de The Answerstudio.", "k9429": "Películas cortas animadas de cuentos populares japoneses, incluyendo las historias de Taro Maegami y La familia del pastel de arroz.", "k44281": "Crossover del Día de los Inocentes de Thunderbolt Fantasy y Touken Ranbu.", "k44367": "Cortos hechos para promocionar la película My Little Pony: Equestria Girls – Friendship Games.", "k49988": "Comercial animado que promociona el concierto 2024 de Honkai: Star Rail.", "k44366": "Cortos ambientados después de la película My Little Pony: Equestria Girls - Rainbow Rocks.", "k47674": "Tráiler animado del 3D Live Splash Party!, lanzado como parte de Hololive Summer 2023.", "k47668": "Mini anime de Reign of the Seven Spellblades lanzado en línea.", "k49237": "Comercial animado del kit de inicio Pokemon Battle Academy."};
+for(const a of ALL){ if(SYN_ES16[a.id]) a.s=SYN_ES16[a.id]; if(a.g) a.g=a.g.filter(g=>g&&g!=="Anime"); }
+ALL.push({id:"seitokai-ni-mo-ana-wa-aru",t:"Seitokai ni mo Ana wa Aru!",alt:"Even the Student Council Has Its Holes!",ep:12,dur:24,y:2026,r:7.9,g:["Comedia","Escolar","Shonen","Ecchi"],s:"Ume Mizunoe destaca en literatura japonesa, pero sus notas en ciencias son tan bajas que corre el peligro de repetir el año. Para salvar su expediente acepta unirse al consejo estudiantil de la prestigiosa Academia Fujinasu, donde descubre que sus miembros son un grupo de lo más peculiar: una presidenta carismática pero tímida en secreto, una tesorera intimidante y compañeros tan raros como adorables.",p:"https://media.kitsu.app/anime/49029/poster_image/small-999588e193a135aaf397f4cd828b01f5.jpeg",c:"",st:"En emisión",type:"Serie",free:[]});
 const BY_ID=new Map(ALL.map(a=>[a.id,a]));
 const ALL_TITLES=new Set(ALL.map(a=>norm(a.t)));
 ALL.forEach(a=>{ a._n=norm(a.t+" "+(a.alt||"")); });
@@ -232,7 +243,7 @@ const EXTRA15=[
  {id:"k49358",t:"There's No Freaking Way I'll Be Your Lover! Unless...",alt:"Watashi ga Koibito ni Nareru Wake Naijan, Murimuri!",ep:12,dur:24,y:2025,r:7.8,g:["Comedia","Romance","Harem"],s:"Renako Amaori, una chica antes sombría e incómoda en sociedad, se reinventó para la preparatoria y logró hacer amigas. Pero Mai, la chica más popular de la escuela, se le declara de golpe y empieza una batalla entre ser amigas o ser novias.",p:"https://media.kitsu.app/anime/50180/poster_image/small-dfd83cd62d8c5f4d97c826ab641a5b5c.jpeg",c:"",st:"Terminada",type:"Serie",free:[]},
  {id:"k2984",t:"God Mars",alt:"Rokushin Gattai God Mars",ep:64,dur:24,y:1981,r:6.8,g:["Acción","Mecha","Ciencia ficción"],s:"Takeru, un joven con poderes psíquicos criado en la Tierra, descubre que viene del planeta Gishin y que su padre planea destruir la Tierra. Con el robot gigante God Mars defiende su hogar adoptivo.",p:"https://media.kitsu.app/anime/poster_images/2984/small.jpg",c:"",st:"Terminada",type:"Serie",free:[]},
  {id:"k844",t:"Magical Meow Meow Taruto",alt:"Mahou Shoujo Neko Taruto",ep:12,dur:22,y:2001,r:6.6,g:["Comedia","Fantasía","Recuentos de vida"],s:"Taruto es una gatita mágica que vive con una familia humana y sueña con convertirse en una gran hechicera, aunque sus poderes todavía le salen más tiernos que poderosos.",p:"https://media.kitsu.app/anime/poster_images/844/small.jpg",c:"",st:"Terminada",type:"Serie",free:[]},
- {id:"k50128",t:"Kill Blue",alt:"Kill Ao",ep:12,dur:24,y:2026,r:7.5,g:["Acción","Comedia","Escolar"],s:"Juzo Ogami, un sicario legendario de 39 años, es picado por una avispa modificada y rejuvenece a los 13. Su organización lo manda infiltrado a una secundaria mientras busca la forma de volver a su edad.",p:"",c:"",st:"En emisión",type:"Serie",free:[]}
+ {id:"k50128",t:"Kill Blue",alt:"Kill Ao",ep:12,dur:24,y:2026,r:7.5,g:["Acción","Comedia","Escolar"],s:"Juzo Ogami, un sicario legendario de 39 años, es picado por una avispa modificada y rejuvenece a los 13. Su organización lo manda infiltrado a una secundaria mientras busca la forma de volver a su edad.",p:"https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/Kill_Blue_volume_1_cover.jpg/250px-Kill_Blue_volume_1_cover.jpg",c:"",st:"En emisión",type:"Serie",free:[]}
 ];
 for(const a of EXTRA15){ if(!BY_ID.has(a.id)){ ALL.push(a); BY_ID.set(a.id,a); ALL_TITLES.add(norm(a.t)); a._n=norm(a.t+" "+(a.alt||"")); } }
 
@@ -261,6 +272,12 @@ GROUPS["k789"]=["k789","k1363"];
 
 /* Unificación extra v1.5: larguísimas por sagas y secuelas directas que seguían sueltas */
 GROUPS["pokemon"].push("k46859"); /* Horizons: misma entrada Pokémon, etapa nueva */
+/* v1.6: TODOS los Pokémon sueltos a la entrada principal (Equis: 1 solo por anime).
+   Chronicles, Generations, Twilight Wings, Evolutions, Concierge y cortos ONA que
+   aún salían separados en listas. Películas/OVAs/especiales de 1 capítulo quedan
+   fuera de listas por isSeries, como siempre. */
+for(const id of ["k2141","k12531","k42869","k45055","k47110","k48560","k45599","k45933","k47854","k11738","k47395","k47961","k46759","k46193","k46198","k50421","k49576","k50121"])
+  if(!GROUPS["pokemon"].includes(id)) GROUPS["pokemon"].push(id);
 GROUPS["one-piece"]=["one-piece"];
 GROUPS["k49358"]=["k49358","k50180"];
 GROUPS["k2383"]=["k2383","k2384"];
@@ -335,6 +352,7 @@ const FREE15B={"k13189": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/30
 for(const [id,arr] of Object.entries(FREE15B)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
 for(const id of ["inuyasha", "k10026", "k1009", "k101", "k10350", "k11966", "k128", "k131", "k13189", "k1319", "k13991", "k1558", "k1768", "k2005", "k206", "k2324", "k2344", "k2383", "k2384", "k254", "k261", "k2984", "k305", "k37", "k40611", "k42720", "k43180", "k44199", "k4726", "k49358", "k50180", "k50659", "k559", "k578", "k629", "k6481", "k6861", "k71", "k719", "k757", "k764", "k809", "k8384", "k844", "k971", "shaman-king", "usagi-drop", "yu-gi-oh"]) FREE_COMPLETE.add(id);
 for(const id of ["k1136", "k6729", "k1842", "k851", "k2382", "megalobox", "k42720"]) FREE_COMPLETE.delete(id);
+
 FREE_COMPLETE.add("k1403"); /* Rayearth II dentro de Las Guerreras Mágicas completas en YouTube */
 Object.assign(FREE_LINKS,{"k13189|Tubi": "https://tubitv.com/es-mx/series/300008489/yu-gi-oh-vrains", "k128|Tubi": "https://tubitv.com/es-mx/series/300007089/blood", "k2383|Tubi": "https://tubitv.com/es-mx/series/300004936/spider-riders", "k2384|Tubi": "https://tubitv.com/es-mx/series/300004936/spider-riders", "k6861|Tubi": "https://tubitv.com/es-mx/series/2043/naruto-spin-off-rock-lee-his-ninja-pals", "k131|Tubi": "https://tubitv.com/es-mx/series/4729/the-twelve-kingdoms", "k71|Tubi": "https://tubitv.com/es-mx/series/300014179/after-war-gundam-x", "k11966|Tubi": "https://tubitv.com/es-mx/series/1854/tiger-mask-w", "k2324|Tubi": "https://tubitv.com/es-mx/series/300016212/romeo-s-blue-skies", "k757|Tubi": "https://tubitv.com/es-mx/series/4809/strawberry-panic", "k559|Tubi": "https://tubitv.com/es-mx/series/2096/fancy-lala", "k971|Tubi": "https://tubitv.com/es-mx/series/300008679/mars-daybreak-dubbed", "k206|Tubi": "https://tubitv.com/es-mx/series/300007120/shrine-of-the-morning-mist-dubbed", "k2344|Tubi": "https://tubitv.com/es-mx/series/300012906/around-the-world-with-willy-fog", "k261|Tubi": "https://tubitv.com/es-mx/series/300009549/b-t-x", "k578|Tubi": "https://tubitv.com/es-mx/series/300009076/seven-of-seven-english-dubbed", "k8384|Tubi": "https://tubitv.com/es-mx/series/1837/rowdy-sumo-wrestler-matsutaro", "k2005|Tubi": "https://tubitv.com/es-mx/series/300001243/black-jack-21", "k2984|Tubi": "https://tubitv.com/es-mx/series/2206/god-mars", "k1768|Tubi": "https://tubitv.com/es-mx/series/300005659/the-daichis-earth-s-defense-family-dubbed", "k254|Tubi": "https://tubitv.com/es-mx/series/300009546/requiem-from-the-darkness", "k1009|Tubi": "https://tubitv.com/es-mx/series/3529/figure-17-dubbed", "k629|Tubi": "https://tubitv.com/es-mx/series/2417/uta-kata", "k719|Tubi": "https://tubitv.com/es-mx/series/1960/arjuna", "k809|Tubi": "https://tubitv.com/es-mx/series/300008845/gene-shaft-english-dubbed", "k37|Tubi": "https://tubitv.com/es-mx/series/300006488/avenger-subbed", "k10026|Tubi": "https://tubitv.com/es-mx/series/1838/saint-seiya-soul-of-gold-subbed", "k844|Tubi": "https://tubitv.com/es-mx/series/300008815/magical-meow-meow-taruto-dubbed", "k6481|Tubi": "https://tubitv.com/es-mx/series/2204/brave-10", "k6481|YouTube oficial": "https://www.youtube.com/watch?v=UyYEWDNrSnE", "k764|Tubi": "https://tubitv.com/es-mx/series/4788/girl-s-high", "k1558|Tubi": "https://tubitv.com/es-mx/series/4705/ramen-fighter-miki", "k40611|Tubi": "https://tubitv.com/es-mx/series/300006594/saint-seiya-saintia-sho-subtitled", "usagi-drop|Tubi": "https://tubitv.com/es-mx/series/300007491/bunny-drop", "k101|Tubi": "https://tubitv.com/es-mx/series/300018716/looking-for-the-full-moon", "k10350|Tubi": "https://tubitv.com/es-mx/series/2203/actually-i-am", "inuyasha|Tubi": "https://tubitv.com/es-mx/series/300013876/inuyasha-subtitulado", "k4726|Tubi": "https://tubitv.com/es-mx/series/300013878/inuyasha-the-final-act-subbed", "k49358|Tubi": "https://tubitv.com/es-mx/series/300018791/there-s-no-freaking-way-i-ll-be-your-lover-unless", "k49358|Plex": "https://watch.plex.tv/show/theres-no-freaking-way-ill-be-your-lover-unless", "k50180|Tubi": "https://tubitv.com/es-mx/series/300018791/there-s-no-freaking-way-i-ll-be-your-lover-unless", "k50180|Plex": "https://watch.plex.tv/show/theres-no-freaking-way-ill-be-your-lover-unless", "k1319|Tubi": "https://tubitv.com/es-mx/series/300007967/city-hunter-91", "yu-gi-oh|Plex": "https://watch.plex.tv/show/yu-gi-oh-duel-monsters", "k50659|Plex": "https://watch.plex.tv/es/show/ichijyoma-mankitsu-gurashi", "k13991|YouTube oficial": "https://www.youtube.com/watch?v=0LM2pGCuN-M", "k305|YouTube oficial": "https://www.youtube.com/watch?v=5wW1kF8wjVU&list=PLhLIuhReJ4cdrN41fjep6GoZHf_RUT6V5", "k2160|YouTube oficial": "https://www.youtube.com/watch?v=M3siz2zl_Lc&list=PLhLIuhReJ4ccgBdmaPftQFG4de-QiA5c2", "k43180|Pluto TV": "https://pluto.tv/es/", "k43180|Tubi": "https://tubitv.com/es-mx/series/300007476/yashahime-princess-half-demon-espa-ol", "k44199|Pluto TV": "https://pluto.tv/es/", "k443|Tubi": "https://tubitv.com/es-mx/series/3455/yu-gi-oh-gx", "k3387|Tubi": "https://tubitv.com/es-mx/series/1495/yu-gi-oh-5d-s", "k5995|Tubi": "https://tubitv.com/es-mx/series/3456/yu-gi-oh-zexal", "k8631|Tubi": "https://tubitv.com/es-mx/series/2061/world-trigger-subtitled", "k186|Tubi": "https://tubitv.com/es-mx/series/300008221/ranma", "sailor-moon|Tubi": "https://tubitv.com/es-mx/series/1628/sailor-moon", "k647|Tubi": "https://tubitv.com/es-mx/series/300019041/high-school-kimengumi", "k1315|Tubi": "https://tubitv.com/es-mx/series/2099/monster-rancher", "k1499|Tubi": "https://tubitv.com/es-mx/series/300006496/beyblade-v-force-espa-ol", "k1265|Tubi": "https://tubitv.com/es-mx/series/3872/lupin-the-3rd-pt-1", "k409|Tubi": "https://tubitv.com/es-mx/series/300009551/knight-hunters-eternity", "k590|Tubi": "https://tubitv.com/es-mx/series/300006016/jubei-chan-2-the-counterattack-of-siberia-yagyu-dubbed", "k50196|Plex": "https://watch.plex.tv/es/show/i-saved-myself-with-a-potion-life-in-another-world", "k49070|Plex": "https://watch.plex.tv/show/hell-teacher-jigoku-sensei-nube", "k50128|Plex": "https://watch.plex.tv/es/on-demand/category/anime", "kenichi-el-discipulo-mas-fuerte|YouTube oficial": "https://www.youtube.com/watch?v=YC0ZguDO6gg", "las-guerreras-magicas|YouTube oficial": "https://www.youtube.com/watch?v=VVmD_L-FMkc", "saint-seiya-the-lost-canvas|YouTube oficial": "https://www.youtube.com/watch?v=4pIw2LQkpdI", "k2582|YouTube oficial": "https://www.youtube.com/watch?v=cCNRA2m20kc", "k7157|YouTube oficial": "https://www.youtube.com/playlist?list=PLhLIuhReJ4cea8J8r56KqaaCU-_oaf77l"});
 
@@ -372,6 +390,12 @@ for(const a of ALL){
   }
 }
 for(const a of ALL) if(a.free) a.free=a.free.filter(f=>!f._drop);
+/* Gratis v1.6: Tubi MX verificado es-mx + Plex + Slime T1 YouTube Kodansha */
+const FREE16={"k50648": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/the-great-sage-ryddel-and-the-hands-of-time", "note": "Completa en Plex · 12 capítulos"}], "k50169": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/kanagawa-elves-2", "note": "Completa en Plex · 12 capítulos"}], "k50614": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/hyakki-yakoushou-1", "note": "Completa en Plex · 12 capítulos"}], "k1543": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300007372/nagasarete-airanto", "note": "Completa en Tubi México · 26 capítulos"}], "k2342": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/2198/the-adventures-of-tom-sawyer", "note": "Completa en Tubi México · 49 capítulos"}], "k1139": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300005555/samurai-troopers-ronin-warriors", "note": "Completa en Tubi México · 39 capítulos"}], "k2313": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008124/tales-of-little-women", "note": "Completa en Tubi México · 48 capítulos"}], "k92": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008545/stellvia", "note": "Completa en Tubi México · 26 capítulos"}], "k1409": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300001012/otoboku-maidens-are-falling-for-me-subbed", "note": "Completa en Tubi México · 12 capítulos"}], "k272": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300002084/grenadier-the-beautiful-warrior-dubbed", "note": "Completa en Tubi México · 12 capítulos"}], "k3237": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300013184/dogtanian-and-the-three-muskehounds", "note": "Completa en Tubi México · 26 capítulos"}], "k826": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/4/transformers-cybertron", "note": "Completa en Tubi México · 52 capítulos"}], "k561": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008813/carried-by-the-wind-tsukikage-ran-dubbed", "note": "Completa en Tubi México · 13 capítulos"}], "k43038": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/4864/genie-family-2020-espa-ol", "note": "Completa en Tubi México · 20 capítulos"}], "k1768": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300005659/the-daichis-earth-s-defense-family-dubbed", "note": "Completa en Tubi México · 13 capítulos"}], "k263": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300006497/beyblade-gen-espa-ol", "note": "Completa en Tubi México · las 3 temporadas: 51+51+52 capítulos"}, {"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300006495/beyblade-g-revolution-espa-ol", "note": "Beyblade G-Revolution completa · 52 capítulos"}], "k1136": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/samurai-pizza-cats", "note": "Completa en Plex · 54 capítulos"}], "k1505": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/transformers-armada", "note": "Completa en Plex · 52 capítulos"}], "k825": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/transformers-energon", "note": "Completa en Plex · 51 capítulos"}], "k6705": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/thermae-romae", "note": "Completa en Plex · 6 capítulos"}], "k1204": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/ad-police", "note": "Completa en Plex · 12 capítulos"}], "k50128": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/kill-blue", "note": "Completa en Plex · 12 capítulos"}], "k14182": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300013881/captain-tsubasa-junior-youth-arc-subtitulado", "note": "Parcial: arco Junior Youth completo (39), falta la serie 2018"}], "k558": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/1855/pretty-cure", "note": "Parcial: primera serie completa (49), falta Max Heart"}], "k7876": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008544/tetsujin-28", "note": "Parcial: serie 2004 completa (26) en Tubi México"}], "that-time-i-got-reincarnated-as-a-slime": [{"n": "YouTube oficial", "u": "https://www.youtube.com/results?search_query=Full+Anime+That+Time+I+Got+Reincarnated+as+a+Slime+Season+1+Ep.1~24+Latin+American+Spanish+Dub+Kodansha", "note": "Parcial: temporada 1 completa (24) con doblaje latino en el canal oficial de Kodansha, hasta jun-2028"}], "k12496": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/inazuma-eleven-ares-and-orion-1/season/1", "note": "Parcial: Ares completa (26) en Plex, falta Orion"}], "k41309": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300015827/if-my-favorite-pop-idol-made-it-to-the-budokan-i-would-die", "note": "Parcial en Tubi México · 10 de 12 capítulos"}], "k1313": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300020023/hakugei-legend-of-the-moby-dick", "note": "Parcial en Tubi México · 24 de 26 capítulos"}], "k11178": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/2219/mr-osomatsu", "note": "Parcial en Tubi México · 50 capítulos, faltan temporadas"}], "k42025": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300002135/o-maidens-in-your-savage-season", "note": "Parcial en Tubi México · 10 de 12 capítulos"}], "k7966": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300004941/tenkai-knights", "note": "Parcial en Tubi México · 26 de 52 capítulos"}], "k1477": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300016070/sugar-sugar-rune", "note": "Parcial en Tubi México · 50 de 51 capítulos"}], "k43028": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300015905/rent-a-girlfriend", "note": "Parcial en Tubi México · 10 capítulos de la T1"}], "k3090": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300019655/kochikame", "note": "Parcial en Tubi México · 51 de 373 capítulos"}], "k2309": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008224/swiss-family-robinson", "note": "Parcial en Tubi México · 49 de 50 capítulos"}], "k560": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300008832/i-m-gonna-be-an-angel-english-dubbed", "note": "Parcial en Tubi México · 13 de 26 capítulos"}], "k7795": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/300005026/future-card-buddy-fight", "note": "Parcial en Tubi México · primera serie (64), faltan las demás"}], "k1514": [{"n": "Tubi", "u": "https://tubitv.com/es-mx/series/7/duel-masters", "note": "Parcial en Tubi México · 52 capítulos"}]};
+for(const a of [{"id": "k50169", "t": "Kanagawa Elves", "alt": "Kanagawa ni Sunderu Elf", "ep": 12, "dur": 24, "y": 2025, "r": null, "g": ["Comedia", "Fantasía", "Recuentos de vida"], "s": "Elfos que viven en la prefectura de Kanagawa y se adaptan a la vida moderna japonesa, en una comedia tranquila de episodios cortos.", "p": "https://media.kitsu.app/anime/50169/poster_image/small-47865b586f414dfc696e5da746b20f59.jpeg", "c": "", "st": "Terminada", "type": "Serie", "free": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/kanagawa-elves-2", "note": "Completa en Plex · 12 capítulos"}]}, {"id": "k50614", "t": "Hyakki Yakoushou", "alt": "", "ep": 12, "dur": 24, "y": 2026, "r": null, "g": ["Terror", "Misterio", "Sobrenatural"], "s": "Ritsu heredó de su abuelo novelista la capacidad de ver espíritus y demonios. Al morir su abuelo pierde su protección y termina haciendo un contrato con un demonio, mientras enfrenta fenómenos sobrenaturales inquietantes.", "p": "", "c": "", "st": "Terminada", "type": "Serie", "free": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/hyakki-yakoushou-1", "note": "Completa en Plex · 12 capítulos"}]}, {"id": "k50648", "t": "The Great Sage Ryddel and the Hands of Time", "alt": "Daikenja Riddle no Jikan Gyakkou", "ep": 12, "dur": 24, "y": 2026, "r": null, "g": ["Fantasía"], "s": "Serie de fantasía de 2026 disponible completa gratis en Plex. Todavía no hay descripción en español.", "p": "https://media.kitsu.app/anime/50648/poster_image/small-998f7a4087b70e998fc3f9f33c94b0ff.jpeg", "c": "", "st": "Terminada", "type": "Serie", "free": [{"n": "Plex", "u": "https://watch.plex.tv/es/show/the-great-sage-ryddel-and-the-hands-of-time", "note": "Completa en Plex · 12 capítulos"}]}]){ if(!BY_ID.has(a.id)){ALL.push(a);BY_ID.set(a.id,a);} }
+for(const [id,arr] of Object.entries(FREE16)){ const a=BY_ID.get(id); if(!a) continue;
+  a.free=(a.free||[]).filter(f=>!arr.some(n=>n.n===f.n&&/Parcial|Primera temporada completa/.test(f.note||""))).concat(arr); }
+for(const id of ["k1543", "k2342", "k1139", "k2313", "k92", "k1409", "k272", "k3237", "k826", "k561", "k43038", "k1768", "k263", "k1499", "k1498", "k1136", "k1505", "k825", "k6705", "k1204", "k50128", "k50169", "k50614", "k50648"]) FREE_COMPLETE.add(id);
 const GSEASONS={"k7129":[
  {t:"Magi: The Labyrinth of Magic",ep:25},{t:"Magi: The Kingdom of Magic",ep:25},{t:"Magi: Adventure of Sinbad",ep:13}],
 "k8699":[
@@ -385,7 +409,11 @@ const GSEASONS={"k7129":[
 "one-piece":[
  {t:"Saga East Blue",ep:61},{t:"Saga de Alabasta",ep:74},{t:"Saga Sky Island",ep:71},{t:"Saga Water 7",ep:119},{t:"Saga Thriller Bark",ep:59},{t:"Saga de la Guerra de la Cumbre",ep:132},{t:"Saga Isla Gyojin",ep:58},{t:"Saga de Dressrosa",ep:172},{t:"Saga Whole Cake Island",ep:131},{t:"Saga del País de Wano",ep:208},{t:"Saga Egghead",ep:65}],
 "pokemon":[
- {t:"Liga Índigo y Johto",ep:276},{t:"Hoenn (Advanced)",ep:192},{t:"Sinnoh (Diamond & Pearl)",ep:191},{t:"Unova (Black & White)",ep:142},{t:"Kalos (XY)",ep:140},{t:"Alola (Sun & Moon)",ep:146},{t:"Journeys",ep:136},{t:"Aim to Be a Pokémon Master",ep:11},{t:"Horizons",ep:162}],
+ {t:"Liga Índigo y Johto",ep:276},{t:"Hoenn (Advanced)",ep:192},{t:"Sinnoh (Diamond & Pearl)",ep:191},{t:"Unova (Black & White)",ep:142},{t:"Kalos (XY)",ep:140},{t:"Alola (Sun & Moon)",ep:146},{t:"Journeys",ep:136},{t:"Aim to Be a Pokémon Master",ep:11},{t:"Horizons",ep:162},
+ {t:"Chronicles",ep:16},{t:"Generations",ep:18},{t:"Twilight Wings",ep:7},
+ {t:"Evolutions",ep:8},{t:"Concierge",ep:8},{t:"The Arceus Chronicles",ep:4},
+ {t:"Hisuian Snow",ep:3},{t:"Paldean Winds",ep:4},{t:"Mystery Dungeon: Gates to Infinity",ep:2},
+ {t:"Cortos y series cortas",ep:36}],
 "saint-seiya-los-caballeros-del-zodiaco":[
  {t:"Saga del Santuario",ep:73},{t:"Saga de Asgard",ep:26},{t:"Saga de Poseidon",ep:15},{t:"Saga de Hades",ep:31}]};
 const ALL_U=[];
@@ -395,7 +423,7 @@ for(const a of ALL){
   if(GROUPS[a.id]){
     const members=GROUPS[a.id].map(id=>BY_ID.get(id)).filter(Boolean);
     const free=[]; const seenF=new Set();
-    for(const m of members) for(const f of (m.free||[])){ const k=f.n; if(!seenF.has(k)){seenF.add(k);free.push(f);} }
+    for(const m of [a,...members]) for(const f of (m.free||[])){ const k=f.n; if(!seenF.has(k)){seenF.add(k);free.push(f);} }
     const u=Object.assign({},a,{
       ep: GTOTALS[a.id] || members.reduce((n,m)=>n+(m.ep||0),0),
       seasons: GSEASONS[a.id] || members.map(m=>({id:m.id,t:m.t,ep:(m.id===a.id&&GEP1[m.id])?GEP1[m.id]:(m.ep||0),y:m.y})),
@@ -413,6 +441,17 @@ for(const a of ALL){
 const BY_ID_U=new Map(ALL_U.map(a=>[a.id,a]));
 /* migración de marcas de temporadas sueltas a la entrada unificada */
 (function(){
+  /* extras/marcas guardadas desde búsqueda en línea con id kitsu-N de un título
+     ya unificado (ej. Pokémon sueltos): se limpian/migran a la principal */
+  for(const id of Object.keys(state.extra||{})){
+    const m=/^kitsu-(\d+)$/.exec(id);
+    if(m&&(MEMBER2REP["k"+m[1]]||BY_ID.has("k"+m[1]))) delete state.extra[id];
+  }
+  for(const id of Object.keys(state.list)){
+    const m=/^kitsu-(\d+)$/.exec(id);
+    if(m&&MEMBER2REP["k"+m[1]]&&!state.list[MEMBER2REP["k"+m[1]]]) state.list[MEMBER2REP["k"+m[1]]]=state.list[id];
+    if(m&&(MEMBER2REP["k"+m[1]]||BY_ID.has("k"+m[1]))) delete state.list[id];
+  }
   const prio={seen:5,watching:4,want:3,disliked:2,nowant:1};
   for(const id of Object.keys(state.list)){
     const rep=MEMBER2REP[id];
@@ -429,7 +468,7 @@ const BY_ID_U=new Map(ALL_U.map(a=>[a.id,a]));
     delete state.list[id];
   }
 })();
-function catalog(){ const ex=Object.values(state.extra).filter(a=>!BY_ID_U.has(a.id)&&!MEMBER2REP[a.id]); return ex.length?ALL_U.concat(ex):ALL_U; }
+function catalog(){ for(const a of Object.values(state.extra)){ if(a.g) a.g=a.g.filter(g=>g&&g!=="Anime"); if(a.s&&typeof synEs==="function") a.s=synEs(a.s,a.t); } const ex=Object.values(state.extra).filter(a=>!BY_ID_U.has(a.id)&&!MEMBER2REP[a.id]); return ex.length?ALL_U.concat(ex):ALL_U; }
 function byId(id){ return BY_ID_U.get(id)||BY_ID_U.get(MEMBER2REP[id])||state.extra[id]||null; }
 function entry(id){ return state.list[MEMBER2REP[id]||id] || null; }
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -632,7 +671,7 @@ function popular(){
 /* ---------- tarjetas ---------- */
 function posterHTML(a,cls){
   const e=entry(a.id);
-  return `<div class="poster" data-t="${esc(a.t)}">
+  return `<div class="poster ${a.p?"":"noimg"}" data-t="${esc(a.t)}">
     ${a.p?`<img src="${esc(a.p)}" alt="Portada de ${esc(a.t)}" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()">`:""}
     ${cls?`<span class="pct">${cls}</span>`:""}
     ${e&&e.status?`<span class="statusbadge ${e.status==="disliked"?"dislike":""}">${STATUS_LABEL[e.status]}</span>`:""}
@@ -645,15 +684,15 @@ function cardHTML(a,pct,why,extra){
     ${posterHTML(a,pct?pct+"%":"")}
     <h3>${esc(a.t)}</h3>
     <p class="meta">${a.seasons?a.seasons.length+" temporadas · "+a.ep+" capítulos en total":a.ep===1?"Película · "+a.dur+" min":a.ep?a.ep+" capítulos · "+a.dur+" min c/u":"Capítulos por confirmar"} · ${a.y}${a.r?" · ★ "+a.r:""}</p>
-    <p class="meta">${esc(a.g.slice(0,3).join(" · "))}</p>
+    ${a.g&&a.g.length?`<p class="meta">${esc(a.g.slice(0,3).join(" · "))}</p>`:""}
     ${why?`<p class="why">${esc(why)}</p>`:""}${extra||""}
-    <div class="cardbtns"><button class="mini seenbtn ${e&&e.status==="seen"?"done":""}" data-seen="${a.id}">${e&&e.status==="seen"?"✓ Ya lo vi":"👀 Ya lo vi"}</button><button class="mini wantbtn ${e&&e.status==="want"?"done":""}" data-want="${a.id}">${e&&e.status==="want"?"✓ Guardado":"＋ Quiero verlo"}</button><button class="mini nowantbtn ${e&&e.status==="nowant"?"done":""}" data-nowant="${a.id}">✕ No quiero verlo</button></div>
+    <div class="cardbtns"><button class="mini seenbtn ${e&&e.status==="seen"?"done":""}" data-seen="${a.id}">${e&&e.status==="seen"?"✓ Ya lo vi":"👀 Ya lo vi"}</button><button class="mini watchingbtn ${e&&e.status==="watching"?"done":""}" data-watching="${a.id}">${e&&e.status==="watching"?"✓ Viendo":"▶ Viendo"}</button><button class="mini wantbtn ${e&&e.status==="want"?"done":""}" data-want="${a.id}">${e&&e.status==="want"?"✓ Guardado":"＋ Quiero verlo"}</button><button class="mini nowantbtn ${e&&e.status==="nowant"?"done":""}" data-nowant="${a.id}">✕ No quiero verlo</button></div>
   </article>`;
 }
 function rowHTML(a,extra){
   const e=entry(a.id);
   return `<div class="row">
-    ${a.p?`<img class="thumb" src="${esc(a.p)}" alt="" loading="lazy" data-open="${a.id}" onerror="this.style.visibility='hidden'">`:`<div class="thumb" data-open="${a.id}"></div>`}
+    ${a.p?`<img class="thumb" src="${esc(a.p)}" alt="" loading="lazy" data-open="${a.id}" onerror="this.outerHTML='<div class=\'thumb thumbfb\' data-open=\'${a.id}\'>${esc((a.t||'?').slice(0,1))}</div>'">`:`<div class="thumb thumbfb" data-open="${a.id}">${esc((a.t||"?").slice(0,1))}</div>`}
     <div style="flex:1;min-width:0">
       <h3 data-open="${a.id}">${esc(a.t)}</h3>
       <p>${a.ep===1?"Película":a.ep?a.ep+" capítulos":"Capítulos por confirmar"} · ${a.y}${a.r?" · ★ "+a.r:""}${a.free&&a.free.length?' · <b style="color:#86efac">Gratis legal</b>':""}${e&&e.status==="disliked"?' · <b style="color:#fca5a5">👎 No te gustó</b>':""}</p>
@@ -701,6 +740,7 @@ function renderHome(){
       <div class="btns">
         <button class="btn primary" data-want="${top.a.id}">＋ Quiero verlo</button>
         <button class="btn" style="background:#2563eb;color:#fff" data-seen="${top.a.id}">👀 Ya lo vi</button>
+        <button class="btn" style="background:#b45309;color:#fff" data-watching="${top.a.id}">▶ Viendo</button>
         <button class="btn ghost" id="surprise">🎲 Sorpréndeme</button>
       </div></div></div>
       <div class="sec"><b>Recomendados para ti</b><span>${recs.length.toLocaleString("es-MX")} series para ti</span><button class="shufflebtn shuffleBtn">🔀 Cambiar</button></div>
@@ -905,6 +945,7 @@ function renderFree(){
   + partial.map(a=>{const e=entry(a.id);return rowHTML(a,`<p style="margin-top:4px;line-height:1.5">${svc(a)}</p>
     <div style="display:flex;gap:6px;margin-top:6px">
     <button class="mini seenbtn ${e&&e.status==="seen"?"done":""}" style="margin:0;padding:7px 4px;font-size:11px" data-seen="${a.id}">${e&&e.status==="seen"?"✓ Ya lo vi":"👀 Ya lo vi"}</button>
+    <button class="mini watchingbtn ${e&&e.status==="watching"?"done":""}" style="margin:0;padding:7px 4px;font-size:11px" data-watching="${a.id}">${e&&e.status==="watching"?"✓ Viendo":"▶ Viendo"}</button>
     <button class="mini wantbtn ${e&&e.status==="want"?"done":""}" style="margin:0;padding:7px 4px;font-size:11px" data-want="${a.id}">＋ Quiero verlo</button>
     <button class="mini nowantbtn ${e&&e.status==="nowant"?"done":""}" style="margin:0;padding:7px 4px;font-size:11px" data-nowant="${a.id}">✕ No quiero</button></div>`);}).join("");
   el.innerHTML=html;
@@ -923,7 +964,7 @@ function popAll(){
 }
 function renderPopular(){
   const el=document.getElementById("screen-popular");
-  const isHidden=a=>{ const e=entry(a.id); return e&&(e.status==="seen"||e.status==="nowant"||e.status==="disliked"); };
+  const isHidden=a=>{ const e=entry(a.id); return e&&(e.status==="seen"||e.status==="watching"||e.status==="nowant"||e.status==="disliked"); };
   const all=popAll().map((a,i)=>({a,pos:i+1}));
   const removed=all.filter(x=>isHidden(x.a)).length;
   const visible=popHideSeen?all.filter(x=>!isHidden(x.a)):all;
@@ -931,7 +972,7 @@ function renderPopular(){
   const trend=popularCache?(popHideSeen?popularCache.filter(a=>isSeries(a)&&!isHidden(a)):popularCache.filter(isSeries)).slice(0,12):[];
   el.innerHTML=`<div class="hello"><b>🔥 Popular</b><br>Todo el catálogo de mayor a menor popularidad</div>
   <div class="btns" style="margin:4px 0 2px"><button class="btn ${popHideSeen?"goldb":"ghost"}" id="popHideSeen" aria-pressed="${popHideSeen}">${popHideSeen?"✓ Sin lo que ya viste":"🙈 Quitar lo que ya vi"}${removed?` (${removed})`:""}</button></div>
-  ${popHideSeen&&removed?`<p class="hint">Quité ${removed} que ya viste o marcaste que no. Toca el botón otra vez para ver todo.</p>`:""}
+  ${popHideSeen&&removed?`<p class="hint">Quité ${removed} que ya viste, estás viendo o marcaste que no. Toca el botón otra vez para ver todo.</p>`:""}
   ${trend.length?`<div class="sec"><b>En tendencia ahora</b><span>${popularLive?"en vivo":"sin conexión"}</span></div>
   <div class="grid">${trend.map(a=>cardHTML(a)).join("")}</div>`:""}
   <div class="sec"><b>Todos por popularidad</b><span>${shown.length.toLocaleString("es-MX")} de ${visible.length.toLocaleString("es-MX")}</span></div>
@@ -996,7 +1037,7 @@ function openSheet(id,keepScroll){
     : `<div class="nofree">Sin opción gratis legal confirmada por ahora en México para este título. Si aparece en Pluto TV, Tubi, Mercado Play, Plex o un canal oficial de YouTube, aquí saldrá con etiqueta verde.</div>`;
   card.innerHTML=`
   <div class="sheetcover">
-    ${a.c||a.p?`<img src="${esc(a.c||a.p)}" alt="Portada de ${esc(a.t)}" onerror="this.remove()">`:""}
+    ${a.c||a.p?`<img src="${esc(a.c||a.p)}" alt="Portada de ${esc(a.t)}" onerror="this.parentElement.classList.add('noimg');this.remove()">`:""}<div class="sheetfb">${esc(a.t)}</div>
     <div class="shade"></div>
     <button class="sheetclose" id="sheetClose" aria-label="Cerrar ficha">✕</button>
   </div>
@@ -1007,7 +1048,7 @@ function openSheet(id,keepScroll){
     <h2>${esc(a.t)}</h2>
     <p class="meta" style="font-size:12.5px">${esc(a.alt||"")} · ${esc(a.type)} · ${esc(a.st)}</p>
     ${rec?`<p class="why">${esc(rec.why)}</p>`:""}
-    <div class="genres">${a.g.map(g=>`<span class="genre">${esc(g)}</span>`).join("")}</div>
+    ${a.g&&a.g.length?`<div class="genres">${a.g.map(g=>`<span class="genre">${esc(g)}</span>`).join("")}</div>`:""}
     <div class="info">
       <div><b>${a.ep||"—"}</b><span>capítulo${a.ep===1?"":"s"}</span></div>
       <div><b>${a.dur} min</b><span>${a.ep===1?"duración":"por capítulo"}</span></div>
@@ -1049,7 +1090,17 @@ document.getElementById("sheet").addEventListener("click",ev=>{
 });
 
 /* ---------- buscador con lupa + API en línea (Kitsu) ---------- */
-const GENRE_ES={Action:"Acción",Adventure:"Aventura",Comedy:"Comedia",Drama:"Drama",Fantasy:"Fantasía",Romance:"Romance","Science Fiction":"Ciencia ficción",Horror:"Terror",Thriller:"Suspenso",Sports:"Deportes","Slice of Life":"Recuentos de vida",Mystery:"Misterio",Supernatural:"Sobrenatural",Mecha:"Mecha",Music:"Música",School:"Escolar",Historical:"Histórico",Psychological:"Psicológico",Crime:"Crimen",Family:"Familia",Isekai:"Isekai",Shounen:"Shonen",Shoujo:"Shojo",Seinen:"Seinen",Josei:"Josei",Kids:"Infantil",Magic:"Magia",Martial_Arts:"Artes marciales","Martial Arts":"Artes marciales",Military:"Militar",Space:"Espacio",Vampire:"Vampiros",Demons:"Demonios",Game:"Juegos",Parody:"Parodia",Samurai:"Samuráis",Super_Power:"Superpoderes"};
+const GENRE_ES={Action:"Acción",Adventure:"Aventura",Comedy:"Comedia",Drama:"Drama",Fantasy:"Fantasía",Romance:"Romance","Science Fiction":"Ciencia ficción",Horror:"Terror",Thriller:"Suspenso",Sports:"Deportes","Slice of Life":"Recuentos de vida",Mystery:"Misterio",Supernatural:"Sobrenatural",Mecha:"Mecha",Music:"Música",School:"Escolar",Historical:"Histórico",Psychological:"Psicológico",Crime:"Crimen",Family:"Familia",Isekai:"Isekai",Shounen:"Shonen",Shoujo:"Shojo",Seinen:"Seinen",Josei:"Josei",Kids:"Infantil",Magic:"Magia",Ecchi:"Ecchi",Harem:"Harem",Demons:"Demonios",Vampire:"Vampiros",Samurai:"Samuráis",Space:"Espacio","Slice of life":"Recuentos de vida",School:"Escolar",Shounen:"Shonen",Seinen:"Seinen",Shoujo:"Shojo",Josei:"Josei",Comedy:"Comedia",Martial_Arts:"Artes marciales","Martial Arts":"Artes marciales",Military:"Militar",Space:"Espacio",Vampire:"Vampiros",Demons:"Demonios",Game:"Juegos",Parody:"Parodia",Samurai:"Samuráis",Super_Power:"Superpoderes"};
+function synEs(txt,title){
+  const t=String(txt||"").trim();
+  if(!t) return "Todavía no hay descripción en español para esta serie.";
+  const w=t.toLowerCase().match(/[a-záéíóúñ]+/g)||[];
+  const EN=new Set("the of and to in is are with who his her their from this that when but for an on as at by it its he she they them into after".split(" "));
+  const ES=new Set("el la los las de del en y con un una que es su al se por para como más pero sus".split(" "));
+  let en=0,es=0; for(const x of w){ if(EN.has(x))en++; if(ES.has(x))es++; }
+  if(en>=3&&en>es) return "Todavía no hay descripción en español para «"+title+"». Es una serie nueva en el catálogo en vivo; en cuanto haya sinopsis en español, aquí saldrá.";
+  return t.slice(0,340);
+}
 function kitsuToAnime(item,included){
   const at=item.attributes||{};
   const catIds=((item.relationships||{}).categories||{}).data||[];
@@ -1064,8 +1115,8 @@ function kitsuToAnime(item,included){
     ep:at.episodeCount||0, dur:at.episodeLength||24,
     y:parseInt((at.startDate||"0").slice(0,4))||0,
     r:at.averageRating?Math.round(parseFloat(at.averageRating))/10:null,
-    g:genres.length?genres:["Anime"],
-    s:(at.synopsis||"Sin sinopsis disponible.").slice(0,340),
+    g:genres.filter(g=>g&&g!=="Anime"),
+    s:synEs(at.synopsis,title),
     p:(at.posterImage&&(at.posterImage.large||at.posterImage.medium))||null,
     c:(at.coverImage&&at.coverImage.large)||null,
     st:at.status==="current"?"En emisión":"Finalizado",
@@ -1115,7 +1166,9 @@ async function onlineSearch(q){
     if(!res.ok) throw new Error("HTTP "+res.status);
     const data=await res.json();
     if(seq!==searchSeq) return;
-    const items=(data.data||[]).filter(it=>{const sub=(it.attributes||{}).subtype;return sub==="TV"||sub==="ONA";}).map(it=>kitsuToAnime(it,data.included)).filter(isSeries);
+    const items=(data.data||[]).filter(it=>{const sub=(it.attributes||{}).subtype;return sub==="TV"||sub==="ONA";})
+      .filter(it=>!MEMBER2REP["k"+it.id]&&!BY_ID.has("k"+it.id)) /* ya en catálogo/unificado: no sale suelto (ej. Pokémon) */
+      .map(it=>kitsuToAnime(it,data.included)).filter(isSeries);
     for(const a of items){ if(!ALL_TITLES.has(norm(a.t))) state.extra[a.id]=a; }
     save();
     renderOvResults(q,items,items.length?"":"La base en línea no devolvió resultados con ese nombre.");
@@ -1146,6 +1199,8 @@ document.addEventListener("click",ev=>{
   if(want){ ev.stopPropagation(); setStatus(want.dataset.want,"want"); return; }
   const seen=ev.target.closest("[data-seen]");
   if(seen){ ev.stopPropagation(); setStatus(seen.dataset.seen,"seen"); return; }
+  const watching=ev.target.closest("[data-watching]");
+  if(watching){ ev.stopPropagation(); setStatus(watching.dataset.watching,"watching"); return; }
   const nowant=ev.target.closest("[data-nowant]");
   if(nowant){ ev.stopPropagation(); setStatus(nowant.dataset.nowant,"nowant"); return; }
   const status=ev.target.closest("[data-status]");
@@ -1171,9 +1226,12 @@ if("serviceWorker" in navigator){
 </script>
 
 <style>
-#mewFloat{position:fixed;left:0;top:0;width:46px;z-index:55;touch-action:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none;padding:8px;margin:-8px}
+#mewFloat{position:fixed;left:0;top:0;width:46px;z-index:55;touch-action:manipulation;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none;padding:8px;margin:-8px;--ciclo-paso:.6s}
 #mewFloat .mewBob{animation:mewBob 2.6s ease-in-out infinite;transform-origin:50% 35%}
-#mewFloat img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#mewFloat img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .18s ease}
+#mewFloat.mewWalking .mewBob{animation:mewWalk calc(var(--ciclo-paso) / 2) ease-in-out infinite alternate}
+@keyframes mewWalk{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-2px) rotate(2.5deg)}}
+#mewFloat.mewDragging{cursor:grabbing}
 #mewFloat.blink img{animation:mewBlink .22s ease-in-out}
 #mewFloat.celebrate .mewBob{animation:mewCelebrate .95s ease-in-out}
 #mewFloat.sad .mewBob{animation:mewSad 1.1s ease-in-out}
@@ -1198,34 +1256,155 @@ if("serviceWorker" in navigator){
 <div id="mewFloat" aria-label="Muse Mew flotante"><div class="mewBob"><img alt="Muse Mew con corona galáctica y cadena de oro" src="data:image/webp;base64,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"></div><div id="mewBubble">¡Mew!</div></div>
 <script>
 (function(){
+  /* Mew con el MISMO movimiento que los gatitos de Mi Control Calórico
+     (Beerus y Nana): pasea solo a puntos al azar de toda la pantalla a
+     40-70 px/s en curva Bézier con easeInOutCubic, se gira con pausa antes
+     de caminar al otro lado, al llegar descansa una pausa ponderada o hace
+     un comportamiento, y se arrastra manteniendo presionado 250 ms. */
   const el=document.getElementById("mewFloat"), bubble=document.getElementById("mewBubble");
+  const img=el.querySelector("img");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const W=46,H=105,TOP=92;
-  let saved=null; try{ saved=JSON.parse(localStorage.getItem("animex-mew-pos")||"null"); }catch(e){}
-  let tx=saved?saved.x*innerWidth:innerWidth-W-14, ty=saved?saved.y*innerHeight:innerHeight-H-90;
-  let x,y,vx=0,vy=0,dragging=false,scrollLag=0,lastScroll=scrollY,sleeping=false,lastAct=Date.now();
-  const clamp=()=>{ tx=Math.max(4,Math.min(innerWidth-W-4,tx)); ty=Math.max(TOP,Math.min(innerHeight-H-8,ty)); };
-  clamp(); x=tx; y=ty;
-  function frame(){
-    const k=dragging?0.4:0.075, damp=dragging?0.55:0.84;
-    vx=(vx+(tx-x)*k)*damp; vy=(vy+((ty+scrollLag)-y)*k)*damp;
-    x+=vx; y+=vy; scrollLag*=0.92;
-    const tilt=Math.max(-18,Math.min(18,vx*1.5));
-    el.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+tilt+"deg)";
+  const W=46,H=105,TOP=92; /* reserva arriba: no tapa las pestañas */
+  const limitar=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const easeInOutCubic=p=>p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const puntoBezierCuad=(p0,c,p1,t)=>{const u=1-t;return u*u*p0+2*u*t*c+t*t*p1;};
+  const cicloPaso=v=>Math.min(0.9,Math.max(0.3,27/Math.max(20,v)));
+  const pausaPonderadaMs=()=>{const r=Math.random();if(r<0.5)return 1500+Math.random()*1500;if(r<0.85)return 3000+Math.random()*1500;return 4500+Math.random()*1500;};
+  const maxX=()=>Math.max(4,innerWidth-W-4), maxY=()=>Math.max(TOP,innerHeight-H-8);
+  let x=Math.random()*maxX(), y=Math.min(innerHeight*(0.25+Math.random()*0.6),maxY());
+  y=Math.max(TOP,y);
+  let dir=1,viaje=null,estado="espera",arrastrando=false,giroToken=0,velProximo=1;
+  let sleeping=false,lastAct=Date.now(),rafActivo=false,ultimoTs=0,xAnt=x,tilt=0;
+  function pintar(){
+    el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) rotate("+tilt.toFixed(2)+"deg)";
     bubble.classList.toggle("flip",x<110);
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
-  addEventListener("scroll",()=>{ const d=scrollY-lastScroll; lastScroll=scrollY; if(!reduced) scrollLag=Math.max(-40,Math.min(40,scrollLag+d*0.5)); },{passive:true});
-  addEventListener("resize",clamp);
-  let px=0,py=0,moved=0;
-  el.addEventListener("pointerdown",e=>{ dragging=true; moved=0; wake(); px=e.clientX-tx; py=e.clientY-ty; try{el.setPointerCapture(e.pointerId);}catch(err){} });
-  el.addEventListener("pointermove",e=>{ if(!dragging) return; const nx=e.clientX-px, ny=e.clientY-py; moved+=Math.abs(nx-tx)+Math.abs(ny-ty); tx=nx; ty=ny; clamp(); });
-  el.addEventListener("pointerup",()=>{
-    dragging=false; lastAct=Date.now();
-    try{ localStorage.setItem("animex-mew-pos",JSON.stringify({x:tx/innerWidth,y:ty/innerHeight})); }catch(e){}
-    if(moved<8) react();
+  pintar();
+  function pedirBucle(){
+    if(reduced||rafActivo||document.hidden) return;
+    rafActivo=true; ultimoTs=0; requestAnimationFrame(bucle);
+  }
+  function bucle(ts){
+    if(document.hidden){rafActivo=false;return;}
+    const dt=ultimoTs?Math.min(0.1,(ts-ultimoTs)/1000):0.016; ultimoTs=ts;
+    let cambio=false;
+    const vx=dt>0?(x-xAnt)/dt:0; xAnt=x;
+    if(viaje){
+      const v=viaje,p=limitar((ts-v.t0)/v.dur,0,1);
+      if(p>=1){x=v.nx;y=v.ny;viaje=null;if(v.alLlegar)v.alLlegar();}
+      else{const te=easeInOutCubic(p);x=puntoBezierCuad(v.x0,v.cx,v.nx,te);y=puntoBezierCuad(v.y0,v.cy,v.ny,te);cambio=true;}
+    }
+    const tiltObj=limitar(vx*dir*0.06,-4,4);
+    tilt+=(tiltObj-tilt)*0.12;
+    if(Math.abs(tilt)>0.05||cambio){pintar();cambio=true;}
+    if(viaje||cambio) requestAnimationFrame(bucle);
+    else rafActivo=false;
+  }
+  function girar(nd){dir=nd;img.style.transform="scaleX("+dir+")";}
+  function iniciarViaje(nx,ny,velocidad,alLlegar){
+    if(arrastrando||sleeping) return;
+    const nd=nx<x?-1:(nx>x?1:dir);
+    const token=++giroToken;
+    function arrancar(){
+      if(token!==giroToken) return;
+      const x0=x,y0=y,dist=Math.hypot(nx-x0,ny-y0);
+      const dur=Math.max(400,(dist/Math.max(20,velocidad))*1000);
+      const mx=(x0+nx)/2,my=(y0+ny)/2,dx=nx-x0,dy=ny-y0,len=Math.hypot(dx,dy)||1;
+      const desv=limitar(dist*0.25,0,60)*(Math.random()<0.5?-1:1);
+      el.style.setProperty("--ciclo-paso",cicloPaso(velocidad)+"s");
+      el.classList.add("mewWalking");
+      estado="viajando";
+      viaje={x0:x0,y0:y0,cx:mx+(-dy/len)*desv,cy:my+(dx/len)*desv,nx:nx,ny:ny,t0:performance.now(),dur:dur,alLlegar:alLlegar};
+      pedirBucle();
+    }
+    if(nd!==dir){
+      estado="giro";
+      img.style.transform="scaleX("+dir+") rotate("+((nd>dir?4:-4)*dir)+"deg)";
+      setTimeout(()=>{if(token!==giroToken)return;girar(nd);setTimeout(()=>{if(token===giroToken)arrancar();},180);},250);
+    }else arrancar();
+  }
+  function pasear(){
+    if(arrastrando||reduced||sleeping) return;
+    const nx=4+Math.random()*(maxX()-4), ny=TOP+Math.random()*(maxY()-TOP);
+    const velocidad=(40+Math.random()*30)*velProximo; velProximo=1;
+    iniciarViaje(nx,ny,velocidad,alLlegarPaseo);
+  }
+  function alLlegarPaseo(){
+    estado="espera"; el.classList.remove("mewWalking");
+    if(Math.random()<0.65) hacerComportamiento();
+    else{
+      estado="pausa";
+      const pausa=pausaPonderadaMs();
+      if(Math.random()<0.5) setTimeout(()=>{if(estado==="pausa")micro();},Math.random()*pausa*0.6);
+      setTimeout(()=>{if(estado==="pausa")pasear();},pausa);
+    }
+  }
+  function micro(){ el.classList.add("blink"); setTimeout(()=>el.classList.remove("blink"),240); }
+  function hacerComportamiento(){
+    estado="comportamiento";
+    const r=Math.random();
+    if(r<0.35){ bounce("celebrate"); particles(4,["💗","⭐"]); }
+    else if(r<0.6){ micro(); spark(); }
+    else if(r<0.8){ say(phrases[Math.floor(Math.random()*phrases.length)],1600); }
+    else { bounce("sad"); }
+    setTimeout(()=>{if(estado==="comportamiento")pasear();},1200+Math.random()*1600);
+  }
+  function spark(){
+    if(reduced) return;
+    const sp=document.createElement("span"); sp.className="mewSpark"; sp.textContent="✦";
+    sp.style.left=(Math.random()*38)+"px"; sp.style.top=(Math.random()*20)+"px";
+    el.appendChild(sp); setTimeout(()=>sp.remove(),1650);
+  }
+  /* tocar / mantener + arrastrar, igual que los gatitos */
+  const HOLD_MS=250,TAP_MAX_MOV=10,TAP_MAX_MS=500;
+  let toque=null;
+  el.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0) return;
+    if(arrastrando||toque) return;
+    wake();
+    const t={pointerId:e.pointerId,x0:e.clientX,y0:e.clientY,t0:Date.now(),arrastrando:false,cancelado:false,holdTimer:null,bloqueo:null};
+    toque=t;
+    t.holdTimer=setTimeout(()=>{
+      if(toque!==t||t.cancelado) return;
+      t.arrastrando=true; arrastrando=true; giroToken++; viaje=null;
+      el.classList.remove("mewWalking"); el.classList.add("mewDragging");
+      el.style.touchAction="none";
+      try{el.setPointerCapture(t.pointerId);}catch(err){}
+      t.bloqueo=ev=>ev.preventDefault();
+      document.addEventListener("touchmove",t.bloqueo,{passive:false,capture:true});
+      estado="arrastrando";
+    },HOLD_MS);
   });
+  el.addEventListener("pointermove",e=>{
+    const t=toque; if(!t||e.pointerId!==t.pointerId) return;
+    if(!t.arrastrando){
+      if(Math.hypot(e.clientX-t.x0,e.clientY-t.y0)>TAP_MAX_MOV){t.cancelado=true;clearTimeout(t.holdTimer);}
+      return;
+    }
+    x=limitar(e.clientX-W/2,0,maxX());
+    y=limitar(e.clientY-H-12,TOP,maxY());
+    xAnt=x; pintar();
+  });
+  function finPuntero(e,esCancel){
+    const t=toque; if(!t||e.pointerId!==t.pointerId) return;
+    clearTimeout(t.holdTimer); toque=null; lastAct=Date.now();
+    if(t.arrastrando){
+      arrastrando=false; el.classList.remove("mewDragging"); el.style.touchAction="";
+      if(t.bloqueo) document.removeEventListener("touchmove",t.bloqueo,true);
+      estado="espera";
+      setTimeout(()=>{if(!arrastrando)pasear();},400);
+      return;
+    }
+    if(!esCancel&&!t.cancelado&&(Date.now()-t.t0)<=TAP_MAX_MS) react();
+  }
+  el.addEventListener("pointerup",e=>finPuntero(e,false));
+  el.addEventListener("pointercancel",e=>finPuntero(e,true));
+  addEventListener("resize",()=>{
+    giroToken++; viaje=null;
+    x=Math.min(x,maxX()); y=limitar(y,TOP,maxY()); pintar();
+    if(estado==="viajando") pasear();
+  });
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pedirBucle();});
   const phrases=["¡Mew!","¿Qué vemos hoy, Equis?","Ese se ve bueno 👀","Mew mew~ 💜","¿Uno cortito o maratón?","¡Yo elijo el siguiente!","Ese tiene buena nota ⭐","¿Buscamos uno gratis?","Mew~ ✨"];
   let lastPhrase=-1,bubbleTimer=null;
   function say(txt,ms){
@@ -1251,13 +1430,17 @@ if("serviceWorker" in navigator){
   function sad(txt){ wake(); say(txt||"¿Ese no? 🥺",1600); bounce("sad"); }
   window.mewCelebrate=function(){ celebrate(); };
   window.mewSad=function(){ sad(); };
-  function wake(){ if(sleeping){ sleeping=false; el.classList.remove("sleep"); } lastAct=Date.now(); }
+  function wake(){
+    if(sleeping){ sleeping=false; el.classList.remove("sleep"); setTimeout(()=>pasear(),400); }
+    lastAct=Date.now();
+  }
   const tabSay={home:"¿Qué vemos hoy, Equis?",popular:"¡Lo del momento! 🔥",list:"Tu lista, Equis 📋",free:"¡Estos son gratis! 🎁",search:"Busca con la lupa 🔍",tastes:"Tus gustos 💜"};
   document.addEventListener("click",e=>{
     const tab=e.target.closest("#tabs .tab");
     if(tab&&tabSay[tab.dataset.tab]){ wake(); say(tabSay[tab.dataset.tab],1500); return; }
     if(e.target.closest("[data-want]")){ setTimeout(()=>celebrate("¡A verlo luego! 💜"),60); return; }
     if(e.target.closest("[data-seen]")){ setTimeout(()=>celebrate("¡Ya lo viste! ⭐"),60); return; }
+    if(e.target.closest("[data-watching]")){ setTimeout(()=>celebrate("¡A seguirlo! ▶💜"),60); return; }
     if(e.target.closest("[data-nowant]")){ setTimeout(()=>sad("Ok, ese no 🥺"),60); return; }
     const st=e.target.closest("[data-status]");
     if(st){ const v=st.dataset.status;
@@ -1268,26 +1451,16 @@ if("serviceWorker" in navigator){
     if(e.target.closest("[data-open]")){ wake(); if(Math.random()<0.55) say(["Ese se ve bueno 👀","Mmm, ese… ✨","¡Buena elección!"][Math.floor(Math.random()*3)],1400); }
   });
   if(!reduced){
-    setInterval(()=>{ if(!sleeping){ el.classList.add("blink"); setTimeout(()=>el.classList.remove("blink"),240); } },3400);
+    setInterval(()=>{ if(!sleeping) micro(); },3400);
+    setInterval(spark,2200);
+    setTimeout(()=>pasear(),600+Math.random()*800);
     setInterval(()=>{
-      const sp=document.createElement("span"); sp.className="mewSpark"; sp.textContent="✦";
-      sp.style.left=(Math.random()*38)+"px"; sp.style.top=(Math.random()*20)+"px";
-      el.appendChild(sp); setTimeout(()=>sp.remove(),1650);
-    },2200);
-    // paseo ocasional a otro rincón (sin tapar la barra de arriba)
-    setInterval(()=>{
-      if(dragging||sleeping||document.querySelector(".sheet.on")) return;
-      if(Math.random()<0.55) return;
-      const spots=[[10,innerHeight-H-90],[innerWidth-W-14,innerHeight-H-90],[10,Math.max(TOP,innerHeight*0.45)],[innerWidth-W-14,Math.max(TOP,innerHeight*0.45)]];
-      const s=spots[Math.floor(Math.random()*spots.length)]; tx=s[0]; ty=s[1]; clamp();
-    },17000);
-    // siestita si no lo tocan
-    setInterval(()=>{
-      if(!sleeping&&Date.now()-lastAct>55000&&!dragging){
-        sleeping=true; el.classList.add("sleep"); say("Zzz… 💤",2600);
+      if(!sleeping&&Date.now()-lastAct>55000&&!arrastrando){
+        sleeping=true; giroToken++; viaje=null; el.classList.remove("mewWalking");
+        el.classList.add("sleep"); say("Zzz… 💤",2600);
         const z=document.createElement("span"); z.className="mewZzz"; z.textContent="Zzz"; z.style.left="26px"; z.style.top="2px";
         el.appendChild(z); setTimeout(()=>z.remove(),2300);
-        setTimeout(()=>{ if(sleeping){ sleeping=false; el.classList.remove("sleep"); lastAct=Date.now(); say("¡Mew! Ya desperté ✨",1500);} },9000);
+        setTimeout(()=>{ if(sleeping){ sleeping=false; el.classList.remove("sleep"); lastAct=Date.now(); say("¡Mew! Ya desperté ✨",1500); pasear(); } },9000);
       }
     },8000);
   }
