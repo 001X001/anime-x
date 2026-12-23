@@ -5,7 +5,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v2.4)
+## Qué trae (v2.5)
 
 - **6,296 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
@@ -55,8 +55,22 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   de exploración 🌱 fuera de tu burbuja, botón Cambiar con ruido controlado y
   enfriamiento de las últimas tandas, y % calibrado con z-score y techo según confianza
   (pocas marcas ~81-85%, muchas 93-96%). Recalcula al instante al marcar),
-  **Popular**, **Mi lista**, **Gratis**, **Buscar** y **Mis gustos**. Lupa para buscar por nombre
+  **Popular**, **Mi lista**, **Buscar** y **Mis gustos**. Lupa para buscar por nombre
   en el catálogo y en línea (Kitsu).
+- **Novedades v2.5:** tres cosas pedidas por Equis. (1) En **Popular**, el filtro
+  **«Sin lo que ya viste»** ya **no oculta los marcados «Viendo»**; sigue
+  ocultando vistos, «No quiero verlo» y «No me gustó», con conteo y texto de
+  ayuda ajustados, y el botón «Sin lo que quiero ver» queda igual.
+  (2) **«Viendo» ya no desaparece de Mi lista**: la migración de marcas al
+  cargar borraba en silencio marcas online `kitsu-N` sin franquicia o cuando
+  la franquicia ya traía otra marca, «visto» le ganaba a «viendo» al juntar
+  temporadas, y los extras online con marca se borraban dejando la marca
+  invisible. Ahora todo se fusiona con prioridad viendo > visto > quiero >
+  no me gustó > no quiero (mayor progreso y nota), importar respaldo también
+  migra, y una marca sin equivalente en el catálogo se muestra en Mi lista en
+  vez de esconderse. (3) **Fuera la pestaña Gratis** de la navegación (quedan
+  Para ti / Popular / Mi lista / Buscar / Mis gustos); la sección «Dónde
+  verlo» de la ficha y los datos de enlaces gratis legales se quedan.
 - **Novedades v2.4:** en **Popular**, segundo botón interruptor **«Sin lo que quiero
   ver»** (con conteo) junto a «Sin lo que ya viste»: oculta los marcados
   «Quiero verlo» de «En tendencia ahora» y de todo el catálogo por popularidad,
