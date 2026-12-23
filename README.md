@@ -5,7 +5,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v2.3)
+## Qué trae (v2.4)
 
 - **6,296 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
@@ -57,6 +57,10 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   (pocas marcas ~81-85%, muchas 93-96%). Recalcula al instante al marcar),
   **Popular**, **Mi lista**, **Gratis**, **Buscar** y **Mis gustos**. Lupa para buscar por nombre
   en el catálogo y en línea (Kitsu).
+- **Novedades v2.4:** en **Popular**, segundo botón interruptor **«Sin lo que quiero
+  ver»** (con conteo) junto a «Sin lo que ya viste»: oculta los marcados
+  «Quiero verlo» de «En tendencia ahora» y de todo el catálogo por popularidad,
+  independiente del otro filtro, recuerda su estado y rellena las tandas.
 - **Novedades v2.3:** corrección de Para ti tras las capturas de Equis (arriba salían
   cortitos de 2-3 min por capítulo, nota 6.6 y un solo género, con 88%): un solo
   género ya no da match perfecto (la amplitud de géneros amortigua la afinidad y la
