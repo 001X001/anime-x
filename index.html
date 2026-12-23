@@ -55,6 +55,7 @@ h1{font-size:23px;margin:0;letter-spacing:.4px}h1 span{color:var(--gold)}
 .pct{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:var(--goldtx);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;z-index:2}
 .freebadge{position:absolute;bottom:8px;left:8px;background:var(--green);color:#fff;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:900;z-index:2}
 .statusbadge{position:absolute;top:8px;right:8px;background:rgba(124,58,237,.92);color:#fff;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:900;z-index:2}
+.statusbadge.dislike{background:rgba(185,28,28,.92)}
 .card h3{font-size:14.5px;margin:9px 2px 2px;line-height:1.25}
 .meta{color:var(--mut);font-size:11.5px;margin:0 2px;line-height:1.45}
 .card .why{font-size:11.5px!important;margin:5px 2px 0!important;line-height:1.4}
@@ -69,6 +70,8 @@ h1{font-size:23px;margin:0;letter-spacing:.4px}h1 span{color:var(--gold)}
 .pick.sel{border-color:var(--gold)}
 .pick.sel::after{content:"✓";position:absolute;top:6px;right:6px;background:var(--gold);color:#422006;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats.four .stat b{font-size:20px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 6px;text-align:center}
 .stat b{font-size:23px;display:block}.stat span{color:var(--mut);font-size:11px}
 .row{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:10px;margin-top:10px}
@@ -126,6 +129,8 @@ select.sort option{color:#111}
 .listbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
 .lbtn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:12px 4px;font-weight:800;font-size:12.5px}
 .lbtn.on{background:linear-gradient(135deg,var(--vio),var(--vio2));border-color:transparent}
+.lbtn.dislike{width:100%;margin-top:8px;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1);color:#fecaca}
+.lbtn.dislike.on{background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;border-color:transparent}
 .ratebox{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin-top:10px}
 .ratebox b{font-size:13px}
 .watch{margin-top:20px}
@@ -144,7 +149,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.1</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v1.2</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -220,23 +225,27 @@ function toast(msg){
   const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),2600);
 }
-const STATUS_LABEL={seen:"Visto",watching:"Viendo",want:"Quiero ver"};
+const STATUS_LABEL={seen:"Visto",watching:"Viendo",want:"Quiero ver",disliked:"👎 No te gustó"};
 function setStatus(id,status){
   const e=entry(id)||{status:null,rating:0,progress:0};
-  if(e.status===status && status!=="seen"){ delete state.list[id]; toast("Quitado de tu lista"); }
+  if(e.status===status && status!=="seen"){
+    delete state.list[id];
+    toast(status==="disliked"?"Ya no está marcado como «no me gustó»":"Quitado de tu lista");
+  }
   else{
     e.status=status;
     if(status==="seen" && byId(id)) e.progress=byId(id).ep;
     if(status==="watching" && !e.progress) e.progress=1;
+    if(status==="disliked") e.rating=0;
     state.list[id]=e;
-    toast(status==="seen"?"Marcado como visto ✓":status==="watching"?"A seguir viendo ▶":"Guardado en Quiero ver ♥");
+    toast(status==="seen"?"Marcado como visto ✓":status==="watching"?"A seguir viendo ▶":status==="disliked"?"Anotado: no te gustó 👎 No te lo recomiendo más":"Guardado en Quiero ver ♥");
   }
   save(); renderAll(); if(currentId===id) openSheet(id,true);
 }
 function setRating(id,n){
   const e=entry(id)||{status:"seen",rating:0,progress:0};
   e.rating = e.rating===n?0:n;
-  if(!e.status) e.status="seen";
+  if(!e.status || e.status==="disliked"){ e.status="seen"; if(byId(id)) e.progress=byId(id).ep; }
   state.list[id]=e; save(); renderAll(); if(currentId===id) openSheet(id,true);
   if(e.rating) toast("Tu nota: "+"★".repeat(e.rating));
 }
@@ -251,19 +260,25 @@ function removeEntry(id){ delete state.list[id]; save(); renderAll(); if(current
 
 /* ---------- recomendaciones ---------- */
 function genreProfile(){
-  const w={}; let total=0;
+  const w={}; let total=0, has=false;
   for(const [id,e] of Object.entries(state.list)){
     const a=byId(id); if(!a) continue;
-    const base = e.status==="seen"?1 : e.status==="watching"?0.8 : 0.45;
-    const r = e.rating? (e.rating-3)*0.55 : 0.25;
-    const weight = base*(1+r);
-    for(const g of a.g){ w[g]=(w[g]||0)+weight; total+=weight; }
+    let weight;
+    if(e.status==="disliked"){ weight=-0.9; }
+    else{
+      const base = e.status==="seen"?1 : e.status==="watching"?0.8 : 0.45;
+      const r = e.rating? (e.rating-3)*0.55 : 0.25;
+      weight = base*(1+r);
+    }
+    has=true;
+    for(const g of a.g){ w[g]=(w[g]||0)+weight; if(weight>0) total+=weight; }
   }
-  return {w,total};
+  return {w,total,has};
 }
 function recommendations(){
-  const {w,total}=genreProfile();
-  const seenIds=new Set(Object.entries(state.list).filter(([,e])=>e.status==="seen"||e.status==="want").map(([id])=>id));
+  const {w,total,has}=genreProfile();
+  const hasDisliked=Object.values(state.list).some(e=>e.status==="disliked");
+  const seenIds=new Set(Object.entries(state.list).filter(([,e])=>e.status==="seen"||e.status==="want"||e.status==="disliked").map(([id])=>id));
   const favByGenre={};
   for(const [id,e] of Object.entries(state.list)){
     const a=byId(id); if(!a||e.status!=="seen") continue;
@@ -277,13 +292,14 @@ function recommendations(){
     hits.sort((x,y)=>y[1]-x[1]);
     const ratingBoost=((a.r||7.5)-7.5)*0.35;
     const shortBoost=(a.ep>0&&a.ep<=13)?0.15:0;
-    const raw= total>0 ? s/Math.max(1,total)*3.2 + ratingBoost + shortBoost : (a.r||7.5);
+    const raw= has ? s/Math.max(1,total)*3.2 + ratingBoost + shortBoost : (a.r||7.5);
+    const posHits=hits.filter(h=>h[1]>0);
     let why="";
-    if(total>0 && hits.length){
-      const g=hits[0][0]; const fav=favByGenre[g];
+    if(has && posHits.length){
+      const g=posHits[0][0]; const fav=favByGenre[g];
       why = fav ? `Porque te gustó ${fav.title} y comparten ${g.toLowerCase()}` : `Porque marcas mucho ${g.toLowerCase()}`;
-      if(hits[1]) why+=` y ${hits[1][0].toLowerCase()}`;
-    } else if(total>0){ why="Para salir de tu zona, pero con muy buena nota"; }
+      if(posHits[1]) why+=` y ${posHits[1][0].toLowerCase()}`;
+    } else if(has){ why=hasDisliked?"Lejos de lo que marcaste que no te gustó":"Para salir de tu zona, pero con muy buena nota"; }
     else { why="De los mejor calificados del catálogo"; }
     return {a,raw,why};
   }).sort((x,y)=>y.raw-x.raw);
@@ -291,7 +307,7 @@ function recommendations(){
   const max=scored[0].raw, min=scored[Math.min(scored.length-1,40)].raw;
   return scored.map((x,i)=>{
     let pct;
-    if(total>0){ pct = max===min?90: Math.round(62 + 36*(x.raw-min)/Math.max(0.001,(max-min))); }
+    if(has){ pct = max===min?90: Math.round(62 + 36*(x.raw-min)/Math.max(0.001,(max-min))); }
     else pct = Math.round(70 + ((x.a.r||7.5)-7)*9);
     pct=Math.max(55,Math.min(98,pct));
     return {...x,pct};
@@ -308,7 +324,7 @@ function posterHTML(a,cls){
   return `<div class="poster" data-t="${esc(a.t)}">
     ${a.p?`<img src="${esc(a.p)}" alt="Portada de ${esc(a.t)}" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()">`:""}
     ${cls?`<span class="pct">${cls}</span>`:""}
-    ${e&&e.status?`<span class="statusbadge">${STATUS_LABEL[e.status]}</span>`:""}
+    ${e&&e.status?`<span class="statusbadge ${e.status==="disliked"?"dislike":""}">${STATUS_LABEL[e.status]}</span>`:""}
     ${a.free&&a.free.length?`<span class="freebadge">GRATIS LEGAL</span>`:""}
   </div>`;
 }
@@ -324,11 +340,12 @@ function cardHTML(a,pct,why){
   </article>`;
 }
 function rowHTML(a,extra){
+  const e=entry(a.id);
   return `<div class="row">
     ${a.p?`<img class="thumb" src="${esc(a.p)}" alt="" loading="lazy" data-open="${a.id}" onerror="this.style.visibility='hidden'">`:`<div class="thumb" data-open="${a.id}"></div>`}
     <div style="flex:1;min-width:0">
       <h3 data-open="${a.id}">${esc(a.t)}</h3>
-      <p>${a.ep===1?"Película":a.ep?a.ep+" capítulos":"Capítulos por confirmar"} · ${a.y}${a.r?" · ★ "+a.r:""}${a.free&&a.free.length?' · <b style="color:#86efac">Gratis legal</b>':""}</p>
+      <p>${a.ep===1?"Película":a.ep?a.ep+" capítulos":"Capítulos por confirmar"} · ${a.y}${a.r?" · ★ "+a.r:""}${a.free&&a.free.length?' · <b style="color:#86efac">Gratis legal</b>':""}${e&&e.status==="disliked"?' · <b style="color:#fca5a5">👎 No te gustó</b>':""}</p>
       ${extra||""}
     </div>
   </div>`;
@@ -391,13 +408,14 @@ function renderHome(){
 }
 function renderList(){
   const el=document.getElementById("screen-list");
-  const groups={watching:[],want:[],seen:[]};
+  const groups={watching:[],want:[],seen:[],disliked:[]};
   for(const [id,e] of Object.entries(state.list)){ const a=byId(id); if(a&&groups[e.status]) groups[e.status].push([a,e]); }
   const totalCaps=groups.seen.reduce((s,[a])=>s+a.ep,0)+groups.watching.reduce((s,[a,e])=>s+(e.progress||0),0);
-  let html=`<div class="stats">
+  let html=`<div class="stats four">
     <div class="stat"><b>${groups.seen.length}</b><span>Vistos</span></div>
     <div class="stat"><b>${groups.watching.length}</b><span>Viendo</span></div>
-    <div class="stat"><b>${groups.want.length}</b><span>Quiero ver</span></div></div>
+    <div class="stat"><b>${groups.want.length}</b><span>Quiero ver</span></div>
+    <div class="stat"><b>${groups.disliked.length}</b><span>👎 No me gustó</span></div></div>
     <p class="hint">Llevas aprox. <b style="color:#fff">${totalCaps.toLocaleString("es-MX")} capítulos</b> vistos. Tu lista vive en este teléfono.</p>`;
   const section=(title,items,renderItem)=>{
     if(!items.length) return "";
@@ -416,7 +434,10 @@ function renderList(){
   html+=section("Vistos",groups.seen,([a,e])=>rowHTML(a,`
     <div style="display:flex;align-items:center;gap:8px;margin-top:5px">${starsHTML(a.id)}
     <button class="remove" data-remove="${a.id}">Quitar</button></div>`));
-  if(!groups.seen.length&&!groups.watching.length&&!groups.want.length){
+  html+=section("👎 No me gustó",groups.disliked,([a])=>rowHTML(a,`
+    <p style="margin-top:6px">No te lo recomiendo más y baja esos géneros en tus gustos.</p>
+    <div class="prog"><button class="btn ghost" style="padding:8px 12px" data-remove="${a.id}">Quitar marca</button></div>`));
+  if(!groups.seen.length&&!groups.watching.length&&!groups.want.length&&!groups.disliked.length){
     html+=`<div class="empty" style="margin-top:16px">Tu lista está vacía.<br>Usa la <b>lupa</b> para buscar por nombre o escoge favoritos en «Para ti».</div>`;
   }
   html+=backupHTML();
@@ -435,7 +456,7 @@ function backupHTML(){
 function bindBackup(root){
   const ex=root.querySelector("#exportBtn"), im=root.querySelector("#importBtn"), file=root.querySelector("#importFile");
   if(ex) ex.onclick=()=>{
-    const blob=new Blob([JSON.stringify({app:"anime-x",version:1,exported:new Date().toISOString(),list:state.list,extra:state.extra},null,2)],{type:"application/json"});
+    const blob=new Blob([JSON.stringify({app:"anime-x",version:2,exported:new Date().toISOString(),list:state.list,extra:state.extra},null,2)],{type:"application/json"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="anime-x-respaldo.json"; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("Respaldo descargado ✓");
   };
@@ -505,7 +526,8 @@ function renderSearch(){
 function renderTaste(){
   const el=document.getElementById("screen-taste");
   const {w}=genreProfile();
-  const entries=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const entries=Object.entries(w).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const dislikedCount=Object.values(state.list).filter(e=>e.status==="disliked").length;
   const max=entries.length?entries[0][1]:1;
   const seen=Object.entries(state.list).filter(([,e])=>e.status==="seen");
   const rated=seen.filter(([,e])=>e.rating);
@@ -520,9 +542,10 @@ function renderTaste(){
   if(entries.length){
     html+=entries.map(([g,v])=>`<div class="taste"><div><b>${esc(g)}</b><span>${Math.round(100*v/max)}%</span></div>
       <div class="bar"><div class="fill" style="width:${Math.round(100*v/max)}%"></div></div></div>`).join("");
+    if(dislikedCount) html+=`<div class="note">👎 Tienes ${dislikedCount} anime${dislikedCount===1?"":"s"} que no te gustó: esos géneros bajan en tus recomendaciones.</div>`;
     html+=`<div class="note">Si un día quieres algo distinto, el botón «Sorpréndeme» en Para ti te saca de tu zona sin recomendarte cualquier cosa. Califica con estrellas lo que veas y las recomendaciones se afilan solas.</div>`;
   } else {
-    html+=`<div class="empty" style="margin-top:16px">Todavía no te conozco, Equis.<br>Marca algunos vistos con su nota y aquí verás tu mapa de gustos.</div>`;
+    html+=`<div class="empty" style="margin-top:16px">${dislikedCount?"Ya sé qué no te gusta 👎 y eso baja esos géneros.<br>Marca también algunos vistos con su nota y aquí verás tu mapa de gustos.":"Todavía no te conozco, Equis.<br>Marca algunos vistos con su nota y aquí verás tu mapa de gustos."}</div>`;
   }
   html+=backupHTML();
   el.innerHTML=html;
@@ -556,6 +579,7 @@ function openSheet(id,keepScroll){
   </div>
   <div class="sheetbody">
     ${rec?`<span class="match">${rec.pct}% para ti</span>`:""}
+    ${e&&e.status==="disliked"?`<span class="match" style="background:#b91c1c;color:#fff">👎 No te gustó</span>`:""}
     ${a.free&&a.free.length?`<span class="match" style="background:var(--green);color:#fff">GRATIS LEGAL</span>`:""}
     <h2>${esc(a.t)}</h2>
     <p class="meta" style="font-size:12.5px">${esc(a.alt||"")} · ${esc(a.type)} · ${esc(a.st)}</p>
@@ -573,6 +597,7 @@ function openSheet(id,keepScroll){
       <button class="lbtn ${e&&e.status==="watching"?"on":""}" data-status="${a.id}:watching">▶ Viendo</button>
       <button class="lbtn ${e&&e.status==="want"?"on":""}" data-status="${a.id}:want">♥ Quiero verlo</button>
     </div>
+    <button class="lbtn dislike ${e&&e.status==="disliked"?"on":""}" data-status="${a.id}:disliked">👎 No me gustó</button>
     ${e&&e.status==="watching"?`<div class="prog" style="margin-top:12px">
       <button class="pbtn" data-prog="${a.id}:-1">−</button><span>Vas en el capítulo ${e.progress||0}${a.ep?" de "+a.ep:""}</span>
       <button class="pbtn" data-prog="${a.id}:1">＋</button></div>
