@@ -5,19 +5,41 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v1.6)
+## Qué trae (v1.7)
 
-- **6,488 series únicas** en las listas (catálogo bruto de 9,845 títulos; auditoría profunda
-  de unificación: **599 grupos**, 1,072 entradas de temporadas/arcos fusionadas en una sola
-  entrada por serie). Ejemplos: Douluo Dalu (31 entradas sueltas → 1, 474 capítulos), JoJo
-  (Partes 1-7, 202 capítulos), Magi (Labyrinth + Kingdom + Sinbad, 63), Fate (todas sus series
-  TV/ONA en 1, 223), One Piece (1,150 capítulos por sagas), Pokémon (1,502: etapas principales + Chronicles, Generations, Twilight Wings, Evolutions, Concierge, Arceus Chronicles, Hisuian Snow, Paldean Winds, Mystery Dungeon y cortos; ya no sale ningún Pokémon suelto),
-  Bleach con Thousand-Year Blood War, Gintama, Dragon Ball/Z/Super/DAIMA y Seven Deadly Sins
-  con Four Knights of the Apocalypse (137 capítulos). Remakes con historia
-  distinta siguen aparte. Solo series TV y ONA: sin películas ni OVAs en las listas (760
-  películas, 584 OVAs y 941 especiales/cortos de 1 capítulo mal clasificados quedan fuera de
-  todas las listas y del buscador en línea; si ya tenías alguna marcada, sigue en «Mi lista»). Las
-  marcas guardadas de temporadas sueltas migran solas a la entrada unificada.
+- **6,293 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
+  se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
+  2026-50) restando lo ya presente y hidratando faltantes vía Tenrai (reemplazo de Jikan,
+  que ya no responde): **623 series TV/ONA nuevas** con portada, capítulos, nota y géneros
+  en español (140 con sinopsis traducida localmente; el resto sin sinopsis en la fuente),
+  de las que 107 eran temporadas/secuelas y se juntaron a su franquicia (Cardfight!!
+  Vanguard +100 capítulos, Duel Masters +57, Baki y Ghost in the Shell unificados);
+  netas visibles +505. Solo series terminadas o en emisión hasta 2026, sin películas/OVAs
+  ni especiales/PV/recaps. Legend of the Galactic Heroes (OVA de 110) sigue fuera de las
+  listas por ser OVA, como pidió Equis; su versión Die Neue These sí está (36). En v1.7,
+  auditoría profunda de unificación a petición de Equis: **unas 680 entradas sueltas
+  desaparecieron** al juntar en 1 sola entrada por anime las temporadas con nombre propio,
+  partes/cour, series cortas y spin-offs de serie. Ejemplos: **High School DxD** (New +
+  BorN + Hero, 48 capítulos), **Digimon** (Adventure, 02, Tamers, Frontier, Data Squad,
+  Fusion, tri., Appmon, Adventure 2020, Ghost Game y Beatbreak, 578), **To Love Ru**
+  (Motto + Darkness + Darkness 2nd, 64), Pretty Cure/Precure (1,192), Yu-Gi-Oh! (1,064),
+  Naruto con Boruto y Rock Lee (1,064), Gundam (1,021), Duel Masters (920 con VS/LOST), Transformers
+  (748), Dragon Ball con GT y Super Dragon Ball Heroes (715), Beyblade (655), Cardfight!!
+  Vanguard (621 con Divinez/will+Dress), Bakugan (437), Aikatsu! (409), Inazuma Eleven (349), Time Bokan (347),
+  Lupin III (319), Saint Seiya con Lost Canvas/Omega/Soul of Gold/Saintia Shou (304),
+  Major (204), Ace of Diamond (203), My Hero Academia con Vigilantes (198), Yamishibai
+  (195), Idolmaster (150), BanG Dream! (145), Love Live! (114) y cientos de secuelas con
+  subtítulo (Minami-ke, Symphogear, Railgun, Non Non Biyori, Full Metal Panic!, SNAFU…).
+  Base anterior: Douluo Dalu (474), JoJo (202), Magi (63), Fate (223), One Piece (1,150),
+  Pokémon (1,513), Bleach, Gintama y Seven Deadly Sins (137). **Remakes con historia
+  distinta siguen aparte**: Fullmetal Alchemist vs Brotherhood, Shaman King 2001 vs 2021,
+  Fruits Basket 2001 vs 2019, Spice and Wolf 2024, Rurouni Kenshin 2023, Tokyo Mew Mew
+  New, Urusei Yatsura 2022, Knights of the Zodiac, Dragon Ball Z Kai (recorte), Cyborg
+  009/Tetsujin 28/Astro Boy en sus versiones, entre otros; también recaps (One Piece Log,
+  Re:Zero Director's Cut). Solo series TV y ONA: sin películas ni OVAs en las listas
+  (si ya tenías alguna marcada, sigue en «Mi lista»). Las marcas guardadas de temporadas
+  sueltas migran solas a la entrada unificada, y el buscador en línea ya no deja entrar
+  sueltos de franquicias unificadas.
 - Pestañas: **Para ti** (recomendaciones con % y motivo, botón 🔀 Cambiar y Sorpréndeme;
   algoritmo nuevo: las estrellas mandan, los géneros raros pesan más que los genéricos,
   se parece a tus favoritos 4-5★, nota y popularidad solo empujan, sin repetir franquicia
@@ -28,13 +50,25 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   menor popularidad** (ranking de Kitsu), por tandas de 60 con «Ver más» y posición # en cada
   tarjeta. Botón **«Quitar lo que ya vi»** que oculta vistos, **viendo**, no quiero y no me gustó,
   rellena con los siguientes y recuerda su estado.
-- **Gratis:** **187 series gratis legales en México: 125 completas + 62 parciales** (Pluto TV,
+- **Gratis:** **174 entradas gratis legales en México: 109 completas + 65 parciales** (el número bajó
+  de 187 porque al unificar franquicias varias entradas gratis se juntaron en 1: Yu-Gi-Oh!, Beyblade,
+  Saint Seiya, Naruto/Boruto, Digimon, Precure…; no se perdió ningún enlace) (Pluto TV,
   Tubi, Mercado Play, Plex y YouTube oficial), con filtro por servicio, orden por nota/capítulos/
   A–Z y enlaces directos a los capítulos; las parciales van en sección separada y etiquetada.
   Novedades v1.6: Beyblade completo (las 3 temporadas en Tubi), Nagasarete Airantou, Tom Sawyer,
   Ronin Warriors, Mujercitas, Stellvia, Grenadier, D'Artacán, Transformers Cybertron/Armada/
   Energon, Los gatos samurai, AD Police, Tsukikage Ran, Genie Family 2020, Kill Blue completa y
   la temporada 1 de Slime con doblaje latino en el canal oficial de Kodansha en YouTube (parcial).
+  Novedades v1.7 (2ª ronda de pistas de Gemini, verificadas para México): enlaces parciales nuevos de
+  Beyblade Burst Evolution/Turbo completas y Beyblade X en curso en español latino (canal oficial),
+  Pokémon clásico temporadas 1-7 completas y 8 en curso en español latino (Pokémon TV),
+  Digimon Adventure: (2020) completa con subtítulos en español (Toei oficial) y Buddyfight T1
+  completa en Tubi México. No entraron por geobloqueo o falta de confirmación MX: GundamInfo
+  (SEED/X/Witch/Unicorn, inglés y temporal), Nozomi (EE.UU./Canadá), Yu-Gi-Oh! GX/5D's/ZEXAL/ARC-V
+  (solo clips y stream 24/7), TMS Official en inglés (Sherlock Hound, Monster Rancher…),
+  It's Anime/REMOW salvo lo ya presente por Plex, Bilibili, LG Channels y Samsung TV Plus
+  (lineal/tele), Canela.TV (sin anime TV) y Roku Channel MX (ya se puede ver en web/teléfono,
+  pero sin conteo ni enlaces directos verificables por título todavía).
   Pistas de Gemini verificadas: Runtime TV, Rakuten Viki, ViX y TV pública no tienen anime
   completo VOD en México; D.Gray-man no está en TMS Anime Latino; Gundam en YouTube es rotativo
   sin vigencia confirmada en México.
