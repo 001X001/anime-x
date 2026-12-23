@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17102b">
+<meta name="description" content="Anime X: anota los animes que has visto y recibe recomendaciones con portadas, capítulos y dónde verlos gratis legal en México.">
+<title>Anime X — Tu lista · Tus recomendaciones</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#120d24;--bg2:#17102b;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.1);--txt:#fff;--mut:#cbbcf5;--vio:#7c3aed;--vio2:#a855f7;--gold:#f5c542;--goldtx:#fde68a;--green:#16a34a;--red:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 15% -80px,rgba(168,85,247,.4),transparent 60%),radial-gradient(700px 420px at 95% -60px,rgba(245,197,66,.22),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 45%);color:var(--txt);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 44px}
+header.top{position:sticky;top:0;z-index:30;margin:-16px -14px 0;padding:14px 14px 10px;background:linear-gradient(180deg,rgba(23,16,43,.97),rgba(23,16,43,.88));backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--vio),#db2777);display:grid;place-items:center;font-weight:900;font-size:23px;box-shadow:0 8px 22px rgba(168,85,247,.45);flex:0 0 auto}
+h1{font-size:23px;margin:0;letter-spacing:.4px}h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.lupa{margin-left:auto;width:52px;height:52px;border-radius:17px;border:1px solid rgba(245,197,66,.55);background:linear-gradient(145deg,rgba(245,197,66,.22),rgba(168,85,247,.25));color:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.lupa svg{width:27px;height:27px}
+.lupa:active{transform:scale(.96)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 4px;background:rgba(255,255,255,.07);padding:5px;border-radius:16px}
+.tab{border:0;border-radius:12px;padding:10px 2px;background:transparent;color:var(--mut);font-weight:700;font-size:13px}
+.tab.on{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.45)}
+.screen{display:none;padding-top:14px}.screen.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1}}
+.hello{font-size:13px;color:var(--mut);line-height:1.5}.hello b{color:#fff;font-size:18px}
+.hero{margin-top:12px;border-radius:24px;overflow:hidden;position:relative;min-height:300px;background:#221744;cursor:pointer;border:1px solid var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,25,.04) 30%,rgba(10,5,25,.92) 86%)}
+.hcontent{position:relative;z-index:2;padding:168px 16px 16px}
+.match{display:inline-block;background:var(--gold);color:#422006;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.hero h2{font-size:30px;margin:10px 0 4px;text-shadow:0 2px 12px rgba(0,0,0,.65);line-height:1.08}
+.hero p{margin:0;color:#f3e8ff;font-size:13.5px;line-height:1.5}
+.why{color:var(--goldtx)!important;font-size:12.5px!important;margin-top:6px!important}
+.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:800;font-size:13.5px}
+.primary{background:#fff;color:#4c1d95}.goldb{background:var(--gold);color:#422006}
+.ghost{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.violet{background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}
+.sec b{font-size:17px}.sec span{color:#a78bfa;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(min-width:520px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:8px;cursor:pointer}
+.card:active{transform:scale(.985)}
+.poster{height:172px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(150deg,#2a1d52,#4c1d95)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster.noimg::after{content:attr(data-t);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2}
+.pct{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:var(--goldtx);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;z-index:2}
+.freebadge{position:absolute;bottom:8px;left:8px;background:var(--green);color:#fff;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:900;z-index:2}
+.statusbadge{position:absolute;top:8px;right:8px;background:rgba(124,58,237,.92);color:#fff;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:900;z-index:2}
+.card h3{font-size:14.5px;margin:9px 2px 2px;line-height:1.25}
+.meta{color:var(--mut);font-size:11.5px;margin:0 2px;line-height:1.45}
+.card .why{font-size:11.5px!important;margin:5px 2px 0!important;line-height:1.4}
+.mini{width:100%;margin-top:9px;border:0;border-radius:11px;padding:9px;background:rgba(167,139,250,.18);color:#ddd6fe;font-weight:800;font-size:12.5px}
+.mini.done{background:var(--gold);color:#422006}
+.onboard{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.3);border-radius:20px;padding:15px;margin-top:14px}
+.onboard h2{margin:0 0 6px;font-size:19px}.onboard p{margin:0;color:var(--mut);font-size:13px;line-height:1.55}
+.pickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.pick{border:2px solid transparent;border-radius:15px;overflow:hidden;background:#221744;padding:0;position:relative;text-align:left}
+.pick img{width:100%;height:118px;object-fit:cover;display:block}
+.pick span{display:block;font-size:11px;font-weight:800;padding:6px 7px;line-height:1.25;color:#fff}
+.pick.sel{border-color:var(--gold)}
+.pick.sel::after{content:"✓";position:absolute;top:6px;right:6px;background:var(--gold);color:#422006;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 6px;text-align:center}
+.stat b{font-size:23px;display:block}.stat span{color:var(--mut);font-size:11px}
+.row{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:10px;margin-top:10px}
+.thumb{width:54px;height:74px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#2a1d52;cursor:pointer}
+.row h3{margin:0;font-size:15px;cursor:pointer}.row p{margin:3px 0 0;color:var(--mut);font-size:12px;line-height:1.45}
+.bar{height:7px;background:rgba(255,255,255,.13);border-radius:99px;margin-top:8px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vio2),var(--gold))}
+.prog{display:flex;align-items:center;gap:8px;margin-top:9px}
+.pbtn{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:18px;font-weight:900}
+.prog span{font-size:12.5px;color:var(--mut);font-weight:700}
+.stars{display:flex;gap:2px}
+.star{border:0;background:transparent;color:#5b4a8a;font-size:21px;padding:2px;line-height:1}
+.star.on{color:var(--gold)}
+.remove{margin-left:auto;border:0;background:transparent;color:var(--red);font-size:12px;font-weight:800;padding:6px}
+.empty{text-align:center;color:var(--mut);padding:28px 16px;border:1px dashed rgba(255,255,255,.18);border-radius:18px;font-size:13.5px;line-height:1.6}
+.searchbar{display:flex;gap:9px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(245,197,66,.4);border-radius:17px;padding:6px 6px 6px 14px}
+.searchbar svg{width:22px;height:22px;color:var(--gold);flex:0 0 auto}
+.searchbar input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:16px;min-width:0;padding:9px 0}
+.searchbar input::placeholder{color:#9d8cc9}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 4px}
+.chip{padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:#ddd6fe;font-size:12px;font-weight:700;border:1px solid transparent}
+.chip.on{background:var(--gold);color:#422006}
+select.sort{background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;font-weight:700;font-size:12.5px}
+select.sort option{color:#111}
+.filterrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.taste{margin-top:14px}.taste div{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}.taste span{color:var(--mut)}
+.note{background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.3);color:var(--goldtx);border-radius:16px;padding:13px;font-size:12.5px;line-height:1.55;margin-top:16px}
+.backup{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.foot{text-align:center;color:#8b7bb8;font-size:11px;margin-top:26px;line-height:1.6}
+/* buscador overlay */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(9,5,22,.97);display:none;overflow-y:auto}
+.overlay.on{display:block}
+.ovwrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.ovhead{display:flex;gap:10px;align-items:center}
+.close{width:46px;height:46px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:20px;flex:0 0 auto}
+.ovhead .searchbar{flex:1}
+.hint{color:var(--mut);font-size:12.5px;margin:12px 2px 0;line-height:1.55}
+/* ficha */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(5,2,14,.72);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheetcard{background:linear-gradient(180deg,#211647,#150e2e);width:100%;max-width:560px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;border-top:1px solid rgba(245,197,66,.35);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sheetcover{position:relative;height:300px;background:#221744}
+.sheetcover img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.sheetcover .shade{background:linear-gradient(180deg,rgba(10,5,25,.05) 35%,#1a1138 98%)}
+.sheetclose{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+.sheetbody{padding:0 17px 30px;margin-top:-64px;position:relative;z-index:2}
+.sheetbody h2{font-size:27px;margin:8px 0 4px;line-height:1.12;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.genres{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+.genre{padding:6px 10px;border-radius:999px;background:rgba(167,139,250,.18);color:#ddd6fe;font-size:11.5px;font-weight:800}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:13px 0}
+.info div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:10px 3px;text-align:center}
+.info b{display:block;font-size:15.5px}.info span{color:var(--mut);font-size:10px}
+.syn{color:#e9e2ff;font-size:14px;line-height:1.65;margin:0}
+.listbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
+.lbtn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:12px 4px;font-weight:800;font-size:12.5px}
+.lbtn.on{background:linear-gradient(135deg,var(--vio),var(--vio2));border-color:transparent}
+.ratebox{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin-top:10px}
+.ratebox b{font-size:13px}
+.watch{margin-top:20px}
+.watch h3{margin:0 0 9px;font-size:16px}
+.watch a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;border-radius:15px;padding:13px 14px;margin-top:8px;font-weight:800;font-size:13.5px}
+.watch a.free{background:rgba(22,163,74,.18);color:#86efac;border:1px solid rgba(22,163,74,.5)}
+.watch a.paid{background:rgba(245,197,66,.1);color:var(--goldtx);border:1px solid rgba(245,197,66,.32)}
+.watch a small{display:block;font-weight:600;color:var(--mut);margin-top:2px;font-size:11.5px}
+.nofree{color:var(--mut);font-size:13px;line-height:1.55;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px;padding:12px 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);z-index:90;background:#fff;color:#2a1656;font-weight:800;font-size:13.5px;padding:12px 18px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .28s ease;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="logo">X</div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones</div></div>
+    <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="home">Para ti</button>
+    <button class="tab" data-tab="list">Mi lista</button>
+    <button class="tab" data-tab="search">Buscar</button>
+    <button class="tab" data-tab="taste">Mis gustos</button>
+  </nav>
+</header>
+
+<section class="screen on" id="screen-home"></section>
+<section class="screen" id="screen-list"></section>
+<section class="screen" id="screen-search"></section>
+<section class="screen" id="screen-taste"></section>
+
+<div class="foot">Anime X · Tu lista se guarda en tu teléfono, sin cuentas.<br>Portadas y datos de catálogo: Kitsu / MyAnimeList. Disponibilidad gratis legal verificada para México; puede cambiar.</div>
+</div>
+
+<div class="overlay" id="searchOverlay" role="dialog" aria-label="Buscar anime por nombre">
+  <div class="ovwrap">
+    <div class="ovhead">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="ovInput" type="search" placeholder="Busca por nombre: Naruto, Frieren…" autocomplete="off">
+      </div>
+      <button class="close" id="ovClose" aria-label="Cerrar buscador">✕</button>
+    </div>
+    <p class="hint" id="ovHint">Escribe un nombre. Busco primero en el catálogo de la app y, si hay internet, también en la base en línea de Kitsu.</p>
+    <div id="ovResults" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Ficha del anime">
+  <div class="sheetcard" id="sheetCard"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const SEED = [{"id": "frieren-beyond-journey-s-end", "t": "Frieren: Beyond Journey's End", "alt": "Sousou no Frieren", "ep": 28, "dur": 24, "y": 2023, "r": 8.9, "g": ["Aventura", "Fantasía", "Drama"], "s": "Una maga elfa recorre el mundo aprendiendo a valorar el tiempo y a las personas que amó.", "p": "https://media.kitsu.app/anime/46474/poster_image/large-ec9b98dd5fbf8f92532d1edb45f9e882.jpeg", "c": "https://media.kitsu.app/anime/46474/cover_image/large-167edf3e01fac59ce6aacfeb47df5634.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "jujutsu-kaisen", "t": "Jujutsu Kaisen", "alt": "Jujutsu Kaisen", "ep": 47, "dur": 24, "y": 2020, "r": 8.6, "g": ["Acción", "Sobrenatural", "Escolar"], "s": "Un estudiante se traga un dedo maldito y entra a una escuela de hechiceros que cazan maldiciones.", "p": "https://media.kitsu.app/anime/42765/poster_image/large-5ce19551c1a6cf995b378205b9149b5c.jpeg", "c": "https://media.kitsu.app/anime/cover_images/42765/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "mob-psycho-100", "t": "Mob Psycho 100", "alt": "Mob Psycho 100", "ep": 37, "dur": 24, "y": 2016, "r": 8.2, "g": ["Acción", "Comedia", "Sobrenatural"], "s": "Un chico tímido con poderes psíquicos enormes intenta llevar una vida normal.", "p": "https://media.kitsu.app/anime/11578/poster_image/large-e969f8a688549dd8e02ffd59f49122e9.jpeg", "c": "https://media.kitsu.app/anime/cover_images/11578/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "spy-family", "t": "Spy × Family", "alt": "Spy x Family", "ep": 37, "dur": 24, "y": 2022, "r": 8.5, "g": ["Comedia", "Acción", "Familia"], "s": "Un espía, una asesina y una niña telépata forman una familia falsa que se vuelve real.", "p": "https://media.kitsu.app/anime/45398/poster_image/large-c26c1e0b77e881fcd66475af6bd22c57.jpeg", "c": "https://media.kitsu.app/anime/45398/cover_image/large-1e81255ff9bde22c072c555cc5998805.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "vinland-saga", "t": "Vinland Saga", "alt": "Vinland Saga", "ep": 48, "dur": 25, "y": 2019, "r": 8.3, "g": ["Acción", "Drama", "Histórico"], "s": "Un joven vikingo busca venganza y termina buscando una tierra sin esclavos ni guerra.", "p": "https://media.kitsu.app/anime/poster_images/41084/large.jpg", "c": "https://media.kitsu.app/anime/41084/cover_image/large-2590d6aecb5433b5693f3224e7265bb9.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "naruto", "t": "Naruto", "alt": "Naruto", "ep": 220, "dur": 23, "y": 2002, "r": 8.0, "g": ["Acción", "Aventura", "Shonen"], "s": "Un ninja rechazado sueña con ser Hokage y ganarse el respeto de su aldea.", "p": "https://media.kitsu.app/anime/11/poster_image/large-5e901605066f7f2727f49d01859bbfe4.jpeg", "c": "https://media.kitsu.app/anime/cover_images/11/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal propio en vivo", "u": "https://pluto.tv/"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "naruto-shippuden", "t": "Naruto Shippuden", "alt": "Naruto: Shippuuden", "ep": 500, "dur": 23, "y": 2007, "r": 8.4, "g": ["Acción", "Aventura", "Shonen"], "s": "Naruto vuelve más fuerte para rescatar a Sasuke y enfrentar a Akatsuki.", "p": "https://media.kitsu.app/anime/poster_images/1555/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1555/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal propio en vivo", "u": "https://pluto.tv/"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "boruto-naruto-next-generations", "t": "Boruto: Naruto Next Generations", "alt": "Boruto: Naruto Next Generations", "ep": 293, "dur": 23, "y": 2017, "r": 6.4, "g": ["Acción", "Aventura", "Shonen"], "s": "El hijo de Naruto quiere salir de la sombra de su padre como ninja.", "p": "https://media.kitsu.app/anime/13051/poster_image/large-d666d75fef96d34c61283ded8036ce54.jpeg", "c": "https://media.kitsu.app/anime/13051/cover_image/large-d60c3478bf057eece0d3a43c9910574b.jpeg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "one-piece", "t": "One Piece", "alt": "One Piece", "ep": 1150, "dur": 24, "y": 1999, "r": 8.4, "g": ["Acción", "Aventura", "Comedia"], "s": "Luffy y su tripulación navegan en busca del tesoro legendario One Piece.", "p": "https://media.kitsu.app/anime/poster_images/12/large.jpg", "c": "https://media.kitsu.app/anime/12/cover_image/large-3e72f400a87b5241780c5082f0582611.jpeg", "st": "En emisión", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "YouTube oficial", "note": "Primeros capítulos en Toei Animation Latinoamérica", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "dragon-ball", "t": "Dragon Ball", "alt": "Dragon Ball", "ep": 153, "dur": 24, "y": 1986, "r": 8.1, "g": ["Acción", "Aventura", "Comedia"], "s": "Goku niño recorre el mundo buscando las Esferas del Dragón.", "p": "https://media.kitsu.app/anime/poster_images/199/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/199/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Capítulos en Toei Animation Latinoamérica", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "dragon-ball-z", "t": "Dragon Ball Z", "alt": "Dragon Ball Z", "ep": 291, "dur": 24, "y": 1989, "r": 8.2, "g": ["Acción", "Shonen", "Ciencia ficción"], "s": "Goku adulto defiende la Tierra de saiyajines, Freezer, Cell y Majin Buu.", "p": "https://media.kitsu.app/anime/720/poster_image/large-5cfc7e2756852e708c822df0a9f59871.jpeg", "c": "https://media.kitsu.app/anime/cover_images/720/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo, primeras sagas", "u": "https://pluto.tv/"}, {"n": "YouTube oficial", "note": "Primeros capítulos en Toei Animation Latinoamérica", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "dragon-ball-super", "t": "Dragon Ball Super", "alt": "Dragon Ball Super", "ep": 131, "dur": 24, "y": 2015, "r": 7.6, "g": ["Acción", "Shonen", "Comedia"], "s": "Goku y Vegeta enfrentan dioses, universos rivales y nuevos enemigos.", "p": "https://media.kitsu.app/anime/poster_images/10879/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/10879/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "bleach", "t": "Bleach", "alt": "Bleach", "ep": 366, "dur": 24, "y": 2004, "r": 7.7, "g": ["Acción", "Sobrenatural", "Shonen"], "s": "Ichigo se vuelve Shinigami sustituto y protege a los vivos de los Hollows.", "p": "https://media.kitsu.app/anime/poster_images/244/large.jpg", "c": "https://media.kitsu.app/anime/244/cover_image/large-b9e0a3066197f1115c773ff866a60873.jpeg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "En el canal Anime Acción", "u": "https://pluto.tv/"}]}, {"id": "death-note", "t": "Death Note", "alt": "Death Note", "ep": 37, "dur": 23, "y": 2006, "r": 8.3, "g": ["Suspenso", "Psicológico", "Sobrenatural"], "s": "Un estudiante encuentra una libreta que mata a quien escriba en ella y juega al gato y al ratón con L.", "p": "https://media.kitsu.app/anime/poster_images/1376/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1376/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal propio en vivo", "u": "https://pluto.tv/"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "attack-on-titan", "t": "Attack on Titan", "alt": "Shingeki no Kyojin", "ep": 89, "dur": 24, "y": 2013, "r": 8.4, "g": ["Acción", "Drama", "Terror"], "s": "La humanidad vive tras muros huyendo de titanes que devoran personas.", "p": "https://media.kitsu.app/anime/poster_images/7442/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7442/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "demon-slayer", "t": "Demon Slayer", "alt": "Kimetsu no Yaiba", "ep": 63, "dur": 23, "y": 2019, "r": 8.6, "g": ["Acción", "Fantasía", "Drama"], "s": "Tanjiro caza demonios para curar a su hermana Nezuko convertida en demonio.", "p": "https://media.kitsu.app/anime/poster_images/41370/large.jpg", "c": "https://media.kitsu.app/anime/41370/cover_image/large-3de3cc6d2b33162c928de10aa201e4ba.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "my-hero-academia", "t": "My Hero Academia", "alt": "Boku no Hero Academia", "ep": 170, "dur": 23, "y": 2016, "r": 8.3, "g": ["Acción", "Escolar", "Shonen"], "s": "En un mundo de superpoderes, un chico sin don hereda el poder del héroe número uno.", "p": "https://media.kitsu.app/anime/poster_images/11469/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/11469/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "hunter-hunter-2011", "t": "Hunter × Hunter (2011)", "alt": "Hunter x Hunter (2011)", "ep": 148, "dur": 23, "y": 2011, "r": 8.4, "g": ["Acción", "Aventura", "Shonen"], "s": "Gon busca a su padre y se vuelve cazador junto a Killua, Kurapika y Leorio.", "p": "https://media.kitsu.app/anime/poster_images/6448/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6448/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "fullmetal-alchemist-brotherhood", "t": "Fullmetal Alchemist: Brotherhood", "alt": "Fullmetal Alchemist: Brotherhood", "ep": 64, "dur": 24, "y": 2009, "r": 8.3, "g": ["Acción", "Aventura", "Drama"], "s": "Dos hermanos alquimistas buscan la Piedra Filosofal para recuperar sus cuerpos.", "p": "https://media.kitsu.app/anime/poster_images/3936/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/3936/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "cowboy-bebop", "t": "Cowboy Bebop", "alt": "Cowboy Bebop", "ep": 26, "dur": 25, "y": 1998, "r": 8.2, "g": ["Ciencia ficción", "Acción", "Drama"], "s": "Cazarrecompensas espaciales persiguen criminales y su propio pasado, con jazz de fondo.", "p": "https://media.kitsu.app/anime/poster_images/1/large.jpg", "c": "https://media.kitsu.app/anime/1/cover_image/large-88da0208ac7fdd1a978de8b539008bd8.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "neon-genesis-evangelion", "t": "Neon Genesis Evangelion", "alt": "Shinseiki Evangelion", "ep": 26, "dur": 24, "y": 1995, "r": 8.2, "g": ["Mecha", "Psicológico", "Drama"], "s": "Adolescentes pilotan robots gigantes contra ángeles mientras se rompen por dentro.", "p": "https://media.kitsu.app/anime/21/poster_image/large-9a3a9086a1b563e9e72d510118eb7d3c.jpeg", "c": "https://media.kitsu.app/anime/cover_images/21/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "code-geass", "t": "Code Geass", "alt": "Code Geass: Hangyaku no Lelouch", "ep": 50, "dur": 24, "y": 2006, "r": 8.2, "g": ["Mecha", "Drama", "Estrategia"], "s": "Un príncipe exiliado obtiene el poder de dar órdenes absolutas y lidera una rebelión.", "p": "https://media.kitsu.app/anime/poster_images/1415/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1415/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "steins-gate", "t": "Steins;Gate", "alt": "Steins;Gate", "ep": 24, "dur": 24, "y": 2011, "r": 8.2, "g": ["Ciencia ficción", "Suspenso", "Drama"], "s": "Un científico loco descubre cómo mandar mensajes al pasado y paga el precio.", "p": "https://media.kitsu.app/anime/poster_images/5646/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/5646/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "one-punch-man", "t": "One Punch Man", "alt": "One Punch Man", "ep": 36, "dur": 24, "y": 2015, "r": 8.3, "g": ["Acción", "Comedia", "Shonen"], "s": "Saitama derrota a cualquiera de un golpe y se aburre buscando un rival digno.", "p": "https://media.kitsu.app/anime/poster_images/10740/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/10740/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "chainsaw-man", "t": "Chainsaw Man", "alt": "Chainsaw Man", "ep": 12, "dur": 25, "y": 2022, "r": 8.4, "g": ["Acción", "Terror", "Comedia"], "s": "Un cazador de demonios pobre se fusiona con su mascota motosierra.", "p": "https://media.kitsu.app/anime/43806/poster_image/large-815d6008fb3b56f4291b9f0ffa05cd8f.jpeg", "c": "https://media.kitsu.app/anime/43806/cover_image/large-964674a0f11524f62d65dde845ad8e1f.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "tokyo-ghoul", "t": "Tokyo Ghoul", "alt": "Tokyo Ghoul", "ep": 48, "dur": 24, "y": 2014, "r": 8.0, "g": ["Acción", "Terror", "Drama"], "s": "Un estudiante se convierte en mitad ghoul y debe sobrevivir entre dos mundos.", "p": "https://media.kitsu.app/anime/poster_images/8271/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8271/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "sword-art-online", "t": "Sword Art Online", "alt": "Sword Art Online", "ep": 96, "dur": 23, "y": 2012, "r": 7.4, "g": ["Acción", "Isekai", "Romance"], "s": "Miles de jugadores quedan atrapados en un juego virtual donde morir es morir de verdad.", "p": "https://media.kitsu.app/anime/poster_images/6589/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6589/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "re-zero", "t": "Re:Zero", "alt": "Re:Zero kara Hajimeru Isekai Seikatsu", "ep": 66, "dur": 25, "y": 2016, "r": 8.2, "g": ["Isekai", "Drama", "Suspenso"], "s": "Subaru revive cada vez que muere en un mundo de fantasía que lo castiga sin piedad.", "p": "https://media.kitsu.app/anime/poster_images/11209/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/11209/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "overlord", "t": "Overlord", "alt": "Overlord", "ep": 52, "dur": 24, "y": 2015, "r": 8.0, "g": ["Isekai", "Acción", "Fantasía"], "s": "Un jugador queda atrapado como el villano esqueleto de su juego favorito.", "p": "https://media.kitsu.app/anime/poster_images/9965/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/9965/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "that-time-i-got-reincarnated-as-a-slime", "t": "That Time I Got Reincarnated as a Slime", "alt": "Tensei shitara Slime Datta Ken", "ep": 72, "dur": 23, "y": 2018, "r": 8.2, "g": ["Isekai", "Fantasía", "Comedia"], "s": "Un oficinista reencarna como slime y funda una nación de monstruos.", "p": "https://media.kitsu.app/anime/poster_images/41024/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41024/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "mushoku-tensei", "t": "Mushoku Tensei", "alt": "Mushoku Tensei: Isekai Ittara Honki Dasu", "ep": 48, "dur": 24, "y": 2021, "r": 8.2, "g": ["Isekai", "Drama", "Fantasía"], "s": "Un hombre sin rumbo reencarna en un mundo mágico decidido a vivir en serio.", "p": "https://media.kitsu.app/anime/42323/poster_image/large-884ed9bb9ff6258dce8fc3b3bf569008.jpeg", "c": "https://media.kitsu.app/anime/42323/cover_image/large-08cff885c94fc7b51c891851bc570c1b.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "solo-leveling", "t": "Solo Leveling", "alt": "Ore dake Level Up na Ken", "ep": 25, "dur": 24, "y": 2024, "r": 8.3, "g": ["Acción", "Fantasía", "Shonen"], "s": "El cazador más débil obtiene un sistema que lo deja subir de nivel sin límite.", "p": "https://media.kitsu.app/anime/46231/poster_image/large-cdadff31f42490b9f48a035939a01a92.jpeg", "c": "https://media.kitsu.app/anime/46231/cover_image/large-33273dc297cdc8b10cc1140de07d3dae.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "kaiju-no-8", "t": "Kaiju No. 8", "alt": "Kaijuu 8-gou", "ep": 23, "dur": 23, "y": 2024, "r": 8.4, "g": ["Acción", "Ciencia ficción", "Comedia"], "s": "Un limpiador de kaijus se convierte en uno y entra a la fuerza de defensa.", "p": "https://media.kitsu.app/anime/46300/poster_image/large-31cc66fd5854cc555d496ced7ab40c31.jpeg", "c": "https://media.kitsu.app/anime/46300/cover_image/large-beb78aec0cb2066bc44ea52f66311e04.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "dandadan", "t": "Dandadan", "alt": "Dandadan", "ep": 24, "dur": 23, "y": 2024, "r": 8.5, "g": ["Acción", "Comedia", "Sobrenatural"], "s": "Una chica que cree en fantasmas y un chico que cree en aliens se meten en líos de ambos mundos.", "p": "https://media.kitsu.app/anime/48269/poster_image/large-589c017798b98c69e3a615ca4191f49d.jpeg", "c": "https://media.kitsu.app/anime/48269/cover_image/large-2a78bed2943524035cc0146c6633d1bf.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "los-diarios-de-la-boticaria", "t": "Los diarios de la boticaria", "alt": "Kusuriya no Hitorigoto", "ep": 48, "dur": 22, "y": 2023, "r": 8.7, "g": ["Drama", "Misterio", "Histórico"], "s": "Una boticaria curiosa resuelve envenenamientos y secretos en la corte imperial.", "p": "https://media.kitsu.app/anime/47083/poster_image/large-74f34116934722c262866e8956e36b90.jpeg", "c": "https://media.kitsu.app/anime/47083/cover_image/large-ac417aa57ca0bdbd466c4f721fa1e8a1.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "black-clover", "t": "Black Clover", "alt": "Black Clover", "ep": 170, "dur": 23, "y": 2017, "r": 7.9, "g": ["Acción", "Fantasía", "Shonen"], "s": "Un chico sin magia sueña con ser Rey Mago a base de nunca rendirse.", "p": "https://media.kitsu.app/anime/poster_images/13209/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13209/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "fairy-tail", "t": "Fairy Tail", "alt": "Fairy Tail", "ep": 328, "dur": 24, "y": 2009, "r": 7.8, "g": ["Acción", "Aventura", "Fantasía"], "s": "Un gremio de magos ruidoso vive misiones, peleas y amistad a lo grande.", "p": "https://media.kitsu.app/anime/4676/poster_image/large-d761d48a72e02e5433d70b8521cea862.jpeg", "c": "https://media.kitsu.app/anime/cover_images/4676/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "jojo-s-bizarre-adventure", "t": "JoJo's Bizarre Adventure", "alt": "JoJo no Kimyou na Bouken (TV)", "ep": 39, "dur": 25, "y": 2012, "r": 8.0, "g": ["Acción", "Aventura", "Sobrenatural"], "s": "La familia Joestar pelea contra vampiros y usuarios de Stand a través de generaciones.", "p": "https://media.kitsu.app/anime/7158/poster_image/large-9e79f5c290ae821d2141473e6fdb6532.jpeg", "c": "https://media.kitsu.app/anime/cover_images/7158/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "yu-gi-oh", "t": "Yu-Gi-Oh!", "alt": "Yu-Gi-Oh! Duel Monsters", "ep": 224, "dur": 23, "y": 2000, "r": 7.2, "g": ["Acción", "Juegos", "Shonen"], "s": "Yugi y el faraón del rompecabezas milenario duelan con cartas que cobran vida.", "p": "https://media.kitsu.app/anime/442/poster_image/large-1a2190b27ea7522d16f8d83148956d00.jpeg", "c": "https://media.kitsu.app/anime/442/cover_image/large-52972ab7ff2f2e7301d9c3d04ab15bc8.jpeg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "pokemon", "t": "Pokémon", "alt": "Pokemon", "ep": 276, "dur": 24, "y": 1997, "r": 7.3, "g": ["Aventura", "Comedia", "Familia"], "s": "Ash y Pikachu recorren regiones capturando Pokémon y buscando ser maestros.", "p": "https://media.kitsu.app/anime/486/poster_image/large-d7ec3ada948851369b7eb6726235cc0d.jpeg", "c": "https://media.kitsu.app/anime/cover_images/486/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}]}, {"id": "digimon-adventure", "t": "Digimon Adventure", "alt": "Digimon Adventure", "ep": 54, "dur": 24, "y": 1999, "r": 7.7, "g": ["Aventura", "Acción", "Familia"], "s": "Siete niños caen al Mundo Digital y crían Digimon que evolucionan para pelear.", "p": "https://media.kitsu.app/anime/poster_images/509/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/509/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Serie en Toei Animation Latinoamérica", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "saint-seiya-los-caballeros-del-zodiaco", "t": "Saint Seiya (Los Caballeros del Zodiaco)", "alt": "Saint Seiya", "ep": 114, "dur": 24, "y": 1986, "r": 7.6, "g": ["Acción", "Fantasía", "Shonen"], "s": "Seiya y los Caballeros de Bronce protegen a Atenea con armaduras sagradas.", "p": "https://media.kitsu.app/anime/poster_images/1129/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1129/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Capítulos en Toei Animation Latinoamérica", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "saint-seiya-the-lost-canvas", "t": "Saint Seiya: The Lost Canvas", "alt": "Saint Seiya: The Lost Canvas - Meiou Shinwa", "ep": 26, "dur": 24, "y": 2009, "r": 7.8, "g": ["Acción", "Fantasía", "Drama"], "s": "La guerra santa anterior: Tenma, Alone y Sasha quedan atrapados entre Atenea y Hades.", "p": "https://media.kitsu.app/anime/poster_images/4458/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/4458/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Completa en TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}, {"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "dr-stone", "t": "Dr. Stone", "alt": "Dr. Stone", "ep": 57, "dur": 24, "y": 2019, "r": 8.2, "g": ["Aventura", "Ciencia ficción", "Comedia"], "s": "Tras petrificarse la humanidad, Senku reconstruye la civilización con ciencia.", "p": "https://media.kitsu.app/anime/poster_images/42080/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/42080/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Primera temporada en TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "megalobox", "t": "Megalobox", "alt": "Megalo Box", "ep": 26, "dur": 24, "y": 2018, "r": 7.9, "g": ["Deportes", "Drama", "Acción"], "s": "Un boxeador callejero pelea sin armadura mecánica contra campeones del futuro.", "p": "https://media.kitsu.app/anime/poster_images/13949/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13949/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Completa en TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "lupin-iii-parte-5", "t": "Lupin III: Parte 5", "alt": "Lupin III: Part 5", "ep": 24, "dur": 22, "y": 2018, "r": 7.9, "g": ["Acción", "Comedia", "Crimen"], "s": "El ladrón caballero Lupin roba tesoros entre persecuciones y tecnología moderna.", "p": "https://media.kitsu.app/anime/13749/poster_image/large-e339ecaad7b8ff09b150a28ddd617174.jpeg", "c": "https://media.kitsu.app/anime/cover_images/13749/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "Episodios en TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "inuyasha", "t": "Inuyasha", "alt": "Inuyasha", "ep": 167, "dur": 24, "y": 2000, "r": 7.6, "g": ["Aventura", "Fantasía", "Romance"], "s": "Kagome viaja al Japón feudal y busca fragmentos de la perla con Inuyasha.", "p": "https://media.kitsu.app/anime/poster_images/224/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/224/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Pluto TV", "note": "Canal en vivo", "u": "https://pluto.tv/"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}, {"n": "Tubi", "note": "Solo en México, bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "sailor-moon", "t": "Sailor Moon", "alt": "Bishoujo Senshi Sailor Moon", "ep": 200, "dur": 24, "y": 1992, "r": 7.7, "g": ["Acción", "Romance", "Fantasía"], "s": "Usagi y las Sailor Guardians protegen la Tierra del Reino Oscuro.", "p": "https://media.kitsu.app/anime/489/poster_image/large-dcdc9fad1358e62c0632dd8ab0acab96.jpeg", "c": "https://media.kitsu.app/anime/cover_images/489/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "captain-tsubasa-supercampeones", "t": "Captain Tsubasa (Supercampeones)", "alt": "Captain Tsubasa", "ep": 128, "dur": 24, "y": 1983, "r": 7.2, "g": ["Deportes", "Shonen", "Drama"], "s": "Oliver Atom persigue su sueño de ser el mejor futbolista del mundo.", "p": "https://media.kitsu.app/anime/poster_images/1451/large.jpg", "c": null, "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "slam-dunk", "t": "Slam Dunk", "alt": "Slam Dunk", "ep": 101, "dur": 23, "y": 1993, "r": 8.1, "g": ["Deportes", "Comedia", "Escolar"], "s": "Un pandillero entra al básquetbol por una chica y se enamora del deporte.", "p": "https://media.kitsu.app/anime/poster_images/148/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/148/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "haikyu", "t": "Haikyu!!", "alt": "Haikyuu!!", "ep": 85, "dur": 24, "y": 2014, "r": 8.3, "g": ["Deportes", "Escolar", "Comedia"], "s": "Un chico bajito quiere volar en la cancha de voleibol junto a su rival genio.", "p": "https://media.kitsu.app/anime/poster_images/8133/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8133/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "kuroko-s-basketball", "t": "Kuroko's Basketball", "alt": "Kuroko no Basket", "ep": 75, "dur": 24, "y": 2012, "r": 8.2, "g": ["Deportes", "Escolar", "Acción"], "s": "El jugador fantasma Kuroko ayuda a Seirin a vencer a la Generación de los Milagros.", "p": "https://media.kitsu.app/anime/6595/poster_image/large-9161d8a3eb309dd4fe533c7c328d2adb.jpeg", "c": "https://media.kitsu.app/anime/cover_images/6595/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "blue-lock", "t": "Blue Lock", "alt": "Blue Lock", "ep": 38, "dur": 24, "y": 2022, "r": 8.1, "g": ["Deportes", "Drama", "Acción"], "s": "300 delanteros compiten en un encierro brutal por ser el egoísta número uno de Japón.", "p": "https://media.kitsu.app/anime/44973/poster_image/large-ca235304c71f4233e60f6efb3967654d.jpeg", "c": "https://media.kitsu.app/anime/44973/cover_image/large-66d831edcbc51002435b0d37ad34add8.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "hajime-no-ippo", "t": "Hajime no Ippo", "alt": "Hajime no Ippo", "ep": 76, "dur": 23, "y": 2000, "r": 8.2, "g": ["Deportes", "Drama", "Acción"], "s": "Un chico tímido descubre el boxeo y aprende qué significa ser fuerte.", "p": "https://media.kitsu.app/anime/poster_images/238/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/238/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Temporadas 1 y 2", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "berserk-1997", "t": "Berserk (1997)", "alt": "Berserk", "ep": 25, "dur": 25, "y": 1997, "r": 8.2, "g": ["Acción", "Drama", "Terror"], "s": "Guts, espadachín mercenario, se une a la Banda del Halcón de Griffith.", "p": "https://media.kitsu.app/anime/24/poster_image/large-8b69ef8e3f4f4359af304e9b664eef0f.jpeg", "c": "https://media.kitsu.app/anime/24/cover_image/large-dd199f0138be52f6818e20c3094f9be0.jpeg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "monster", "t": "Monster", "alt": "Monster", "ep": 74, "dur": 24, "y": 2004, "r": 8.3, "g": ["Suspenso", "Psicológico", "Drama"], "s": "Un doctor salva a un niño que crece para ser un monstruo y debe detenerlo.", "p": "https://media.kitsu.app/anime/poster_images/10/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/10/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "made-in-abyss", "t": "Made in Abyss", "alt": "Made in Abyss", "ep": 25, "dur": 26, "y": 2017, "r": 8.2, "g": ["Aventura", "Fantasía", "Terror"], "s": "Una niña baja a un abismo hermoso y mortal buscando a su madre.", "p": "https://media.kitsu.app/anime/poster_images/13273/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13273/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "violet-evergarden", "t": "Violet Evergarden", "alt": "Violet Evergarden", "ep": 13, "dur": 24, "y": 2018, "r": 8.2, "g": ["Drama", "Recuentos de vida", "Fantasía"], "s": "Una exsoldado escribe cartas para otros mientras aprende qué es el amor.", "p": "https://media.kitsu.app/anime/poster_images/12230/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/12230/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "your-lie-in-april", "t": "Your Lie in April", "alt": "Shigatsu wa Kimi no Uso", "ep": 22, "dur": 22, "y": 2014, "r": 8.2, "g": ["Drama", "Romance", "Música"], "s": "Un pianista que ya no escucha su música conoce a una violinista libre y luminosa.", "p": "https://media.kitsu.app/anime/poster_images/8403/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8403/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "clannad", "t": "Clannad", "alt": "Clannad", "ep": 47, "dur": 25, "y": 2007, "r": 8.0, "g": ["Drama", "Romance", "Escolar"], "s": "Un chico desmotivado ayuda a revivir el club de teatro y encuentra una familia.", "p": "https://media.kitsu.app/anime/poster_images/1962/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1962/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "angel-beats", "t": "Angel Beats!", "alt": "Angel Beats!", "ep": 13, "dur": 24, "y": 2010, "r": 8.1, "g": ["Drama", "Acción", "Escolar"], "s": "Jóvenes muertos despiertan en una escuela del más allá y se rebelan contra Dios.", "p": "https://media.kitsu.app/anime/poster_images/4604/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/4604/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "anohana", "t": "Anohana", "alt": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai", "ep": 11, "dur": 22, "y": 2011, "r": 8.2, "g": ["Drama", "Recuentos de vida", "Sobrenatural"], "s": "Un grupo de amigos se reúne cuando el fantasma de su amiga muerta regresa.", "p": "https://media.kitsu.app/anime/poster_images/5981/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/5981/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "vivy-fluorite-eye-s-song", "t": "Vivy: Fluorite Eye's Song", "alt": "Vivy: Fluorite Eye's Song", "ep": 13, "dur": 24, "y": 2021, "r": 8.2, "g": ["Ciencia ficción", "Acción", "Música"], "s": "Una cantante androide viaja 100 años para evitar una guerra entre humanos e IA.", "p": "https://media.kitsu.app/anime/poster_images/43933/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/43933/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "86-eighty-six", "t": "86: Eighty Six", "alt": "86", "ep": 23, "dur": 23, "y": 2021, "r": 8.2, "g": ["Ciencia ficción", "Drama", "Acción"], "s": "Jóvenes discriminados pilotan máquinas de guerra que su país finge no tripuladas.", "p": "https://media.kitsu.app/anime/poster_images/43066/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/43066/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "cyberpunk-edgerunners", "t": "Cyberpunk: Edgerunners", "alt": "Cyberpunk: Edgerunners", "ep": 10, "dur": 24, "y": 2022, "r": 8.3, "g": ["Ciencia ficción", "Acción", "Drama"], "s": "Un chico de la calle se vuelve mercenario cibernético en Night City.", "p": "https://media.kitsu.app/anime/43248/poster_image/large-a9fe312b804fd8067d13c5ca4bef3ae6.jpeg", "c": "https://media.kitsu.app/anime/43248/cover_image/large-0438973fb0b000f9782294827beea9dd.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "hellsing-ultimate", "t": "Hellsing Ultimate", "alt": "Hellsing Ultimate", "ep": 10, "dur": 49, "y": 2006, "r": 8.2, "g": ["Acción", "Terror", "Sobrenatural"], "s": "Alucard, vampiro al servicio de Inglaterra, caza nazis y monstruos.", "p": "https://media.kitsu.app/anime/poster_images/695/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/695/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "elfen-lied", "t": "Elfen Lied", "alt": "Elfen Lied", "ep": 13, "dur": 25, "y": 2004, "r": 7.4, "g": ["Terror", "Drama", "Psicológico"], "s": "Una diclonius con brazos invisibles escapa de un laboratorio y pierde la memoria.", "p": "https://media.kitsu.app/anime/poster_images/201/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/201/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "another", "t": "Another", "alt": "Another", "ep": 12, "dur": 24, "y": 2012, "r": 7.5, "g": ["Terror", "Misterio", "Escolar"], "s": "En una clase maldita, los alumnos mueren uno a uno cada mes.", "p": "https://media.kitsu.app/anime/poster_images/6462/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6462/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "parasyte", "t": "Parasyte", "alt": "Kiseijuu: Sei no Kakuritsu", "ep": 24, "dur": 23, "y": 2014, "r": 8.2, "g": ["Acción", "Terror", "Ciencia ficción"], "s": "Un parásito alienígena vive en la mano de Shinichi y cazan a otros parásitos.", "p": "https://media.kitsu.app/anime/poster_images/8147/large.jpg", "c": "https://media.kitsu.app/anime/8147/cover_image/large-4c609943757c2adf4d04e5a209354131.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "the-promised-neverland", "t": "The Promised Neverland", "alt": "Yakusoku no Neverland", "ep": 23, "dur": 23, "y": 2019, "r": 8.3, "g": ["Suspenso", "Drama", "Terror"], "s": "Niños huérfanos descubren que su hogar feliz es una granja de demonios.", "p": "https://media.kitsu.app/anime/poster_images/41312/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41312/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "erased", "t": "Erased", "alt": "Boku dake ga Inai Machi", "ep": 12, "dur": 23, "y": 2016, "r": 8.2, "g": ["Suspenso", "Drama", "Misterio"], "s": "Un hombre vuelve a su infancia para evitar el asesinato de una compañera.", "p": "https://media.kitsu.app/anime/poster_images/11110/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/11110/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "death-parade", "t": "Death Parade", "alt": "Death Parade", "ep": 12, "dur": 23, "y": 2015, "r": 8.2, "g": ["Psicológico", "Drama", "Sobrenatural"], "s": "Los muertos juegan en un bar donde se decide si renacen o caen al vacío.", "p": "https://media.kitsu.app/anime/poster_images/9969/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/9969/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "psycho-pass", "t": "Psycho-Pass", "alt": "Psycho-Pass", "ep": 41, "dur": 23, "y": 2012, "r": 8.2, "g": ["Ciencia ficción", "Crimen", "Psicológico"], "s": "En un Japón que mide el crimen en la mente, una inspectora duda del sistema.", "p": "https://media.kitsu.app/anime/poster_images/7000/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7000/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "fate-zero", "t": "Fate/Zero", "alt": "Fate/Zero", "ep": 25, "dur": 28, "y": 2011, "r": 8.2, "g": ["Acción", "Fantasía", "Drama"], "s": "Siete magos invocan héroes legendarios para pelear por el Santo Grial.", "p": "https://media.kitsu.app/anime/6028/poster_image/large-e9b1ea8a2aee8fd902446d0c273f9eb4.jpeg", "c": "https://media.kitsu.app/anime/cover_images/6028/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "fate-stay-night-unlimited-blade-works", "t": "Fate/stay night: Unlimited Blade Works", "alt": "Fate/stay night: Unlimited Blade Works", "ep": 26, "dur": 28, "y": 2014, "r": 8.2, "g": ["Acción", "Fantasía", "Romance"], "s": "Shirou entra a la Guerra del Grial junto a Saber y Rin.", "p": "https://media.kitsu.app/anime/poster_images/7882/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7882/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "gintama", "t": "Gintama", "alt": "Gintama", "ep": 201, "dur": 24, "y": 2006, "r": 8.2, "g": ["Comedia", "Acción", "Ciencia ficción"], "s": "Un samurái vago y su agencia hacen encargos absurdos en un Edo invadido por aliens.", "p": "https://media.kitsu.app/anime/poster_images/818/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/818/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "samurai-champloo", "t": "Samurai Champloo", "alt": "Samurai Champloo", "ep": 26, "dur": 24, "y": 2004, "r": 8.2, "g": ["Acción", "Comedia", "Histórico"], "s": "Dos espadachines opuestos buscan al samurái que huele a girasoles, con hip hop de fondo.", "p": "https://media.kitsu.app/anime/poster_images/181/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/181/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "rurouni-kenshin", "t": "Rurouni Kenshin", "alt": "Rurouni Kenshin: Meiji Kenkaku Romantan", "ep": 95, "dur": 25, "y": 1996, "r": 8.2, "g": ["Acción", "Histórico", "Drama"], "s": "Un asesino legendario jura no matar más y protege a los débiles con espada sin filo.", "p": "https://media.kitsu.app/anime/poster_images/27/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/27/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "dororo", "t": "Dororo", "alt": "Dororo", "ep": 24, "dur": 24, "y": 2019, "r": 8.2, "g": ["Acción", "Drama", "Sobrenatural"], "s": "Un joven sin órganos caza demonios para recuperar su cuerpo pedazo a pedazo.", "p": "https://media.kitsu.app/anime/poster_images/41083/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41083/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "mushishi", "t": "Mushishi", "alt": "Mushishi", "ep": 46, "dur": 25, "y": 2005, "r": 8.2, "g": ["Recuentos de vida", "Sobrenatural", "Misterio"], "s": "Ginko viaja curando males causados por mushi, seres primitivos invisibles.", "p": "https://media.kitsu.app/anime/poster_images/419/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/419/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "natsume-s-book-of-friends", "t": "Natsume's Book of Friends", "alt": "Natsume Yuujinchou", "ep": 74, "dur": 24, "y": 2008, "r": 8.2, "g": ["Recuentos de vida", "Sobrenatural", "Drama"], "s": "Un chico que ve espíritus devuelve nombres a los youkai de su abuela.", "p": "https://media.kitsu.app/anime/poster_images/3453/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/3453/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "barakamon", "t": "Barakamon", "alt": "Barakamon", "ep": 12, "dur": 22, "y": 2014, "r": 8.2, "g": ["Comedia", "Recuentos de vida", "Drama"], "s": "Un calígrafo gruñón es exiliado a una isla llena de niños y vecinos metiches.", "p": "https://media.kitsu.app/anime/poster_images/8026/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8026/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "silver-spoon", "t": "Silver Spoon", "alt": "Gin no Saji", "ep": 22, "dur": 23, "y": 2014, "r": 8.0, "g": ["Comedia", "Recuentos de vida", "Escolar"], "s": "Un chico de ciudad entra a una escuela agrícola y aprende de dónde viene la comida.", "p": "https://media.kitsu.app/anime/poster_images/7553/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7553/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "march-comes-in-like-a-lion", "t": "March Comes in Like a Lion", "alt": "3-gatsu no Lion", "ep": 44, "dur": 25, "y": 2016, "r": 8.2, "g": ["Drama", "Deportes", "Recuentos de vida"], "s": "Un joven prodigio del shogi, solo y deprimido, encuentra una familia prestada.", "p": "https://media.kitsu.app/anime/poster_images/11380/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/11380/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "ping-pong-the-animation", "t": "Ping Pong the Animation", "alt": "Ping Pong the Animation", "ep": 11, "dur": 23, "y": 2014, "r": 8.2, "g": ["Deportes", "Drama", "Psicológico"], "s": "Dos amigos opuestos se enfrentan en el tenis de mesa y en la vida.", "p": "https://media.kitsu.app/anime/poster_images/8262/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8262/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "odd-taxi", "t": "Odd Taxi", "alt": "Odd Taxi", "ep": 13, "dur": 23, "y": 2021, "r": 8.2, "g": ["Misterio", "Drama", "Psicológico"], "s": "Un taxista morsa se enreda en la desaparición de una chica en una ciudad de animales.", "p": "https://media.kitsu.app/anime/43932/poster_image/large-1de7f55d06df0550ed8828f858882589.jpeg", "c": "https://media.kitsu.app/anime/cover_images/43932/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "ranking-of-kings", "t": "Ranking of Kings", "alt": "Ousama Ranking", "ep": 23, "dur": 23, "y": 2021, "r": 8.2, "g": ["Aventura", "Fantasía", "Drama"], "s": "El príncipe Bojji, sordo y pequeño, quiere ser el rey más fuerte de todos.", "p": "https://media.kitsu.app/anime/43849/poster_image/large-b836b0ea6db752c18cc8c9239f9a83c0.jpeg", "c": "https://media.kitsu.app/anime/43849/cover_image/large-139bf542c85cb6e2da40826a0676c82c.gif", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "to-your-eternity", "t": "To Your Eternity", "alt": "Fumetsu no Anata e", "ep": 40, "dur": 25, "y": 2021, "r": 8.2, "g": ["Drama", "Aventura", "Fantasía"], "s": "Un ser inmortal aprende a ser humano perdiendo a quienes ama, una y otra vez.", "p": "https://media.kitsu.app/anime/poster_images/43211/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/43211/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "pluto", "t": "Pluto", "alt": "Pluto", "ep": 8, "dur": 60, "y": 2023, "r": 8.3, "g": ["Ciencia ficción", "Misterio", "Drama"], "s": "Un robot detective investiga asesinatos de robots y humanos en un mundo en paz frágil.", "p": "https://media.kitsu.app/anime/13563/poster_image/large-c9c3c5f6a72efc028633992765832c69.jpeg", "c": "https://media.kitsu.app/anime/13563/cover_image/large-f188b05ee1dd1a8ff903709290b96607.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "delicious-in-dungeon", "t": "Delicious in Dungeon", "alt": "Dungeon Meshi", "ep": 24, "dur": 26, "y": 2024, "r": 8.5, "g": ["Aventura", "Comedia", "Fantasía"], "s": "Un grupo baja a una mazmorra cocinando monstruos para rescatar a su compañera.", "p": "https://media.kitsu.app/anime/46320/poster_image/large-9d404bdee1ca826c60e32864e0502999.jpeg", "c": "https://media.kitsu.app/anime/46320/cover_image/large-6159a844933a365b1c3a6ba605d56578.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "oshi-no-ko", "t": "Oshi no Ko", "alt": "Oshi no Ko", "ep": 35, "dur": 24, "y": 2023, "r": 8.3, "g": ["Drama", "Misterio", "Escolar"], "s": "Un doctor reencarna como hijo de su idol favorita y entra al mundo del espectáculo.", "p": "https://media.kitsu.app/anime/46170/poster_image/large-0bad1050afcf9e5320ca46bf17ac007a.jpeg", "c": "https://media.kitsu.app/anime/46170/cover_image/large-49585dba0b824dbd0267d5c7ce8ef56f.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "bocchi-the-rock", "t": "Bocchi the Rock!", "alt": "Bocchi the Rock!", "ep": 12, "dur": 24, "y": 2022, "r": 8.4, "g": ["Comedia", "Música", "Escolar"], "s": "Una guitarrista prodigio pero con ansiedad social entra a una banda de chicas.", "p": "https://media.kitsu.app/anime/44196/poster_image/large-04fc7c066e52d4d2b9d0217b383597bb.jpeg", "c": "https://media.kitsu.app/anime/44196/cover_image/large-1b6608d1317ba4ffd5274f65a5af5b60.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "lycoris-recoil", "t": "Lycoris Recoil", "alt": "Lycoris Recoil", "ep": 13, "dur": 24, "y": 2022, "r": 8.1, "g": ["Acción", "Comedia", "Recuentos de vida"], "s": "Dos agentes adolescentes protegen Japón entre tiroteos y café con leche.", "p": "https://media.kitsu.app/anime/45705/poster_image/large-cc78d70c11671d2e76ce9f4cf6fa7e66.jpeg", "c": "https://media.kitsu.app/anime/45705/cover_image/large-21386d651bedcde89e16799e478cf647.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "mashle-magic-and-muscles", "t": "Mashle: Magic and Muscles", "alt": "Mashle", "ep": 24, "dur": 23, "y": 2023, "r": 7.7, "g": ["Acción", "Comedia", "Fantasía"], "s": "En una escuela de magia, un chico sin magia resuelve todo a puro músculo.", "p": "https://media.kitsu.app/anime/46229/poster_image/large-0089799807bf6cc3579a183b8338d789.jpeg", "c": "https://media.kitsu.app/anime/46229/cover_image/large-ee75f923b5c13bbdd265a0d209602c78.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "wind-breaker", "t": "Wind Breaker", "alt": "Wind Breaker", "ep": 25, "dur": 23, "y": 2024, "r": 7.8, "g": ["Acción", "Escolar", "Drama"], "s": "Un peleador solitario entra a una escuela que protege su barrio a golpes.", "p": "https://media.kitsu.app/anime/47271/poster_image/large-4db5612774e7a34e2664252babd17044.jpeg", "c": "https://media.kitsu.app/anime/47271/cover_image/large-657a94cb76508b9cc7e6f5cbebffc3c6.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "sakamoto-days", "t": "Sakamoto Days", "alt": "Sakamoto Days", "ep": 22, "dur": 25, "y": 2025, "r": 7.7, "g": ["Acción", "Comedia", "Shonen"], "s": "El asesino legendario Sakamoto ahora es tendero gordito y padre de familia.", "p": "https://media.kitsu.app/anime/48915/poster_image/large-37aa395d6e0fbd2e6cbce7f3f6c77347.jpeg", "c": "https://media.kitsu.app/anime/48915/cover_image/large-0cf3b5a323e06d0ee54007421a10054b.jpeg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "shaman-king", "t": "Shaman King", "alt": "Shaman King", "ep": 64, "dur": 23, "y": 2001, "r": 7.5, "g": ["Acción", "Sobrenatural", "Shonen"], "s": "Yoh quiere ser Rey Chamán peleando con espíritus guardianes.", "p": "https://media.kitsu.app/anime/poster_images/132/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/132/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "chihayafuru", "t": "Chihayafuru", "alt": "Chihayafuru", "ep": 75, "dur": 22, "y": 2011, "r": 8.1, "g": ["Deportes", "Drama", "Romance"], "s": "Chihaya persigue ser la mejor en karuta, el juego de cartas y poesía japonesa.", "p": "https://media.kitsu.app/anime/poster_images/6355/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6355/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "historias-de-fantasmas-ghost-stories", "t": "Historias de Fantasmas (Ghost Stories)", "alt": "Gakkou no Kaidan", "ep": 20, "dur": 24, "y": 2000, "r": 7.6, "g": ["Terror", "Comedia", "Sobrenatural"], "s": "Niños enfrentan fantasmas de su escuela; el doblaje latino es legendario.", "p": "https://media.kitsu.app/anime/poster_images/1156/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/1156/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Con doblaje latino", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "ouran-high-school-host-club", "t": "Ouran High School Host Club", "alt": "Ouran Koukou Host Club", "ep": 26, "dur": 24, "y": 2006, "r": 8.2, "g": ["Comedia", "Romance", "Escolar"], "s": "Una becada rompe un jarrón carísimo y paga trabajando en un club de anfitriones.", "p": "https://media.kitsu.app/anime/poster_images/755/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/755/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Con doblaje latino", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "usagi-drop", "t": "Usagi Drop", "alt": "Usagi Drop", "ep": 11, "dur": 22, "y": 2011, "r": 8.2, "g": ["Recuentos de vida", "Drama", "Familia"], "s": "Un soltero de 30 adopta a la hija secreta de su abuelo y aprende a ser papá.", "p": "https://media.kitsu.app/anime/poster_images/6060/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6060/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Con doblaje latino", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "mononoke-2007", "t": "Mononoke (2007)", "alt": "Mononoke", "ep": 12, "dur": 22, "y": 2007, "r": 8.1, "g": ["Terror", "Misterio", "Sobrenatural"], "s": "Un vendedor de medicinas exorciza espíritus descubriendo su forma, verdad y razón.", "p": "https://media.kitsu.app/anime/poster_images/2035/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/2035/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "kenichi-el-discipulo-mas-fuerte", "t": "Kenichi: El discípulo más fuerte", "alt": "Shijou Saikyou no Deshi Kenichi", "ep": 50, "dur": 25, "y": 2006, "r": 8.0, "g": ["Acción", "Comedia", "Artes marciales"], "s": "Un chico débil entrena con maestros locos de todas las artes marciales.", "p": "https://media.kitsu.app/anime/poster_images/1399/large.jpg", "c": null, "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "En TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}, {"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "las-guerreras-magicas", "t": "Las Guerreras Mágicas", "alt": "Mahou Kishi Rayearth", "ep": 49, "dur": 24, "y": 1994, "r": 7.4, "g": ["Aventura", "Fantasía", "Mecha"], "s": "Tres colegialas son invocadas a Céfiro para salvar a la princesa Esmeralda.", "p": "https://media.kitsu.app/anime/399/poster_image/large-48c96bcea6b9575d2bb3b43053de656b.jpeg", "c": "https://media.kitsu.app/anime/cover_images/399/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "En TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "yowamushi-pedal", "t": "Yowamushi Pedal", "alt": "Yowamushi Pedal", "ep": 112, "dur": 24, "y": 2013, "r": 7.9, "g": ["Deportes", "Comedia", "Escolar"], "s": "Un otaku descubre que pedalear a Akihabara lo volvió un ciclista de élite.", "p": "https://media.kitsu.app/anime/poster_images/7700/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7700/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "YouTube oficial", "note": "En TMS Anime Latino", "u": "https://www.youtube.com/c/TMSAnimeLatino"}]}, {"id": "tougen-anki", "t": "Tougen Anki", "alt": "Tougen Anki", "ep": 24, "dur": 24, "y": 2025, "r": 6.9, "g": ["Acción", "Fantasía", "Shonen"], "s": "Un chico con sangre de oni entra a una academia que caza demonios.", "p": "https://media.kitsu.app/anime/48834/poster_image/large-5ca5516a3992539eb9d96e971bcb617f.jpeg", "c": null, "st": "Finalizado", "type": "Serie", "free": [{"n": "Mercado Play", "note": "Bajo demanda", "u": "https://play.mercadolibre.com.mx/"}]}, {"id": "toradora", "t": "Toradora!", "alt": "Toradora!", "ep": 25, "dur": 24, "y": 2008, "r": 8.2, "g": ["Romance", "Comedia", "Escolar"], "s": "El dragón de bolsillo y el chico de mirada asesina se ayudan a conquistar a otros.", "p": "https://media.kitsu.app/anime/poster_images/3532/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/3532/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "kaguya-sama-love-is-war", "t": "Kaguya-sama: Love Is War", "alt": "Kaguya-sama wa Kokurasetai", "ep": 37, "dur": 24, "y": 2019, "r": 8.2, "g": ["Comedia", "Romance", "Escolar"], "s": "Dos genios del consejo estudiantil pelean por hacer que el otro se confiese primero.", "p": "https://media.kitsu.app/anime/poster_images/41373/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41373/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "horimiya", "t": "Horimiya", "alt": "Horimiya", "ep": 26, "dur": 23, "y": 2021, "r": 8.2, "g": ["Romance", "Recuentos de vida", "Escolar"], "s": "La chica popular y el chico callado descubren sus lados ocultos fuera de la escuela.", "p": "https://media.kitsu.app/anime/poster_images/43545/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/43545/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "fruits-basket-2019", "t": "Fruits Basket (2019)", "alt": "Fruits Basket (2019)", "ep": 63, "dur": 23, "y": 2019, "r": 8.2, "g": ["Drama", "Romance", "Sobrenatural"], "s": "Tohru vive con los Soma, malditos a convertirse en animales del zodiaco al abrazarlos.", "p": "https://media.kitsu.app/anime/poster_images/41995/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41995/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "spice-and-wolf", "t": "Spice and Wolf", "alt": "Ookami to Koushinryou", "ep": 25, "dur": 24, "y": 2008, "r": 8.2, "g": ["Aventura", "Romance", "Fantasía"], "s": "Un comerciante viaja con Holo, diosa loba del trigo, entre negocios y coqueteo.", "p": "https://media.kitsu.app/anime/poster_images/2684/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/2684/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "nana", "t": "Nana", "alt": "Nana", "ep": 47, "dur": 23, "y": 2006, "r": 8.2, "g": ["Drama", "Romance", "Música"], "s": "Dos chicas llamadas Nana comparten depa en Tokio y vidas opuestas.", "p": "https://media.kitsu.app/anime/777/poster_image/large-02fd1b083aefd40778a677450e2c23da.jpeg", "c": "https://media.kitsu.app/anime/cover_images/777/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "paradise-kiss", "t": "Paradise Kiss", "alt": "Paradise Kiss", "ep": 12, "dur": 24, "y": 2005, "r": 7.8, "g": ["Drama", "Romance", "Recuentos de vida"], "s": "Una estudiante modelo entra al mundo de la moda con un grupo de diseñadores rebeldes.", "p": "https://media.kitsu.app/anime/poster_images/289/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/289/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "kids-on-the-slope", "t": "Kids on the Slope", "alt": "Sakamichi no Apollon", "ep": 12, "dur": 22, "y": 2012, "r": 8.1, "g": ["Drama", "Música", "Romance"], "s": "Dos chicos opuestos se hacen amigos tocando jazz en el Japón de los 60.", "p": "https://media.kitsu.app/anime/poster_images/6760/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6760/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "given", "t": "Given", "alt": "Given", "ep": 11, "dur": 23, "y": 2019, "r": 8.2, "g": ["Drama", "Música", "Romance"], "s": "Un guitarrista ayuda a un chico tímido a cantar su duelo en una banda.", "p": "https://media.kitsu.app/anime/poster_images/42379/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/42379/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "blue-period", "t": "Blue Period", "alt": "Blue Period", "ep": 12, "dur": 22, "y": 2021, "r": 7.9, "g": ["Drama", "Escolar", "Recuentos de vida"], "s": "Un alumno modelo descubre la pintura y apuesta todo por entrar a arte.", "p": "https://media.kitsu.app/anime/43888/poster_image/large-b41e0d1b3a736bad94ecad04662ac538.jpeg", "c": "https://media.kitsu.app/anime/cover_images/43888/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "run-with-the-wind", "t": "Run with the Wind", "alt": "Kaze ga Tsuyoku Fuiteiru", "ep": 23, "dur": 23, "y": 2018, "r": 8.1, "g": ["Deportes", "Drama", "Recuentos de vida"], "s": "Diez universitarios sin experiencia intentan correr el relevo más famoso de Japón.", "p": "https://media.kitsu.app/anime/poster_images/41372/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/41372/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "free-iwatobi-swim-club", "t": "Free! Iwatobi Swim Club", "alt": "Free!", "ep": 12, "dur": 24, "y": 2013, "r": 7.5, "g": ["Deportes", "Comedia", "Escolar"], "s": "Amigos de infancia reviven su club de natación y su rivalidad.", "p": "https://media.kitsu.app/anime/poster_images/7664/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7664/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "yuri-on-ice", "t": "Yuri!!! on Ice", "alt": "Yuri!!! on Ice", "ep": 12, "dur": 23, "y": 2016, "r": 8.2, "g": ["Deportes", "Drama", "Romance"], "s": "Un patinador en crisis es entrenado por su ídolo ruso.", "p": "https://media.kitsu.app/anime/11999/poster_image/large-60e50583621348bf1956fbaa81837c85.jpeg", "c": "https://media.kitsu.app/anime/cover_images/11999/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "ace-of-diamond", "t": "Ace of Diamond", "alt": "Diamond no Ace", "ep": 126, "dur": 24, "y": 2013, "r": 8.0, "g": ["Deportes", "Escolar", "Comedia"], "s": "Un lanzador ruidoso entra a una escuela élite de béisbol a ganarse el montículo.", "p": "https://media.kitsu.app/anime/poster_images/7699/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7699/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "food-wars", "t": "Food Wars!", "alt": "Shokugeki no Souma", "ep": 86, "dur": 25, "y": 2015, "r": 8.2, "g": ["Comedia", "Escolar", "Comida"], "s": "Souma entra a una academia culinaria donde se cocina a duelo y la comida desnuda.", "p": "https://media.kitsu.app/anime/9967/poster_image/large-a95e716ae5f3567f7cbc01fbac53d3a5.jpeg", "c": "https://media.kitsu.app/anime/cover_images/9967/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "bakuman", "t": "Bakuman", "alt": "Bakuman", "ep": 75, "dur": 24, "y": 2010, "r": 8.1, "g": ["Comedia", "Drama", "Escolar"], "s": "Dos adolescentes quieren crear el manga más popular de la Jump.", "p": "https://media.kitsu.app/anime/5079/poster_image/large-07f59cfbd80e6c34311076e1cd82de51.jpeg", "c": "https://media.kitsu.app/anime/cover_images/5079/large.jpg", "st": "Finalizado", "type": "Serie", "free": [{"n": "Tubi", "note": "Bajo demanda", "u": "https://tubitv.com/es-mx/category/shonen_anime"}]}, {"id": "great-teacher-onizuka", "t": "Great Teacher Onizuka", "alt": "Great Teacher Onizuka", "ep": 43, "dur": 25, "y": 1999, "r": 8.2, "g": ["Comedia", "Drama", "Escolar"], "s": "Un ex pandillero se vuelve maestro para salvar a la clase más problemática.", "p": "https://media.kitsu.app/anime/poster_images/220/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/220/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "assassination-classroom", "t": "Assassination Classroom", "alt": "Ansatsu Kyoushitsu", "ep": 47, "dur": 23, "y": 2015, "r": 8.3, "g": ["Acción", "Comedia", "Escolar"], "s": "Una clase debe asesinar a su maestro pulpo antes de que destruya la Tierra.", "p": "https://media.kitsu.app/anime/poster_images/8640/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/8640/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "the-disastrous-life-of-saiki-k", "t": "The Disastrous Life of Saiki K.", "alt": "Saiki Kusuo no Psi-nan", "ep": 120, "dur": 5, "y": 2016, "r": 8.2, "g": ["Comedia", "Escolar", "Sobrenatural"], "s": "Un psíquico todopoderoso solo quiere que lo dejen en paz.", "p": "https://media.kitsu.app/anime/12127/poster_image/large-ad385de004aab787429f866b59c340e4.jpeg", "c": "https://media.kitsu.app/anime/cover_images/12127/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "gintama-continuacion", "t": "Gintama (continuación)", "alt": "Gintama'", "ep": 51, "dur": 24, "y": 2011, "r": 8.2, "g": ["Comedia", "Acción", "Ciencia ficción"], "s": "Más encargos absurdos de la Yorozuya entre parodias y peleas serias.", "p": "https://media.kitsu.app/anime/poster_images/5971/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/5971/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "nichijou", "t": "Nichijou", "alt": "Nichijou", "ep": 26, "dur": 23, "y": 2011, "r": 8.2, "g": ["Comedia", "Escolar", "Recuentos de vida"], "s": "La vida diaria de tres amigas llevada al absurdo total.", "p": "https://media.kitsu.app/anime/poster_images/6062/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/6062/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "azumanga-daioh", "t": "Azumanga Daioh", "alt": "Azumanga Daioh", "ep": 26, "dur": 24, "y": 2002, "r": 7.9, "g": ["Comedia", "Escolar", "Recuentos de vida"], "s": "El clásico de comedia escolar: Chiyo, Osaka y el gato que muerde.", "p": "https://media.kitsu.app/anime/poster_images/47/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/47/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "konosuba", "t": "Konosuba", "alt": "Kono Subarashii Sekai ni Shukufuku wo!", "ep": 30, "dur": 23, "y": 2016, "r": 8.2, "g": ["Comedia", "Isekai", "Fantasía"], "s": "Kazuma reencarna con una diosa inútil y el grupo más disfuncional del reino.", "p": "https://media.kitsu.app/anime/poster_images/10941/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/10941/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "the-rising-of-the-shield-hero", "t": "The Rising of the Shield Hero", "alt": "Tate no Yuusha no Nariagari", "ep": 50, "dur": 24, "y": 2019, "r": 8.1, "g": ["Isekai", "Acción", "Drama"], "s": "El héroe del escudo es traicionado el primer día y sube desde lo más bajo.", "p": "https://media.kitsu.app/anime/poster_images/13593/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13593/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "sword-art-online-alternative-gun-gale-online", "t": "Sword Art Online Alternative: Gun Gale Online", "alt": "Sword Art Online Alternative: Gun Gale Online", "ep": 12, "dur": 23, "y": 2018, "r": 7.2, "g": ["Acción", "Ciencia ficción", "Comedia"], "s": "Una chica alta en la vida real es una pistolera bajita y letal en el juego.", "p": "https://media.kitsu.app/anime/poster_images/13894/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13894/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "log-horizon", "t": "Log Horizon", "alt": "Log Horizon", "ep": 62, "dur": 25, "y": 2013, "r": 8.0, "g": ["Isekai", "Aventura", "Estrategia"], "s": "30 mil jugadores atrapados en un MMO construyen sociedad en vez de solo pelear.", "p": "https://media.kitsu.app/anime/poster_images/7622/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7622/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "no-game-no-life", "t": "No Game No Life", "alt": "No Game No Life", "ep": 12, "dur": 23, "y": 2014, "r": 8.2, "g": ["Isekai", "Comedia", "Estrategia"], "s": "Dos hermanos genios de los juegos llegan a un mundo donde todo se decide jugando.", "p": "https://media.kitsu.app/anime/poster_images/7880/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/7880/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "puella-magi-madoka-magica", "t": "Puella Magi Madoka Magica", "alt": "Mahou Shoujo Madoka Magica", "ep": 12, "dur": 24, "y": 2011, "r": 8.2, "g": ["Drama", "Terror", "Fantasía"], "s": "Ser chica mágica suena bonito hasta que descubres el precio del deseo.", "p": "https://media.kitsu.app/anime/poster_images/5853/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/5853/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "revolutionary-girl-utena", "t": "Revolutionary Girl Utena", "alt": "Shoujo Kakumei Utena", "ep": 39, "dur": 23, "y": 1997, "r": 8.1, "g": ["Drama", "Fantasía", "Psicológico"], "s": "Utena duela en una academia extraña para proteger a la Novia de la Rosa.", "p": "https://media.kitsu.app/anime/poster_images/403/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/403/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "serial-experiments-lain", "t": "Serial Experiments Lain", "alt": "Serial Experiments Lain", "ep": 13, "dur": 23, "y": 1998, "r": 8.0, "g": ["Psicológico", "Ciencia ficción", "Misterio"], "s": "Una chica tímida se sumerge en la red y la frontera con lo real se borra.", "p": "https://media.kitsu.app/anime/poster_images/306/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/306/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "texhnolyze", "t": "Texhnolyze", "alt": "Texhnolyze", "ep": 22, "dur": 23, "y": 2003, "r": 7.7, "g": ["Ciencia ficción", "Drama", "Psicológico"], "s": "En una ciudad subterránea, un luchador pierde extremidades y gana prótesis de guerra.", "p": "https://media.kitsu.app/anime/poster_images/17/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/17/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "ergo-proxy", "t": "Ergo Proxy", "alt": "Ergo Proxy", "ep": 23, "dur": 25, "y": 2006, "r": 7.8, "g": ["Ciencia ficción", "Misterio", "Psicológico"], "s": "Una inspectora persigue a un monstruo en una ciudad cúpula perfecta y podrida.", "p": "https://media.kitsu.app/anime/705/poster_image/large-42da3a56d45a62e45bda5e1febfd31d3.jpeg", "c": "https://media.kitsu.app/anime/cover_images/705/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "haibane-renmei", "t": "Haibane Renmei", "alt": "Haibane Renmei", "ep": 13, "dur": 24, "y": 2002, "r": 8.0, "g": ["Drama", "Fantasía", "Recuentos de vida"], "s": "Chicas con alas y aureola viven en un pueblo amurallado sin recordar su pasado.", "p": "https://media.kitsu.app/anime/poster_images/354/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/354/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "kino-s-journey", "t": "Kino's Journey", "alt": "Kino no Tabi: The Beautiful World", "ep": 13, "dur": 24, "y": 2003, "r": 8.1, "g": ["Aventura", "Drama", "Fantasía"], "s": "Kino viaja en moto parlante quedándose tres días en cada país extraño.", "p": "https://media.kitsu.app/anime/poster_images/447/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/447/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "aria-the-animation", "t": "Aria the Animation", "alt": "Aria the Animation", "ep": 13, "dur": 24, "y": 2005, "r": 7.7, "g": ["Recuentos de vida", "Ciencia ficción", "Drama"], "s": "Gondoleras en un Marte terraformado aprenden a mirar la vida despacio.", "p": "https://media.kitsu.app/anime/poster_images/439/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/439/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "yuru-camp-laid-back-camp", "t": "Yuru Camp (Laid-Back Camp)", "alt": "Yuru Camp", "ep": 37, "dur": 23, "y": 2018, "r": 8.2, "g": ["Recuentos de vida", "Comedia", "Aventura"], "s": "Chicas acampando, sopa caliente y paisajes que dan paz.", "p": "https://media.kitsu.app/anime/poster_images/13480/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13480/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "a-place-further-than-the-universe", "t": "A Place Further Than the Universe", "alt": "Sora yori mo Tooi Basho", "ep": 13, "dur": 23, "y": 2018, "r": 8.2, "g": ["Aventura", "Drama", "Recuentos de vida"], "s": "Cuatro adolescentes viajan a la Antártida persiguiendo lo que perdieron.", "p": "https://media.kitsu.app/anime/poster_images/13615/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13615/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "wandering-witch-the-journey-of-elaina", "t": "Wandering Witch: The Journey of Elaina", "alt": "Majo no Tabitabi", "ep": 12, "dur": 24, "y": 2020, "r": 7.6, "g": ["Aventura", "Fantasía", "Drama"], "s": "La bruja Elaina viaja de país en país contando historias dulces y crueles.", "p": "https://media.kitsu.app/anime/poster_images/42627/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/42627/large.jpg", "st": "Finalizado", "type": "Serie", "free": []}, {"id": "el-viaje-de-chihiro", "t": "El viaje de Chihiro", "alt": "Spirited Away", "ep": 1, "dur": 125, "y": 2001, "r": 8.3, "g": ["Fantasía", "Aventura", "Familia"], "s": "Chihiro trabaja en una casa de baños de espíritus para liberar a sus padres.", "p": "https://media.kitsu.app/anime/poster_images/176/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/176/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "la-princesa-mononoke", "t": "La princesa Mononoke", "alt": "Princess Mononoke", "ep": 1, "dur": 130, "y": 1997, "r": 8.2, "g": ["Aventura", "Fantasía", "Drama"], "s": "Ashitaka queda entre la industria humana y los dioses del bosque.", "p": "https://media.kitsu.app/anime/142/poster_image/large-bf3297058b86c1ef19cefb5b9c38c99e.jpeg", "c": "https://media.kitsu.app/anime/cover_images/142/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "el-castillo-ambulante", "t": "El castillo ambulante", "alt": "Howl's Moving Castle", "ep": 1, "dur": 117, "y": 2004, "r": 8.2, "g": ["Fantasía", "Romance", "Aventura"], "s": "Sophie, convertida en anciana, entra al castillo caminante del mago Howl.", "p": "https://media.kitsu.app/anime/395/poster_image/large-eb75740695abaf88c5714c268a51b7ef.jpeg", "c": "https://media.kitsu.app/anime/cover_images/395/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "mi-vecino-totoro", "t": "Mi vecino Totoro", "alt": "My Neighbor Totoro", "ep": 1, "dur": 86, "y": 1988, "r": 8.2, "g": ["Familia", "Fantasía", "Recuentos de vida"], "s": "Dos hermanas descubren espíritus del bosque junto a su nueva casa.", "p": "https://media.kitsu.app/anime/poster_images/482/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/482/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "la-tumba-de-las-luciernagas", "t": "La tumba de las luciérnagas", "alt": "Grave of the Fireflies", "ep": 1, "dur": 88, "y": 1988, "r": 8.2, "g": ["Drama", "Histórico"], "s": "Dos hermanos sobreviven como pueden al final de la Segunda Guerra Mundial.", "p": "https://media.kitsu.app/anime/534/poster_image/large-62080d04c14b8a3b3157b591cf88d841.jpeg", "c": "https://media.kitsu.app/anime/cover_images/534/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "your-name", "t": "Your Name", "alt": "Kimi no Na wa", "ep": 1, "dur": 106, "y": 2016, "r": 8.3, "g": ["Romance", "Fantasía", "Drama"], "s": "Un chico de Tokio y una chica de pueblo intercambian cuerpos sin conocerse.", "p": "https://media.kitsu.app/anime/poster_images/11614/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/11614/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "a-silent-voice", "t": "A Silent Voice", "alt": "Koe no Katachi", "ep": 1, "dur": 130, "y": 2016, "r": 8.4, "g": ["Drama", "Romance", "Escolar"], "s": "Un ex acosador busca pedir perdón a la chica sorda que lastimó.", "p": "https://media.kitsu.app/anime/poster_images/10028/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/10028/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "el-tiempo-contigo", "t": "El tiempo contigo", "alt": "Tenki no Ko", "ep": 1, "dur": 102, "y": 2019, "r": 8.2, "g": ["Romance", "Fantasía", "Drama"], "s": "Un chico fugado conoce a una chica que puede despejar el cielo.", "p": "https://media.kitsu.app/anime/42028/poster_image/large-ffb63be061ffdebac599887e9c5d1864.jpeg", "c": "https://media.kitsu.app/anime/cover_images/42028/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "suzume", "t": "Suzume", "alt": "Suzume no Tojimari", "ep": 1, "dur": 121, "y": 2022, "r": 8.2, "g": ["Aventura", "Fantasía", "Drama"], "s": "Suzume cierra puertas que liberan desastres por todo Japón, con una silla parlante.", "p": "https://media.kitsu.app/anime/45597/poster_image/large-f6967ba3fb60478606925e7122373aba.jpeg", "c": "https://media.kitsu.app/anime/45597/cover_image/large-607a65fd22c221c50f74eaf34438edbf.jpeg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "quiero-comerme-tu-pancreas", "t": "Quiero comerme tu páncreas", "alt": "Kimi no Suizou wo Tabetai", "ep": 1, "dur": 108, "y": 2018, "r": 8.2, "g": ["Drama", "Romance", "Escolar"], "s": "Un chico solitario acompaña los últimos meses de su compañera enferma.", "p": "https://media.kitsu.app/anime/poster_images/13723/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/13723/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "josee-el-tigre-y-los-peces", "t": "Josee, el tigre y los peces", "alt": "Josee to Tora to Sakana-tachi", "ep": 1, "dur": 98, "y": 2020, "r": 8.2, "g": ["Drama", "Romance", "Recuentos de vida"], "s": "Un estudiante ayuda a Josee, artista en silla de ruedas, a salir al mundo.", "p": "https://media.kitsu.app/anime/42825/poster_image/large-a8bf40f4adc593d9f724ed684bb7c847.jpeg", "c": "https://media.kitsu.app/anime/42825/cover_image/large-b3249a6c90c8dd34a6d33367d3b55268.jpeg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "belle", "t": "Belle", "alt": "Ryuu to Sobakasu no Hime", "ep": 1, "dur": 122, "y": 2021, "r": 7.6, "g": ["Drama", "Música", "Ciencia ficción"], "s": "Una chica tímida se vuelve estrella en un mundo virtual y persigue a una bestia.", "p": "https://media.kitsu.app/anime/43808/poster_image/large-7c0ed84bc031ffcaa0b492c55c79415a.jpeg", "c": "https://media.kitsu.app/anime/cover_images/43808/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "perfect-blue", "t": "Perfect Blue", "alt": "Perfect Blue", "ep": 1, "dur": 80, "y": 1997, "r": 8.2, "g": ["Psicológico", "Terror", "Misterio"], "s": "Una idol que se vuelve actriz pierde la frontera entre su vida y su sombra.", "p": "https://media.kitsu.app/anime/poster_images/400/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/400/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "paprika", "t": "Paprika", "alt": "Paprika", "ep": 1, "dur": 90, "y": 2006, "r": 8.0, "g": ["Ciencia ficción", "Psicológico", "Misterio"], "s": "Una terapeuta entra a sueños ajenos con una máquina robada.", "p": "https://media.kitsu.app/anime/1752/poster_image/large-435c7e90b4ef50d90ebaa482e5fda25f.jpeg", "c": "https://media.kitsu.app/anime/cover_images/1752/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "akira", "t": "Akira", "alt": "Akira", "ep": 1, "dur": 124, "y": 1988, "r": 8.1, "g": ["Ciencia ficción", "Acción", "Drama"], "s": "En Neo-Tokio, un pandillero desarrolla poderes que pueden destruir la ciudad.", "p": "https://media.kitsu.app/anime/poster_images/29/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/29/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "ghost-in-the-shell", "t": "Ghost in the Shell", "alt": "Ghost in the Shell", "ep": 1, "dur": 83, "y": 1995, "r": 8.2, "g": ["Ciencia ficción", "Acción", "Psicológico"], "s": "La Mayor Kusanagi caza a un hacker que roba mentes en un Japón cibernético.", "p": "https://media.kitsu.app/anime/25/poster_image/large-a571f1f78eb5147a952e6c333b32a16d.jpeg", "c": "https://media.kitsu.app/anime/cover_images/25/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "jujutsu-kaisen-0", "t": "Jujutsu Kaisen 0", "alt": "Jujutsu Kaisen 0 Movie", "ep": 1, "dur": 105, "y": 2021, "r": 8.5, "g": ["Acción", "Sobrenatural", "Drama"], "s": "Yuta Okkotsu entra a la escuela de hechicería con una maldición que lo protege.", "p": "https://cdn.myanimelist.net/images/anime/1394/150328l.jpg", "c": null, "st": "Finalizado", "type": "Película", "free": []}, {"id": "demon-slayer-el-tren-infinito", "t": "Demon Slayer: El tren infinito", "alt": "Kimetsu no Yaiba Movie: Mugen Ressha-hen", "ep": 1, "dur": 117, "y": 2020, "r": 8.7, "g": ["Acción", "Fantasía", "Drama"], "s": "Tanjiro y Rengoku enfrentan a un demonio que duerme a todo un tren.", "p": "https://media.kitsu.app/anime/poster_images/42586/large.jpg", "c": "https://media.kitsu.app/anime/cover_images/42586/large.jpg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "one-piece-film-red", "t": "One Piece Film: Red", "alt": "One Piece Film: Red", "ep": 1, "dur": 115, "y": 2022, "r": 7.9, "g": ["Acción", "Aventura", "Música"], "s": "La cantante Uta, hija de Shanks, quiere crear un mundo nuevo con su voz.", "p": "https://media.kitsu.app/anime/45513/poster_image/large-2fc5266064bf6306a4e6282c3a78da03.jpeg", "c": "https://media.kitsu.app/anime/45513/cover_image/large-a5d34b23ae2994e8cc12c4fd41f74da3.jpeg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "dragon-ball-super-broly", "t": "Dragon Ball Super: Broly", "alt": "Dragon Ball Super: Broly", "ep": 1, "dur": 101, "y": 2018, "r": 8.2, "g": ["Acción", "Shonen"], "s": "Goku y Vegeta enfrentan a Broly, el saiyajin legendario de poder infinito.", "p": "https://media.kitsu.app/anime/poster_images/41046/large.jpg", "c": "https://media.kitsu.app/anime/41046/cover_image/large-4bb4313ce6c328976b96497b8b844471.jpeg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "look-back", "t": "Look Back", "alt": "Look Back", "ep": 1, "dur": 62, "y": 2024, "r": 8.5, "g": ["Drama", "Recuentos de vida"], "s": "Dos chicas que dibujan manga se impulsan y se hieren creciendo juntas.", "p": "https://media.kitsu.app/anime/48541/poster_image/large-6ddafbf50a9af9f6a729aa898f609cb2.jpeg", "c": "https://media.kitsu.app/anime/48541/cover_image/large-14bbc301f5519b2589ec5c76c67c6f3f.jpeg", "st": "Finalizado", "type": "Película", "free": []}, {"id": "chainsaw-man-arco-de-reze", "t": "Chainsaw Man: Arco de Reze", "alt": "Chainsaw Man Movie: Reze-hen", "ep": 1, "dur": 100, "y": 2025, "r": 8.9, "g": ["Acción", "Romance", "Terror"], "s": "Denji conoce a Reze, una chica dulce con un secreto explosivo.", "p": "https://media.kitsu.app/anime/48323/poster_image/large-5548db6509abef22a2ee53233c97edc9.jpeg", "c": "https://media.kitsu.app/anime/48323/cover_image/large-1fc3b0799527f2df70f0e4297eb7c7e2.jpeg", "st": "Finalizado", "type": "Película", "free": []}];
+const LS_KEY = "animex-v1";
+let state = loadState();
+let tab = "home";
+let filters = {genre:"Todos", short:false, free:false, sort:"reco", q:""};
+let picks = new Set();
+let currentId = null;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && s.list) return {list:s.list||{}, extra:s.extra||{}}; }
+  }catch(e){}
+  return {list:{}, extra:{}};
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function catalog(){ return SEED.concat(Object.values(state.extra)); }
+function byId(id){ return catalog().find(a=>a.id===id); }
+function entry(id){ return state.list[id] || null; }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),2600);
+}
+const STATUS_LABEL={seen:"Visto",watching:"Viendo",want:"Quiero ver"};
+function setStatus(id,status){
+  const e=entry(id)||{status:null,rating:0,progress:0};
+  if(e.status===status && status!=="seen"){ delete state.list[id]; toast("Quitado de tu lista"); }
+  else{
+    e.status=status;
+    if(status==="seen" && byId(id)) e.progress=byId(id).ep;
+    if(status==="watching" && !e.progress) e.progress=1;
+    state.list[id]=e;
+    toast(status==="seen"?"Marcado como visto ✓":status==="watching"?"A seguir viendo ▶":"Guardado en Quiero ver ♥");
+  }
+  save(); renderAll(); if(currentId===id) openSheet(id,true);
+}
+function setRating(id,n){
+  const e=entry(id)||{status:"seen",rating:0,progress:0};
+  e.rating = e.rating===n?0:n;
+  if(!e.status) e.status="seen";
+  state.list[id]=e; save(); renderAll(); if(currentId===id) openSheet(id,true);
+  if(e.rating) toast("Tu nota: "+"★".repeat(e.rating));
+}
+function setProgress(id,delta){
+  const a=byId(id); const e=entry(id); if(!a||!e) return;
+  e.progress=Math.max(0,Math.min(a.ep,(e.progress||0)+delta));
+  if(e.progress>=a.ep){ e.status="seen"; toast("¡Terminado! Marcado como visto ✓"); }
+  else if(e.status==="seen" && delta<0){ e.status="watching"; }
+  state.list[id]=e; save(); renderAll(); if(currentId===id) openSheet(id,true);
+}
+function removeEntry(id){ delete state.list[id]; save(); renderAll(); if(currentId===id) openSheet(id,true); toast("Quitado de tu lista"); }
+
+/* ---------- recomendaciones ---------- */
+function genreProfile(){
+  const w={}; let total=0;
+  for(const [id,e] of Object.entries(state.list)){
+    const a=byId(id); if(!a) continue;
+    const base = e.status==="seen"?1 : e.status==="watching"?0.8 : 0.45;
+    const r = e.rating? (e.rating-3)*0.55 : 0.25;
+    const weight = base*(1+r);
+    for(const g of a.g){ w[g]=(w[g]||0)+weight; total+=weight; }
+  }
+  return {w,total};
+}
+function recommendations(){
+  const {w,total}=genreProfile();
+  const seenIds=new Set(Object.entries(state.list).filter(([,e])=>e.status==="seen"||e.status==="want").map(([id])=>id));
+  const favByGenre={};
+  for(const [id,e] of Object.entries(state.list)){
+    const a=byId(id); if(!a||e.status!=="seen") continue;
+    for(const g of a.g){
+      if(!favByGenre[g] || (e.rating||0)>(favByGenre[g].rating||0)) favByGenre[g]={title:a.t,rating:e.rating||0};
+    }
+  }
+  const scored=catalog().filter(a=>!seenIds.has(a.id)).map(a=>{
+    let s=0; const hits=[];
+    for(const g of a.g){ if(w[g]){ s+=w[g]; hits.push([g,w[g]]); } }
+    hits.sort((x,y)=>y[1]-x[1]);
+    const ratingBoost=((a.r||7.5)-7.5)*0.35;
+    const shortBoost=a.ep<=13?0.15:0;
+    const raw= total>0 ? s/Math.max(1,total)*3.2 + ratingBoost + shortBoost : (a.r||7.5);
+    let why="";
+    if(total>0 && hits.length){
+      const g=hits[0][0]; const fav=favByGenre[g];
+      why = fav ? `Porque te gustó ${fav.title} y comparten ${g.toLowerCase()}` : `Porque marcas mucho ${g.toLowerCase()}`;
+      if(hits[1]) why+=` y ${hits[1][0].toLowerCase()}`;
+    } else if(total>0){ why="Para salir de tu zona, pero con muy buena nota"; }
+    else { why="De los mejor calificados del catálogo"; }
+    return {a,raw,why};
+  }).sort((x,y)=>y.raw-x.raw);
+  if(!scored.length) return [];
+  const max=scored[0].raw, min=scored[Math.min(scored.length-1,40)].raw;
+  return scored.map((x,i)=>{
+    let pct;
+    if(total>0){ pct = max===min?90: Math.round(62 + 36*(x.raw-min)/Math.max(0.001,(max-min))); }
+    else pct = Math.round(70 + ((x.a.r||7.5)-7)*9);
+    pct=Math.max(55,Math.min(98,pct));
+    return {...x,pct};
+  });
+}
+function popular(){
+  const ids=["frieren-beyond-journey-s-end","fullmetal-alchemist-brotherhood","attack-on-titan","death-note","one-piece","demon-slayer","jujutsu-kaisen","spy-family","vinland-saga","hunter-hunter-2011","cowboy-bebop","steins-gate"];
+  return ids.map(byId).filter(Boolean);
+}
+
+/* ---------- tarjetas ---------- */
+function posterHTML(a,cls){
+  const e=entry(a.id);
+  return `<div class="poster" data-t="${esc(a.t)}">
+    ${a.p?`<img src="${esc(a.p)}" alt="Portada de ${esc(a.t)}" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()">`:""}
+    ${cls?`<span class="pct">${cls}</span>`:""}
+    ${e&&e.status?`<span class="statusbadge">${STATUS_LABEL[e.status]}</span>`:""}
+    ${a.free&&a.free.length?`<span class="freebadge">GRATIS LEGAL</span>`:""}
+  </div>`;
+}
+function cardHTML(a,pct,why){
+  const e=entry(a.id);
+  return `<article class="card" data-open="${a.id}">
+    ${posterHTML(a,pct?pct+"%":"")}
+    <h3>${esc(a.t)}</h3>
+    <p class="meta">${a.ep===1?"Película · "+a.dur+" min":a.ep+" capítulos · "+a.dur+" min c/u"} · ${a.y}${a.r?" · ★ "+a.r:""}</p>
+    <p class="meta">${esc(a.g.slice(0,3).join(" · "))}</p>
+    ${why?`<p class="why">${esc(why)}</p>`:""}
+    <button class="mini ${e&&e.status==="want"?"done":""}" data-want="${a.id}">${e&&e.status==="want"?"✓ Guardado":"＋ Quiero verlo"}</button>
+  </article>`;
+}
+function rowHTML(a,extra){
+  return `<div class="row">
+    ${a.p?`<img class="thumb" src="${esc(a.p)}" alt="" loading="lazy" data-open="${a.id}" onerror="this.style.visibility='hidden'">`:`<div class="thumb" data-open="${a.id}"></div>`}
+    <div style="flex:1;min-width:0">
+      <h3 data-open="${a.id}">${esc(a.t)}</h3>
+      <p>${a.ep===1?"Película":a.ep+" capítulos"} · ${a.y}${a.r?" · ★ "+a.r:""}${a.free&&a.free.length?' · <b style="color:#86efac">Gratis legal</b>':""}</p>
+      ${extra||""}
+    </div>
+  </div>`;
+}
+function starsHTML(id){
+  const e=entry(id); const r=e?e.rating||0:0;
+  return `<div class="stars" role="group" aria-label="Tu calificación">${[1,2,3,4,5].map(n=>`<button class="star ${n<=r?"on":""}" data-rate="${id}:${n}" aria-label="${n} estrellas">★</button>`).join("")}</div>`;
+}
+
+/* ---------- pantallas ---------- */
+function renderHome(){
+  const el=document.getElementById("screen-home");
+  const hasList=Object.keys(state.list).length>0;
+  const recs=recommendations();
+  let html=`<div class="hello">Qué onda, <b>Equis</b><br>${hasList?"Esto te puede gustar hoy, según tu lista":"Marquemos tus favoritos y te recomiendo a tu medida"}</div>`;
+  if(!hasList){
+    html+=`<div class="onboard"><h2>Escoge los que ya viste y te gustaron</h2>
+      <p>Toca tus favoritos (los que sean) y dale a «Listo». Con eso aprendo tus gustos y no te repito los que ya viste.</p>
+      <div class="pickgrid">${popular().map(a=>`<button class="pick ${picks.has(a.id)?"sel":""}" data-pick="${a.id}">${a.p?`<img src="${esc(a.p)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${esc(a.t)}</span></button>`).join("")}</div>
+      <div class="btns"><button class="btn goldb" id="picksDone">Listo, recomiéndame</button>
+      <button class="btn ghost" id="picksSkip">Mejor exploro el catálogo</button></div></div>`;
+  }
+  if(recs.length){
+    const top=recs[0];
+    html+=`<div class="hero" data-open="${top.a.id}">
+      ${top.a.c||top.a.p?`<img src="${esc(top.a.c||top.a.p)}" alt="Portada de ${esc(top.a.t)}" onerror="this.remove()">`:""}
+      <div class="shade"></div><div class="hcontent">
+      <span class="match">${top.pct}% para ti</span>
+      <h2>${esc(top.a.t)}</h2>
+      <p>${top.a.ep===1?"Película · "+top.a.dur+" min":top.a.ep+" capítulos"} · ${esc(top.a.g.slice(0,3).join(" · "))}${top.a.free&&top.a.free.length?' · <b style="color:#86efac">Gratis legal</b>':""}</p>
+      <p class="why">${esc(top.why)}</p>
+      <div class="btns">
+        <button class="btn primary" data-want="${top.a.id}">＋ Quiero verlo</button>
+        <button class="btn ghost" id="surprise">🎲 Sorpréndeme</button>
+      </div></div></div>
+      <div class="sec"><b>Recomendados para ti</b><span>${recs.length} en el catálogo</span></div>
+      <div class="grid">${recs.slice(1,25).map(r=>cardHTML(r.a,r.pct,r.why)).join("")}</div>`;
+  } else {
+    html+=`<div class="empty" style="margin-top:16px">Ya marcaste todo el catálogo, Equis. Busca con la lupa y trae más animes de la base en línea.</div>`;
+  }
+  el.innerHTML=html;
+  const done=document.getElementById("picksDone");
+  if(done) done.onclick=()=>{
+    if(!picks.size){ toast("Toca al menos uno que te haya gustado"); return; }
+    for(const id of picks){ const a=byId(id); state.list[id]={status:"seen",rating:5,progress:a?a.ep:0}; }
+    picks.clear(); save(); renderAll(); toast("Listo: ya sé por dónde van tus gustos ✓");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  const skip=document.getElementById("picksSkip");
+  if(skip) skip.onclick=()=>switchTab("search");
+  const sur=document.getElementById("surprise");
+  if(sur) sur.onclick=(ev)=>{
+    ev.stopPropagation();
+    const pool=recommendations().slice(0,40);
+    if(pool.length) openSheet(pool[Math.floor(Math.random()*pool.length)].a.id);
+  };
+}
+function renderList(){
+  const el=document.getElementById("screen-list");
+  const groups={watching:[],want:[],seen:[]};
+  for(const [id,e] of Object.entries(state.list)){ const a=byId(id); if(a&&groups[e.status]) groups[e.status].push([a,e]); }
+  const totalCaps=groups.seen.reduce((s,[a])=>s+a.ep,0)+groups.watching.reduce((s,[a,e])=>s+(e.progress||0),0);
+  let html=`<div class="stats">
+    <div class="stat"><b>${groups.seen.length}</b><span>Vistos</span></div>
+    <div class="stat"><b>${groups.watching.length}</b><span>Viendo</span></div>
+    <div class="stat"><b>${groups.want.length}</b><span>Quiero ver</span></div></div>
+    <p class="hint">Llevas aprox. <b style="color:#fff">${totalCaps.toLocaleString("es-MX")} capítulos</b> vistos. Tu lista vive en este teléfono.</p>`;
+  const section=(title,items,renderItem)=>{
+    if(!items.length) return "";
+    return `<div class="sec"><b>${title}</b><span>${items.length}</span></div>`+items.map(renderItem).join("");
+  };
+  html+=section("Seguir viendo",groups.watching,([a,e])=>rowHTML(a,`
+    <div class="bar"><div class="fill" style="width:${a.ep?Math.round(100*(e.progress||0)/a.ep):0}%"></div></div>
+    <div class="prog"><button class="pbtn" data-prog="${a.id}:-1" aria-label="Un capítulo menos">−</button>
+    <span>Capítulo ${e.progress||0} de ${a.ep}</span>
+    <button class="pbtn" data-prog="${a.id}:1" aria-label="Un capítulo más">＋</button>
+    <button class="remove" data-remove="${a.id}">Quitar</button></div>
+    <div style="margin-top:6px">${starsHTML(a.id)}</div>`));
+  html+=section("Quiero ver",groups.want,([a])=>rowHTML(a,`
+    <div class="prog"><button class="btn violet" style="padding:8px 12px" data-start="${a.id}">▶ Empezar</button>
+    <button class="remove" data-remove="${a.id}">Quitar</button></div>`));
+  html+=section("Vistos",groups.seen,([a,e])=>rowHTML(a,`
+    <div style="display:flex;align-items:center;gap:8px;margin-top:5px">${starsHTML(a.id)}
+    <button class="remove" data-remove="${a.id}">Quitar</button></div>`));
+  if(!groups.seen.length&&!groups.watching.length&&!groups.want.length){
+    html+=`<div class="empty" style="margin-top:16px">Tu lista está vacía.<br>Usa la <b>lupa</b> para buscar por nombre o escoge favoritos en «Para ti».</div>`;
+  }
+  html+=backupHTML();
+  el.innerHTML=html;
+  bindBackup(el);
+}
+function backupHTML(){
+  return `<div class="sec"><b>Respaldo de tu lista</b></div>
+  <p class="hint" style="margin-top:0">Exporta un archivo JSON con tu lista y calificaciones, o importa uno que hayas guardado.</p>
+  <div class="backup">
+    <button class="btn violet" id="exportBtn">⬇ Exportar respaldo</button>
+    <button class="btn ghost" id="importBtn">⬆ Importar respaldo</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>`;
+}
+function bindBackup(root){
+  const ex=root.querySelector("#exportBtn"), im=root.querySelector("#importBtn"), file=root.querySelector("#importFile");
+  if(ex) ex.onclick=()=>{
+    const blob=new Blob([JSON.stringify({app:"anime-x",version:1,exported:new Date().toISOString(),list:state.list,extra:state.extra},null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="anime-x-respaldo.json"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("Respaldo descargado ✓");
+  };
+  if(im&&file){ im.onclick=()=>file.click();
+    file.onchange=()=>{
+      const f=file.files[0]; if(!f) return;
+      f.text().then(txt=>{
+        const data=JSON.parse(txt);
+        if(!data||typeof data.list!=="object") throw new Error("formato");
+        state.list=data.list||{}; state.extra=data.extra||{};
+        save(); renderAll(); toast("Respaldo importado ✓");
+      }).catch(()=>toast("Ese archivo no es un respaldo de Anime X"));
+    };
+  }
+}
+function allGenres(){
+  const s=new Set(); catalog().forEach(a=>a.g.forEach(g=>s.add(g)));
+  return ["Todos",...[...s].sort((a,b)=>a.localeCompare(b,"es"))];
+}
+function filteredCatalog(){
+  let items=catalog().slice();
+  const q=norm(filters.q.trim());
+  if(q) items=items.filter(a=>norm(a.t).includes(q)||norm(a.alt).includes(q));
+  if(filters.genre!=="Todos") items=items.filter(a=>a.g.includes(filters.genre));
+  if(filters.short) items=items.filter(a=>a.ep<=13);
+  if(filters.free) items=items.filter(a=>a.free&&a.free.length);
+  const recMap=new Map(recommendations().map(r=>[r.a.id,r]));
+  if(filters.sort==="nota") items.sort((a,b)=>(b.r||0)-(a.r||0));
+  else if(filters.sort==="anio") items.sort((a,b)=>b.y-a.y);
+  else if(filters.sort==="caps") items.sort((a,b)=>a.ep-b.ep);
+  else items.sort((a,b)=>((recMap.get(b.id)||{}).raw||0)-((recMap.get(a.id)||{}).raw||0));
+  return items.map(a=>({a,rec:recMap.get(a.id)}));
+}
+function renderSearch(){
+  const el=document.getElementById("screen-search");
+  const items=filteredCatalog();
+  el.innerHTML=`
+  <div class="searchbar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="catQ" type="search" placeholder="Busca por nombre…" value="${esc(filters.q)}" autocomplete="off">
+  </div>
+  <p class="hint">Catálogo de la app: ${catalog().length} animes con portada. ¿No está el tuyo? Toca la lupa de arriba y lo traigo de la base en línea.</p>
+  <div class="chips">${allGenres().map(g=>`<button class="chip ${filters.genre===g?"on":""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+  <div class="filterrow">
+    <button class="chip ${filters.short?"on":""}" id="fShort">Cortos (≤13 caps)</button>
+    <button class="chip ${filters.free?"on":""}" id="fFree">Gratis legal</button>
+    <select class="sort" id="fSort" aria-label="Ordenar">
+      <option value="reco" ${filters.sort==="reco"?"selected":""}>Para ti</option>
+      <option value="nota" ${filters.sort==="nota"?"selected":""}>Mejor nota</option>
+      <option value="anio" ${filters.sort==="anio"?"selected":""}>Más nuevos</option>
+      <option value="caps" ${filters.sort==="caps"?"selected":""}>Menos capítulos</option>
+    </select>
+    <span style="color:var(--mut);font-size:12px;font-weight:700">${items.length} resultado${items.length===1?"":"s"}</span>
+  </div>
+  <div class="grid" style="margin-top:14px">${items.slice(0,60).map(({a,rec})=>cardHTML(a,rec?rec.pct:null,rec?rec.why:"")).join("")}</div>
+  ${items.length>60?`<p class="hint" style="text-align:center">Mostrando 60 de ${items.length}. Afina con la lupa o un género.</p>`:""}
+  ${!items.length?`<div class="empty" style="margin-top:14px">Nada con ese filtro. Prueba otro nombre o quita filtros.</div>`:""}`;
+  const input=document.getElementById("catQ");
+  input.oninput=()=>{ filters.q=input.value; const pos=input.selectionStart; renderSearch();
+    const n=document.getElementById("catQ"); n.focus(); n.setSelectionRange(pos,pos); };
+  document.getElementById("fShort").onclick=()=>{filters.short=!filters.short;renderSearch();};
+  document.getElementById("fFree").onclick=()=>{filters.free=!filters.free;renderSearch();};
+  document.getElementById("fSort").onchange=(e)=>{filters.sort=e.target.value;renderSearch();};
+}
+function renderTaste(){
+  const el=document.getElementById("screen-taste");
+  const {w}=genreProfile();
+  const entries=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const max=entries.length?entries[0][1]:1;
+  const seen=Object.entries(state.list).filter(([,e])=>e.status==="seen");
+  const rated=seen.filter(([,e])=>e.rating);
+  const avg=rated.length?(rated.reduce((s,[,e])=>s+e.rating,0)/rated.length).toFixed(1):"—";
+  const caps=seen.reduce((s,[id])=>s+(byId(id)?byId(id).ep:0),0);
+  let html=`<div class="hello"><b>Así te conoce la app</b><br>Según lo que has visto y calificado</div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><b>${seen.length}</b><span>Animes vistos</span></div>
+    <div class="stat"><b>${caps.toLocaleString("es-MX")}</b><span>Capítulos aprox.</span></div>
+    <div class="stat"><b>${avg==="—"?"—":avg+" ★"}</b><span>Tu nota promedio</span></div>
+  </div>`;
+  if(entries.length){
+    html+=entries.map(([g,v])=>`<div class="taste"><div><b>${esc(g)}</b><span>${Math.round(100*v/max)}%</span></div>
+      <div class="bar"><div class="fill" style="width:${Math.round(100*v/max)}%"></div></div></div>`).join("");
+    html+=`<div class="note">Si un día quieres algo distinto, el botón «Sorpréndeme» en Para ti te saca de tu zona sin recomendarte cualquier cosa. Califica con estrellas lo que veas y las recomendaciones se afilan solas.</div>`;
+  } else {
+    html+=`<div class="empty" style="margin-top:16px">Todavía no te conozco, Equis.<br>Marca algunos vistos con su nota y aquí verás tu mapa de gustos.</div>`;
+  }
+  html+=backupHTML();
+  el.innerHTML=html;
+  bindBackup(el);
+}
+function renderAll(){ renderHome(); renderList(); renderSearch(); renderTaste(); }
+function switchTab(name){
+  tab=name;
+  document.querySelectorAll("#tabs .tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="screen-"+name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- ficha ---------- */
+function openSheet(id,keepScroll){
+  const a=byId(id); if(!a) return;
+  currentId=id;
+  const e=entry(id);
+  const rec=recommendations().find(r=>r.a.id===id);
+  const sheet=document.getElementById("sheet");
+  const card=document.getElementById("sheetCard");
+  const scroll=keepScroll?card.scrollTop:0;
+  const freeHTML = a.free&&a.free.length
+    ? a.free.map(f=>`<a class="free" href="${esc(f.u)}" target="_blank" rel="noopener"><span>${esc(f.n)} · gratis legal<small>${esc(f.note)} · con anuncios, en México</small></span><span>▶</span></a>`).join("")
+    : `<div class="nofree">Sin opción gratis legal confirmada por ahora en México para este título. Si aparece en Pluto TV, Tubi, Mercado Play o un canal oficial de YouTube, aquí saldrá con etiqueta verde.</div>`;
+  card.innerHTML=`
+  <div class="sheetcover">
+    ${a.c||a.p?`<img src="${esc(a.c||a.p)}" alt="Portada de ${esc(a.t)}" onerror="this.remove()">`:""}
+    <div class="shade"></div>
+    <button class="sheetclose" id="sheetClose" aria-label="Cerrar ficha">✕</button>
+  </div>
+  <div class="sheetbody">
+    ${rec?`<span class="match">${rec.pct}% para ti</span>`:""}
+    ${a.free&&a.free.length?`<span class="match" style="background:var(--green);color:#fff">GRATIS LEGAL</span>`:""}
+    <h2>${esc(a.t)}</h2>
+    <p class="meta" style="font-size:12.5px">${esc(a.alt||"")} · ${esc(a.type)} · ${esc(a.st)}</p>
+    ${rec?`<p class="why">${esc(rec.why)}</p>`:""}
+    <div class="genres">${a.g.map(g=>`<span class="genre">${esc(g)}</span>`).join("")}</div>
+    <div class="info">
+      <div><b>${a.ep}</b><span>capítulo${a.ep===1?"":"s"}</span></div>
+      <div><b>${a.dur} min</b><span>${a.ep===1?"duración":"por capítulo"}</span></div>
+      <div><b>${a.r?"★ "+a.r:"—"}</b><span>nota</span></div>
+      <div><b>${a.y}</b><span>año</span></div>
+    </div>
+    <p class="syn">${esc(a.s)}</p>
+    <div class="listbtns">
+      <button class="lbtn ${e&&e.status==="seen"?"on":""}" data-status="${a.id}:seen">✓ Ya lo vi</button>
+      <button class="lbtn ${e&&e.status==="watching"?"on":""}" data-status="${a.id}:watching">▶ Viendo</button>
+      <button class="lbtn ${e&&e.status==="want"?"on":""}" data-status="${a.id}:want">♥ Quiero verlo</button>
+    </div>
+    ${e&&e.status==="watching"?`<div class="prog" style="margin-top:12px">
+      <button class="pbtn" data-prog="${a.id}:-1">−</button><span>Vas en el capítulo ${e.progress||0} de ${a.ep}</span>
+      <button class="pbtn" data-prog="${a.id}:1">＋</button></div>
+      <div class="bar"><div class="fill" style="width:${a.ep?Math.round(100*(e.progress||0)/a.ep):0}%"></div></div>`:""}
+    <div class="ratebox"><b>Tu nota</b>${starsHTML(a.id)}<span style="color:var(--mut);font-size:12px">${e&&e.rating?e.rating+" de 5":"sin calificar"}</span></div>
+    <div class="watch">
+      <h3>Dónde verlo</h3>
+      ${freeHTML}
+      <a class="paid" href="https://www.crunchyroll.com/es-mx/search?q=${encodeURIComponent(a.t)}" target="_blank" rel="noopener"><span>Buscar en Crunchyroll<small>De pago · confirma si este título está en su catálogo</small></span><span>↗</span></a>
+      <a class="paid" href="https://www.netflix.com/search?q=${encodeURIComponent(a.t)}" target="_blank" rel="noopener"><span>Buscar en Netflix<small>De pago · confirma si este título está en su catálogo</small></span><span>↗</span></a>
+      <p class="hint">Solo marco gratis legal cuando lo verifiqué para México. Los catálogos cambian: si un enlace ya no lo tiene, avísame y lo corrijo.</p>
+    </div>
+  </div>`;
+  sheet.classList.add("on");
+  document.body.style.overflow="hidden";
+  card.scrollTop=scroll;
+  document.getElementById("sheetClose").onclick=closeSheet;
+}
+function closeSheet(){
+  document.getElementById("sheet").classList.remove("on");
+  document.body.style.overflow=""; currentId=null;
+}
+document.getElementById("sheet").addEventListener("click",ev=>{
+  if(ev.target.id==="sheet") closeSheet();
+});
+
+/* ---------- buscador con lupa + API en línea (Kitsu) ---------- */
+const GENRE_ES={Action:"Acción",Adventure:"Aventura",Comedy:"Comedia",Drama:"Drama",Fantasy:"Fantasía",Romance:"Romance","Science Fiction":"Ciencia ficción",Horror:"Terror",Thriller:"Suspenso",Sports:"Deportes","Slice of Life":"Recuentos de vida",Mystery:"Misterio",Supernatural:"Sobrenatural",Mecha:"Mecha",Music:"Música",School:"Escolar",Historical:"Histórico",Psychological:"Psicológico",Crime:"Crimen",Family:"Familia",Isekai:"Isekai",Shounen:"Shonen",Shoujo:"Shojo",Seinen:"Seinen",Josei:"Josei",Kids:"Infantil",Magic:"Magia",Martial_Arts:"Artes marciales","Martial Arts":"Artes marciales",Military:"Militar",Space:"Espacio",Vampire:"Vampiros",Demons:"Demonios",Game:"Juegos",Parody:"Parodia",Samurai:"Samuráis",Super_Power:"Superpoderes"};
+function kitsuToAnime(item,included){
+  const at=item.attributes||{};
+  const catIds=((item.relationships||{}).categories||{}).data||[];
+  const genres=catIds.map(c=>{
+    const found=(included||[]).find(x=>x.type==="categories"&&x.id===c.id);
+    const name=found?found.attributes.title:"";
+    return GENRE_ES[name]||name;
+  }).filter(Boolean).slice(0,4);
+  const title=at.canonicalTitle||(at.titles&&at.titles.en)||"Sin título";
+  return {
+    id:"kitsu-"+item.id, t:title, alt:(at.titles&&(at.titles.en_jp||at.titles.ja_jp))||"",
+    ep:at.episodeCount||1, dur:at.episodeLength||24,
+    y:parseInt((at.startDate||"0").slice(0,4))||0,
+    r:at.averageRating?Math.round(parseFloat(at.averageRating))/10:null,
+    g:genres.length?genres:["Anime"],
+    s:(at.synopsis||"Sin sinopsis disponible.").slice(0,340),
+    p:(at.posterImage&&(at.posterImage.large||at.posterImage.medium))||null,
+    c:(at.coverImage&&at.coverImage.large)||null,
+    st:at.status==="current"?"En emisión":"Finalizado",
+    type:at.subtype==="movie"?"Película":"Serie",
+    free:[]
+  };
+}
+let searchSeq=0, searchTimer=null;
+function openSearch(){
+  document.getElementById("searchOverlay").classList.add("on");
+  document.body.style.overflow="hidden";
+  const input=document.getElementById("ovInput");
+  setTimeout(()=>{ input.focus(); input.select(); },60);
+  if(!input.value.trim()) renderOvResults("",[],null);
+}
+function closeSearch(){
+  document.getElementById("searchOverlay").classList.remove("on");
+  document.body.style.overflow="";
+}
+function localSearch(q){
+  const nq=norm(q.trim()); if(!nq) return [];
+  return catalog().filter(a=>norm(a.t).includes(nq)||norm(a.alt).includes(nq)).slice(0,20);
+}
+function renderOvResults(q,online,note){
+  const box=document.getElementById("ovResults");
+  const local=localSearch(q);
+  const localTitles=new Set(local.map(a=>norm(a.t)));
+  const extra=(online||[]).filter(a=>!localTitles.has(norm(a.t)));
+  if(!q.trim()){
+    box.innerHTML=`<div class="sec" style="margin-top:6px"><b>Populares para empezar</b></div>
+      <div class="grid">${popular().slice(0,6).map(a=>cardHTML(a)).join("")}</div>`;
+    return;
+  }
+  let html="";
+  if(note) html+=`<p class="hint">${esc(note)}</p>`;
+  if(local.length) html+=`<div class="sec" style="margin-top:6px"><b>En el catálogo de la app</b><span>${local.length}</span></div>`+local.map(a=>rowHTML(a)).join("");
+  if(extra.length) html+=`<div class="sec"><b>De la base en línea (Kitsu)</b><span>${extra.length}</span></div>`+extra.map(a=>rowHTML(a)).join("");
+  if(!local.length&&!extra.length&&!note) html+=`<div class="empty">Sin resultados para «${esc(q)}». Revisa el nombre o prueba en inglés/japonés.</div>`;
+  box.innerHTML=html;
+}
+async function onlineSearch(q){
+  const seq=++searchSeq;
+  renderOvResults(q,[],"Buscando también en línea…");
+  try{
+    const url="https://kitsu.io/api/edge/anime?filter[text]="+encodeURIComponent(q)+"&page[limit]=12&include=categories";
+    const res=await fetch(url,{headers:{"Accept":"application/vnd.api+json"}});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    if(seq!==searchSeq) return;
+    const items=(data.data||[]).map(it=>kitsuToAnime(it,data.included));
+    for(const a of items){ if(!SEED.some(s=>norm(s.t)===norm(a.t))) state.extra[a.id]=a; }
+    save();
+    renderOvResults(q,items,items.length?"":"La base en línea no devolvió resultados con ese nombre.");
+  }catch(err){
+    if(seq!==searchSeq) return;
+    renderOvResults(q,[],"Sin conexión con la base en línea; te muestro solo el catálogo de la app.");
+  }
+}
+document.getElementById("lupaTop").onclick=openSearch;
+document.getElementById("ovClose").onclick=closeSearch;
+document.getElementById("ovInput").addEventListener("input",ev=>{
+  const q=ev.target.value;
+  clearTimeout(searchTimer); searchSeq++;
+  renderOvResults(q,[],null);
+  if(q.trim().length>=2) searchTimer=setTimeout(()=>onlineSearch(q),550);
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"){ closeSearch(); closeSheet(); }
+});
+
+/* ---------- eventos globales ---------- */
+document.addEventListener("click",ev=>{
+  const tabBtn=ev.target.closest("#tabs .tab");
+  if(tabBtn){ switchTab(tabBtn.dataset.tab); return; }
+  const pick=ev.target.closest("[data-pick]");
+  if(pick){ const id=pick.dataset.pick; picks.has(id)?picks.delete(id):picks.add(id); pick.classList.toggle("sel"); return; }
+  const want=ev.target.closest("[data-want]");
+  if(want){ ev.stopPropagation(); setStatus(want.dataset.want,"want"); return; }
+  const status=ev.target.closest("[data-status]");
+  if(status){ const [id,st]=status.dataset.status.split(":"); setStatus(id,st); return; }
+  const rate=ev.target.closest("[data-rate]");
+  if(rate){ const [id,n]=rate.dataset.rate.split(":"); setRating(id,parseInt(n)); return; }
+  const prog=ev.target.closest("[data-prog]");
+  if(prog){ const [id,d]=prog.dataset.prog.split(":"); setProgress(id,parseInt(d)); return; }
+  const rem=ev.target.closest("[data-remove]");
+  if(rem){ removeEntry(rem.dataset.remove); return; }
+  const start=ev.target.closest("[data-start]");
+  if(start){ setStatus(start.dataset.start,"watching"); return; }
+  const genre=ev.target.closest("[data-genre]");
+  if(genre){ filters.genre=genre.dataset.genre; renderSearch(); return; }
+  const open=ev.target.closest("[data-open]");
+  if(open){ openSheet(open.dataset.open); }
+});
+
+renderAll();
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+</script>
+</body>
+</html>
