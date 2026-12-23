@@ -5,7 +5,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v2.0)
+## Qué trae (v2.1)
 
 - **6,297 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
@@ -50,12 +50,27 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   menor popularidad** (ranking de Kitsu), por tandas de 60 con «Ver más» y posición # en cada
   tarjeta. Botón **«Quitar lo que ya vi»** que oculta vistos, **viendo**, no quiero y no me gustó,
   rellena con los siguientes y recuerda su estado.
-- **Gratis:** **216 entradas gratis legales en México: 127 completas + 89 parciales** (Pluto TV,
+- **Gratis:** **218 entradas gratis legales en México: 127 completas + 91 parciales** (Pluto TV,
   Tubi, Mercado Play, Plex, YouTube oficial, **Roku Channel** —se ve en el navegador del
   teléfono sin dispositivo Roku—, **Canela TV**, **ViX** y desde v1.9 también **Runtime**), con
-  filtro por servicio, orden por nota/capítulos/A–Z y enlaces directos a los capítulos (289
+  filtro por servicio, orden por nota/capítulos/A–Z y enlaces directos a los capítulos (294
   enlaces en la pestaña: una franquicia muestra varios enlaces del mismo servicio, uno por
   temporada/saga); las parciales van en sección separada y etiquetada con idioma y conteo.
+  Novedades v2.1 (pistas de Gemini con pensamiento alto, verificadas una por una para
+  México): entraron **Chiikawa** parcial en curso (36 cortos con doblaje en inglés en su
+  canal oficial internacional, sin español) y **Umayuru** (24 cortos + Pretty Gray 4 con
+  subtítulos en inglés completos en PAKA TUBE! oficial, Full Gate! 12/26 en curso) como
+  entradas parciales nuevas; enlaces nuevos en franquicias que ya estaban: **Beyblade
+  Metal Fusion 40/51 y Metal Masters 38/51** en curso con doblaje latino en Beyblade
+  Español oficial (y Beyblade X ya va en el capítulo 79) y **Gundam: The Witch from
+  Mercury** completa (24 + prólogo, subtítulos en inglés, GUNDAM CHANNEL INTL con región
+  Latinoamérica, ventana rotativa). No entraron, tras verificar: Yu-Gi-Oh! Español Oficial
+  (solo vivos 24/7 y compilaciones recortadas; 5D's y GX no están on-demand como dijo
+  Gemini), Gundam SEED/SEED Destiny/Unicorn RE:0096/Gundam X (México sin confirmar en el
+  canal), Cardfight!! Vanguard y Buddyfight de Bushiroad (probables pero MX sin confirmar),
+  Anime! on TMS en inglés (catálogo para EE. UU.; Rayearth y Lupin ya están por Tubi MX y
+  TMS Latino) y donghua extra de Tencent/iQIYI/WeTV/YOUKU (freemium con VIP, sin serie
+  completa verificada para México).
   Novedades v2.0 (pasada exhaustiva solo a **Mercado Play México**, lo gratis de Mercado
   Libre): Mercado Play es la única sección gratis de video de Mercado Libre (Mercado Clips
   y Live son comercio, Meli+ es suscripción y la renta de películas no es gratis). Se

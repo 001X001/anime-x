@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.0</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.1</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -627,6 +627,26 @@ for(const [id,arr] of Object.entries(FREE20)){ const a=BY_ID.get(id); if(a) a.fr
 for(const f of ((BY_ID.get("k7173")||{}).free||[])) if(f.n==="Mercado Play") f.note="Parcial en Mercado Play · Fate/kaleid liner Prisma Illya, temporadas 1 a 3 con doblaje latino · busca «Fate/kaleid» en Mercado Play";
 /* nota ViX precisa v1.9 */
 for(const f of ((BY_ID.get("yu-gi-oh")||{}).free||[])) if(f.n==="ViX") f.note="Parcial en ViX gratis con anuncios · Yu-Gi-Oh! ARC-V temporada 1 (49 capítulos) con doblaje latino";
+
+/* Gratis v2.1: pistas de Gemini (pensamiento alto) verificadas para MX dic-2026.
+   Entró solo lo confirmado para México/Latinoamérica; el resto quedó fuera:
+   Yu-Gi-Oh! Español Oficial (solo vivos 24/7 y compilaciones recortadas, 5D's/GX
+   no están on-demand), Gundam SEED/Destiny/Unicorn RE:0096/Gundam X (MX sin
+   confirmar en GUNDAM CHANNEL INTL), Cardfight Vanguard y Buddyfight de Bushiroad
+   (probables, MX sin confirmar), Anime! on TMS inglés (catálogo EE. UU.) y
+   donghua Tencent/iQIYI/WeTV/YOUKU (freemium/VIP, sin completitud MX verificada). */
+const FREE21={
+ "k263":[{n:"YouTube oficial",u:"https://www.youtube.com/@spanishbeybladeofficial/search?query=Beyblade%20Metal%20Fusion",note:"Parcial en curso: Beyblade Metal Fusion, 40 de 51 capítulos con doblaje latino en el canal oficial Beyblade Español"},
+         {n:"YouTube oficial",u:"https://www.youtube.com/@spanishbeybladeofficial/search?query=Beyblade%20Metal%20Masters",note:"Parcial en curso: Beyblade Metal Masters, 38 de 51 capítulos con doblaje latino en el canal oficial Beyblade Español"}],
+ "k45405":[{n:"YouTube oficial",u:"https://www.youtube.com/@chiikawa.international",note:"Parcial en curso: Chiikawa con doblaje en inglés, 36 capítulos y subiendo cada semana en su canal oficial internacional · sin subtítulos en español"}],
+ "k46100":[{n:"YouTube oficial",u:"https://www.youtube.com/@UMAMUSUME_official/search?query=Umayuru",note:"Parcial: Umayuru (24 cortos) y Umayuru: Pretty Gray (4 cortos, subtítulos en inglés) completos en PAKA TUBE! oficial, y Umayuru: Full Gate! en curso (12 de 26) · japonés, sin español"}],
+ "k46561":[{n:"YouTube oficial",u:"https://www.youtube.com/@GundamInfo/search?query=Witch%20from%20Mercury",note:"Parcial: Mobile Suit Gundam: The Witch from Mercury completa (24 capítulos + prólogo) con subtítulos en inglés en GUNDAM CHANNEL INTL, región Latinoamérica · ventana rotativa, puede salir del canal"}]
+};
+for(const [id,arr] of Object.entries(FREE21)){ const a=BY_ID.get(id); if(a) a.free=(a.free||[]).concat(arr); }
+/* Chiikawa sigue en emisión en Japón (382 cortos a dic-2026); el catálogo traía 0 */
+{const a=BY_ID.get("k45405"); if(a&&!a.ep) a.ep=382;}
+/* Beyblade X ya va en el capítulo 79 en latino (dic-2026) */
+for(const f of ((BY_ID.get("k11113")||{}).free||[])) if(f.n==="YouTube oficial"&&/Burst, todas/.test(f.note||"")) f.note="Parcial: Beyblade Burst, todas las temporadas (257 capítulos) en español latino y Beyblade X en curso (ya va en el capítulo 79), en el canal oficial Beyblade Español";
 
 for(const id of ["k1543", "k2342", "k1139", "k2313", "k92", "k1409", "k272", "k3237", "k826", "k561", "k43038", "k1768", "k263", "k1499", "k1498", "k1136", "k1505", "k825", "k6705", "k1204", "k50128", "k50169", "k50614", "k50648"]) FREE_COMPLETE.add(id);
 const GSEASONS={"k7129":[
