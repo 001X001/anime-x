@@ -5,7 +5,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
 
 **En vivo:** https://001x001.github.io/anime-x/
 
-## Qué trae (v2.2)
+## Qué trae (v2.3)
 
 - **6,296 series únicas** en las listas (catálogo bruto de 10,468 títulos). En v1.7 también
   se amplió el catálogo con el índice maestro anime-offline-database (cedya77, release
@@ -41,7 +41,7 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   sueltas migran solas a la entrada unificada, y el buscador en línea ya no deja entrar
   sueltos de franquicias unificadas.
 - Pestañas: **Para ti** (recomendaciones con % y motivo, botón 🔀 Cambiar y Sorpréndeme;
-  algoritmo v2.2 con las mejoras de Gemini: afinidad por género suavizada
+  algoritmo v2.3 (base v2.2 con las mejoras de Gemini: afinidad por género suavizada
   (P-0.85N)/(P+N+1.5) para que «no me gustó» baje el género sin vetarlo, más
   penalización de clon odiado que solo castiga series casi idénticas a una odiada o de
   1-2★; pesos por estrellas con ajuste suave según tu promedio (5=+1, 4=+0.65, 3=+0.10,
@@ -57,6 +57,18 @@ Hecha para Equis. Sin cuentas: tu lista se guarda en tu teléfono.
   (pocas marcas ~81-85%, muchas 93-96%). Recalcula al instante al marcar),
   **Popular**, **Mi lista**, **Gratis**, **Buscar** y **Mis gustos**. Lupa para buscar por nombre
   en el catálogo y en línea (Kitsu).
+- **Novedades v2.3:** corrección de Para ti tras las capturas de Equis (arriba salían
+  cortitos de 2-3 min por capítulo, nota 6.6 y un solo género, con 88%): un solo
+  género ya no da match perfecto (la amplitud de géneros amortigua la afinidad y la
+  similitud con favoritos), la **duración por capítulo** castiga fuerte bajo 10 min
+  salvo que el historial demuestre que sí ve cortos así, **calidad/popularidad pesan
+  de verdad** (la nota baja ya no se encoge hacia la media ni lo desconocido se
+  rescata) con **piso de calidad para el top 25** (fuera cortitos <10 min, notas
+  <7.0 poco conocidas y series sin nota ni popularidad, salvo match excepcional con
+  un favorito 5★), **% honesto** con techos según nota/duración/géneros (un cortito
+  6.6 de un género ya no pasa de ~62%) y **motivos variados** con datos reales
+  (nota, popularidad, capítulos, año) en vez de «Va con tu gusto por comedia»
+  repetido. La exploración 🌱 fuera de la burbuja se reactivó (umbral ajustado).
 - **Novedades v2.2:** **Yu-Gi-Oh! en 1 sola entrada** (Equis lo seguía viendo separado):
   la unificada ya traía Duel Monsters, GX, 5D's, Zexal, Zexal Second, Arc-V, VRAINS,
   SEVENS y Go Rush!!; la que quedaba suelta era la serie de **1998** (27 capítulos), que

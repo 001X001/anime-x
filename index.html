@@ -159,7 +159,7 @@ select.sort option{color:#111}
 <header class="top">
   <div class="brand">
     <div class="logo">X</div>
-    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.2</div></div>
+    <div><h1>ANIME <span>X</span></h1><div class="sub">Tu lista · Tus recomendaciones · v2.3</div></div>
     <button class="lupa" id="lupaTop" aria-label="Buscar anime por nombre" title="Buscar por nombre">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
     </button>
@@ -796,7 +796,7 @@ function setProgress(id,delta){
 }
 function removeEntry(id){ delete state.list[id]; save(); renderAll(); if(currentId===id) openSheet(id,true); toast("Quitado de tu lista"); }
 
-/* ---------- recomendaciones v2.2 (mejoras de Gemini, pensamiento alto) ----------
+/* ---------- recomendaciones v2.3 (v2.2 Gemini + corrección Equis) ----------
    Afinidad por género en dos capas: (P-0.85N)/(P+N+1.5) suavizada, para que
    «no me gustó» baje el género sin vetarlo; y penalización de clon odiado,
    que solo castiga series casi idénticas a una odiada o de 1-2★.
@@ -806,7 +806,12 @@ function removeEntry(id){ delete state.list[id]; save(); renderAll(); if(current
    época auto-apagable, duración asimétrica en log2, nota bayesiana con
    popularidad logarítmica y confianza según tus marcas, diversidad MMR en
    el top 25 con 3 espacios de exploración y % calibrado con z-score y
-   techo según confianza. Todo en el teléfono, sin servidor. */
+   techo según confianza. Todo en el teléfono, sin servidor.
+   v2.3 (capturas de Equis: cortitos de 3 min nota 6.6 arriba con 88%):
+   un solo género ya no da match perfecto (amplitud amortigua), la duración
+   por capítulo castiga fuerte bajo 10 min salvo historial de cortos,
+   calidad/popularidad pesan de verdad con piso para el top 25, % con
+   techos según nota/duración/géneros y motivos variados con datos reales. */
 let REC_IDX=null;
 const REC_VEC=new WeakMap();
 const REC_PAIRS=new WeakMap();
@@ -922,6 +927,7 @@ function genreProfile(){
   const favorites=[],hated=[],positives=[];
   let marks=0, posYearW=0,posYearSum=0,posYearSq=0,posYearN=0;
   let logEpW=0,logEpSum=0,longCount=0,posEpN=0;
+  let shortW=0,normalDurW=0,shortCount=0;
   for(const {a,e} of entries){
     const weight=entryWeight(e,mean,ratedCount);
     if(!weight) continue;
@@ -935,6 +941,7 @@ function genreProfile(){
       positives.push({a,e,weight});
       if(a.y){ posYearN++; posYearW+=weight; posYearSum+=a.y*weight; posYearSq+=a.y*a.y*weight; }
       if(a.ep>0){ posEpN++; logEpW+=weight; logEpSum+=Math.log2(a.ep)*weight; if(a.ep>=100) longCount++; }
+      if(a.dur>0){ if(a.dur<10){ shortW+=weight; shortCount++; } else if(a.dur>=15) normalDurW+=weight; }
       if(e.rating>=4) favorites.push({a,e,weight,st:recStatic(a)});
     } else {
       for(const g of new Set(a.g)) N[g]=(N[g]||0)+scale;
@@ -959,8 +966,11 @@ function genreProfile(){
     if(sd<10) era={mean:m,sd:Math.max(3,sd)};
   }
   const conf=1-Math.exp(-marks/18);
+  /* ¿su historial demuestra que sí ve cortitos de <10 min? Solo entonces
+     no se castiga la duración por capítulo (v2.3) */
+  const shortLover=shortCount>=3||(shortW>0&&shortW/(shortW+normalDurW)>=0.35);
   return {w,aff,pairAff,has:marks>0,marks,conf,favorites:favorites.slice(0,32),
-    hated:hated.slice(0,32),positives,era,longCount,
+    hated:hated.slice(0,32),positives,era,longCount,shortLover,
     prefLog2Ep:(posEpN>=3&&logEpW)?logEpSum/logEpW:null,mean,ratedCount};
 }
 function diversifyRecs(list,limit,scoreFn){
@@ -968,7 +978,14 @@ function diversifyRecs(list,limit,scoreFn){
   const score=scoreFn||(r=>r.raw);
   const hasProfile=list.some(r=>r.hasProfile);
   const exploreN=hasProfile?Math.min(3,Math.max(0,limit-10)):0;
-  const pool=list.slice(0,Math.min(list.length,320));
+  /* v2.3 piso de calidad para el top 25: cortitos de <10 min (salvo que su
+     historial sea de cortos), notas <7.0 poco conocidas y series sin nota ni
+     popularidad no entran arriba aunque el género coincida; solo las salva
+     un match excepcional con un favorito 5★. Siguen en la lista, más abajo. */
+  const eligible=r=>r.topOk!==false;
+  const poolAll=list.slice(0,Math.min(list.length,900));
+  let pool=poolAll.filter(eligible).slice(0,320);
+  if(pool.length<limit) pool=poolAll.slice(0,320);
   const selected=[],used=new Set(),usedFranchise=new Set(),anchorCount={},primaryCount={};
   let longCount=0;
   const poolSt=pool.map(r=>recStatic(r.a));
@@ -1005,14 +1022,14 @@ function diversifyRecs(list,limit,scoreFn){
   /* 3 espacios de exploración fuera de la burbuja, etiquetados */
   if(exploreN){
     const explorePool=list.filter(r=>!used.has(r.a.id)&&!usedFranchise.has(franchiseKey(r.a))
-      &&r.taste<=0.03&&r.favSim<0.22&&r.qp>=0.22)
+      &&eligible(r)&&r.taste<=0.10&&r.favSim<0.25&&r.qp>=0.22)
       .sort((x,y)=>y.qp-x.qp);
     const spots=[11,17,23];
     let inserted=0;
     for(const cand of explorePool){
       if(inserted>=exploreN) break;
       const ex=Object.assign({},cand,{explore:true,
-        why:"🌱 Para explorar fuera de tu burbuja · "+(cand.r>=8?"muy bien calificado":"bien calificado y popular")});
+        why:"🌱 Para explorar fuera de tu burbuja · "+(cand.a.r>=8?"muy bien calificado (★"+cand.a.r+")":"bien calificado y popular")});
       const pos=Math.min(spots[inserted],selected.length);
       selected.splice(pos,0,ex);
       used.add(cand.a.id); usedFranchise.add(franchiseKey(cand.a)); inserted++;
@@ -1028,7 +1045,7 @@ function recommendations(){
   if(REC_CACHE.sig===sig&&REC_CACHE.result) return REC_CACHE.result;
   const idx=recIndex();
   const prof=genreProfile();
-  const {aff,pairAff,has,conf,favorites,hated,era,prefLog2Ep,longCount}=prof;
+  const {aff,pairAff,has,conf,favorites,hated,era,prefLog2Ep,longCount,shortLover}=prof;
   const excluded=new Set(Object.entries(state.list)
     .filter(([,e])=>["seen","want","disliked","nowant"].includes(e.status)).map(([id])=>id));
   const scored=[];
@@ -1046,15 +1063,20 @@ function recommendations(){
       if(pairAff[p]){ pairAffSum+=idx.pairIdf[p]*pairAff[p]; pairEvidence=true; }
     }
     const pairIdfSum=st.pairIdfSum;
-    const pairTaste=pairEvidence&&pairIdfSum?pairAffSum/pairIdfSum:simpleAff;
-    const taste=has?0.65*simpleAff+0.35*pairTaste:0;
+    /* v2.3: un solo género no es match perfecto. Antes Comedia a secas
+       sacaba afinidad máxima y le ganaba a Acción+Comedia+Aventura bien
+       calificada; ahora la amplitud de géneros amortigua y sin pares la
+       parte de pares no hereda el valor completo. */
+    const pairTaste=pairEvidence&&pairIdfSum?pairAffSum/pairIdfSum:simpleAff*0.35;
+    const breadth=genres.length>=3?1:genres.length===2?0.82:genres.length===1?0.45:0.3;
+    const taste=has?(0.65*simpleAff+0.35*pairTaste)*breadth:0;
     hits.sort((x,y)=>y[1]-x[1]);
     /* similitud con favoritos 4-5★ y penalización de clon odiado */
     let favSim=0,bestFav=null,bestSimRaw=0,clonePenalty=0;
     if(has&&(favorites.length||hated.length)){
       for(const f of favorites){
         const sim=seriesSimS(st,f.st);
-        const weighted=sim*(0.75+0.25*Math.min(1,f.weight));
+        const weighted=sim*(0.75+0.25*Math.min(1,f.weight))*breadth;
         if(weighted>favSim){ favSim=weighted; bestFav=f.a; bestSimRaw=sim; }
       }
       for(const h of hated){
@@ -1067,11 +1089,14 @@ function recommendations(){
     }
     /* nota bayesiana (popularidad como votos) + popularidad logarítmica */
     const rank=(typeof POPRANK!=="undefined")?POPRANK[a.id]:null;
-    const votes=rank?recClamp(4000/(rank+20),3,200):2;
-    const bayes=a.r>0?(votes*a.r+25*idx.meanRating)/(votes+25):idx.meanRating-0.35;
-    const quality=recClamp((bayes-7.3)/1.4,-1,1);
-    const pop=rank?recClamp((Math.log10(3000)-Math.log10(rank))/3.48,0,1):0.03;
-    const qp=0.65*quality+0.35*(pop-0.25);
+    /* v2.3: calidad/popularidad con peso real. Antes una nota 6.6 sin
+       ranking se encogía hacia la media del catálogo y casi no castigaba;
+       ahora la nota baja se queda baja y lo desconocido no se rescata. */
+    const votes=rank?recClamp(4000/(rank+20),3,200):1;
+    const bayes=a.r>0?(votes*a.r+6*idx.meanRating)/(votes+6):idx.meanRating-0.7;
+    const quality=recClamp((bayes-7.55)/1.05,-1.15,1);
+    const pop=rank?recClamp((Math.log10(3000)-Math.log10(rank))/3.48,0,1):0;
+    const qp=0.72*quality+0.45*(pop-0.30);
     /* época auto-apagable y duración asimétrica en log2 */
     let eraTerm=0;
     if(has&&era&&a.y){
@@ -1085,15 +1110,43 @@ function recommendations(){
         durationPenalty=d>0?-0.24*Math.min(1,d/3):-0.06*Math.min(1,-d/3);
       } else durationPenalty=-0.03;
     }
+    /* v2.3: duración por capítulo. La norma es 20-24 min; un cortito de
+       2-3 min no es lo que Equis vería aunque sea Comedia. Castigo fuerte
+       bajo 10 min salvo historial de cortos; desconocida castiga poco. */
+    let epDurPenalty=0;
+    if(a.dur>0){
+      if(a.dur<10) epDurPenalty=shortLover?-0.08:-1.25;
+      else if(a.dur<15) epDurPenalty=shortLover?-0.03:-0.50;
+      else if(a.dur<20) epDurPenalty=-0.14;
+      else if(a.dur<=28) epDurPenalty=0.03;
+    } else epDurPenalty=-0.08;
     const raw=has
-      ? (0.85+1.35*conf)*taste+(0.45+0.65*conf)*favSim+(0.80-0.45*conf)*qp
-        +eraTerm+durationPenalty-clonePenalty
-      : 1.2*qp+((a.ep>0&&a.ep<=26)?0.04:0);
+      ? (0.75+1.05*conf)*taste+(0.45+0.65*conf)*favSim+(1.15-0.35*conf)*qp
+        +eraTerm+durationPenalty+epDurPenalty-clonePenalty
+      : 1.35*qp+epDurPenalty+((a.ep>0&&a.ep<=26)?0.04:0);
     const posHits=hits.filter(h=>h[1]>0.02),negHits=hits.filter(h=>h[1]<-0.02);
+    /* v2.3: motivos variados y con datos reales de la serie (nota, ranking,
+       capítulos, año), no «Va con tu gusto por comedia» en todo. La plantilla
+       rota según la serie para que no se repita la misma frase en la tanda. */
+    const gTxt=posHits.slice(0,2).map(h=>h[0].toLowerCase()).join(" y ");
+    const hash=[...a.id].reduce((s,c)=>s+c.charCodeAt(0),0);
+    const extras=[];
+    if(a.r>=8) extras.push("de las mejor calificadas (★"+a.r+")");
+    else if(a.r>=7.5) extras.push("bien calificada (★"+a.r+")");
+    if(rank&&rank<=60) extras.push("de lo más popular del catálogo");
+    else if(rank&&rank<=300) extras.push("muy popular");
+    if(a.ep>0&&a.ep<=13) extras.push("corta, "+a.ep+" capítulos");
+    else if(a.ep>=50) extras.push("larga, para maratonear ("+a.ep+" caps)");
+    if(a.y>=2023) extras.push("de lo nuevo ("+a.y+")");
+    else if(a.y&&a.y<2000) extras.push("un clásico de "+a.y);
+    const extra=extras.length?extras[hash%extras.length]:"";
     const whyGenre=!has
       ? (rank&&rank<=100?"De lo más popular y mejor calificado":"Popular y bien calificado")
       : posHits.length
-        ? "Va con tu gusto por "+posHits.slice(0,2).map(h=>h[0].toLowerCase()).join(" y ")
+        ? [ "Por tu gusto en "+gTxt+(extra?" · "+extra:""),
+            gTxt[0].toUpperCase()+gTxt.slice(1)+(extra?", "+extra:"")+" · va contigo",
+            "De "+gTxt+(extra?" y "+extra:"")+", como lo que marcas",
+            "Encaja con tus marcas de "+gTxt+(extra?" · "+extra:"") ][hash%4]
         : negHits.length
           ? "Lejos de lo que marcaste que no te gustó"
           : "Para salir de tu zona, pero con buena nota";
@@ -1103,16 +1156,29 @@ function recommendations(){
       why="Porque te gustó "+bestFav.t+(shared.length?" · comparten "+shared.map(g=>g.toLowerCase()).join(" y "):"");
       favId=bestFav.id;
     }
-    scored.push({a,raw,why,whyGenre,favId,taste,favSim,qp,hasProfile:has,pct:0});
+    const exceptional=favSim>=0.60;
+    const topOk=exceptional||(
+      !(a.dur>0&&a.dur<10&&!shortLover)
+      &&!(a.r>0&&a.r<7.0&&!(rank&&rank<=500))
+      &&!(!(a.r>0)&&!(rank&&rank<=500))
+      &&!(genres.length<=1&&a.r>0&&a.r<7.5&&!(rank&&rank<=300)));
+    scored.push({a,raw,why,whyGenre,favId,taste,favSim,qp,hasProfile:has,pct:0,topOk,rank:rank||null});
   }
   /* % calibrado: z-score sobre todo el catálogo, techo según confianza */
   if(scored.length){
     const mean=scored.reduce((s,r)=>s+r.raw,0)/scored.length;
     const sd=Math.sqrt(scored.reduce((s,r)=>s+Math.pow(r.raw-mean,2),0)/scored.length)||1;
-    const ceiling=81+15*conf;
+    const ceiling=78+15*conf;
     for(const r of scored){
       const z=(r.raw-mean)/sd;
-      r.pct=Math.round(50+(ceiling-50)/(1+Math.exp(-(1.25*z-0.45))));
+      let pct=Math.round(50+(ceiling-50)/(1+Math.exp(-(1.25*z-0.45))));
+      /* v2.3 % honesto: un cortito 6.6 de un género no es 88% para nadie */
+      if(r.a.dur>0&&r.a.dur<10&&!shortLover) pct=Math.min(pct,62);
+      if(r.a.r>0&&r.a.r<7.0) pct=Math.min(pct,68);
+      else if(!(r.a.r>0)) pct=Math.min(pct,72);
+      if((r.a.g||[]).length<=1&&r.favSim<0.60) pct=Math.min(pct,78);
+      if(r.qp<-0.15) pct=Math.min(pct,75);
+      r.pct=pct;
     }
   }
   scored.sort((x,y)=>y.raw-x.raw);
